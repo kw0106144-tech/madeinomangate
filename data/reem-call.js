@@ -53,7 +53,7 @@
     salem: { name: ["@@ADVISOR_AR@@", "@@ADVISOR_EN@@"], api: "/salem/session", fig: "img/salem-desk.webp", head: "img/salem.webp", desk: 1, auth: 1,
       role: ["مستشارك لتطوير الأعمال", "your business-development advisor"], langs: ["يتكلم عربي وإنجليزي", "Speaks Arabic & English"],
       screen: ["شاشة @@ADVISOR_AR@@", "@@ADVISOR_EN@@'s screen"], ai: ["@@ADVISOR_AR@@ · مستشار بالذكاء الاصطناعي", "@@ADVISOR_EN@@ · AI advisor"],
-      tip: ["قول له مثلاً: «شنو الجديد في مناقصات الحديد؟» · «دوّر لي على مشترين لمنتجي» · «سجّل منتجاتنا في ملف الشركة» · «اكتب إيميل للجهة»", "Try: “what's new in steel tenders?” · “find buyers for my product” · “save our products to the company profile” · “write an e-mail to the buyer”"],
+      tip: ["قول له مثلاً: «شو الجديد في مناقصات الحديد؟» · «دوّر لي على مشترين لمنتجي» · «سجّل منتجاتنا في ملف الشركة» · «اكتب إيميل للجهة»", "Try: “what's new in steel tenders?” · “find buyers for my product” · “save our products to the company profile” · “write an e-mail to the buyer”"],
       own: ["salem_save_profile", "salem_draft_email", "salem_send_email"] }
   };
   function P() { return PERS[persona] || PERS.reem; }
@@ -1334,7 +1334,7 @@
   function setVal(d, sel, v) {
     var el = d.querySelector(sel); if (!el || v == null || v === "") return false;
     if (el.tagName === "SELECT") {
-      /* a governorate matches its option by code or by either name, so an English page (its options translated) takes «الشارقة» too */
+      /* a governorate matches its option by code or by either name, so an English page (its options translated) takes «مسقط» too */
       var n = norm(v), gc = govCode(v), opt = [].filter.call(el.options, function (o) { var tx = norm(o.textContent); return o.value && (tx.indexOf(n) > -1 || n.indexOf(norm(o.textContent.split(" · ")[0])) > -1 || norm(o.value) === n || (!!gc && (o.value === gc || tx.indexOf(norm(GOV[gc])) > -1 || tx.indexOf(norm(GOV_EN[gc])) > -1))); })[0];
       if (!opt) return false; el.value = opt.value;
     } else el.value = String(v);

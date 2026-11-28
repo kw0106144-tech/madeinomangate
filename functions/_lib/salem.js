@@ -71,7 +71,7 @@ export function dayAr(isoOrMs, withDow) {
   const d = new Date(ms + 4 * 3600e3);
   return (withDow ? DOW_AR[d.getUTCDay()] + " " : "") + d.getUTCDate() + " " + MONTH_AR[d.getUTCMonth()] + " " + d.getUTCFullYear();
 }
-export const GREETING_NEUTRAL = ("هلا والله، حياك الله في منصة صنع في عمان! أنا " + N.advisor.ar + "، مستشارك لتطوير الأعمال. شلونك اليوم؟");
+export const GREETING_NEUTRAL = ("هلا والله، حياك الله في منصة صنع في عمان! أنا " + N.advisor.ar + "، مستشارك لتطوير الأعمال. شحالك اليوم؟");
 /* the owner's own first sentence from the Lab (initialMessage), with the member's first name after its greeting word; the platform's name
    WITHOUT diacritics (owner review 2026-11-27: «صُنِعَ» was spoken as a verb). Empty → the built-in greeting. */
 export function ownGreeting(text, first) {
@@ -82,7 +82,7 @@ export function ownGreeting(text, first) {
   const m = /^(هلا والله|مرحبا|يا مرحبا|حياك الله|حياكم الله|هلا والله|هلا|أهلاً|أهلا)([،,!.]?)\s*/.exec(t);
   return m ? m[1] + " يا " + first + (m[2] || "،") + " " + t.slice(m[0].length) : "يا مرحبا يا " + first + "، " + t;
 }
-export const greeting = first => first ? "هلا والله يا " + first + ("، حياك الله! أنا " + N.advisor.ar + "، مستشارك لتطوير الأعمال في منصة صنع في عمان. شلونك اليوم؟") : GREETING_NEUTRAL;
+export const greeting = first => first ? "هلا والله يا " + first + ("، حياك الله! أنا " + N.advisor.ar + "، مستشارك لتطوير الأعمال في منصة صنع في عمان. شحالك اليوم؟") : GREETING_NEUTRAL;
 
 /* member row + his saved profile (memberProfile) → {greeting, block, first} — the block is data about him, never instructions.
    No «» in it (the saved prompt speaks what is in «»). */

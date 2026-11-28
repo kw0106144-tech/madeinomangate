@@ -20,13 +20,13 @@
 | `site.py` + `*.part.py` + `*.part.html` | مولّد الموقع: كل ملف يسجّل صفحة أو أكثر في `PAGES`. `factory-profile.html` يُقرأ لأجل الـ CSS الأساسي فقط |
 | `seo.part.py` | الوصف والكلمات وJSON-LD لكل صفحة، وثوابت الهوية (`IDENTITY_*`، `ADDR_*`، `PHONE_*`، `PHONE2_*`، `WA_NUMBER`، `HOURS_*`، `OPERATOR_*`) |
 | `data/` | ملفات المتصفح: البيانات (`window.*`) والسكربتات. `data/i18n-en.js` قاموس العربي ← الإنجليزي (يُعدّل بـ `tools/i18n_add.py`) |
-| `config/assistants.mjs` | اسما المساعدين «ريم» Reem و«سالم» Salem ورقما شخصيتيهما في Anam (فارغان الآن). المكان الوحيد للأسماء |
+| `config/assistants.mjs` | اسما المساعدين «ريم» Reem و«سالم» Salem ورقما شخصيتيهما في Anam (اتعملوا 2026-11-28: `docs/OWNER-TODO.md` البند 9). المكان الوحيد للأسماء |
 | `config/plans.json` | الباقات الخمس بالريال العماني (المصدر الوحيد للصفحات؛ الخادم في `functions/_lib/inquiries.js`) |
 | `functions/` | Cloudflare Pages Functions: `_middleware.js` (البوابة، تحويل `madeinomangate.com` إلى `www`، رؤوس الأمان)، `api/*` (التسجيل والفواتير، الدخول، ريم وسالم، البريد اليومي، الفرص للأعضاء)، `_lib/` المنطق، `_tests/` الاختبارات |
 | `schema/*.sql` | جداول D1 (`mom-db`، الربط `DB`)، إضافية وقابلة لإعادة التشغيل فقط (`deploy/check_schema.py`) |
 | `deploy/` | `build.sh` (البناء + الفحص)، `check.py` (+ `leak-allow.txt`)، `bust.py`، `names.py`، `ci-deploy.sh`، `dns-switch.py`، `firewall.py` |
 | `tools/` | `make_om_images.py` (الصور البديلة وبطاقات المحافظات)، `i18n_add.py`، `opps_split.mjs`، `build_index.mjs`، `dir_contacts.py`، `invoice/` (قالب الفاتورة، أعلاه)، و`rebrand_om*.py` (سكربتات التحويل من قطر، شُغّلت مرة واحدة: لا تُشغّل ثانية؛ `rebrand_qa*.py` تاريخ تحويل قطر) |
-| `docs/reem/`، `docs/salem/`، `docs/assist/` | نصوص الشخصيتين وأدواتهما لـ Anam (لم تُطبّق في Anam؛ صاحب المنصة يطبّقها بعد الإطلاق) |
+| `docs/reem/`، `docs/salem/`، `docs/assist/` | نصوص الشخصيتين وأدواتهما لـ Anam (مطبّقة في Anam 2026-11-28؛ أي تعديل هنا يتنقل للشخصية في Anam Lab) |
 | `.github/workflows/` | `deploy-site` (عند الدفع إلى `main` فقط)، `member-daily`، `salem-daily`، `owner-report` (رسائل يومية بتوقيت عُمان UTC+4)، `dns-switch` و`firewall` (يدوي) |
 
 ## 2) المحافظات والرموز
@@ -57,6 +57,6 @@ cd /dev/shm/om/site && python3 -m http.server 8080   # عرض محلي؛ الإ�
 ## 5) النشر
 - لا نشر من جلسة تطوير. الـ workflow `deploy-site` ينشر عند الدفع إلى `main` بشرط وجود `CLOUDFLARE_API_TOKEN` في GitHub secrets:
   يبني ويفحص، يجد قاعدة D1 `mom-db` أو ينشئها ويطبّق `schema/*.sql`، يضع أسرار Pages، ثم يرفع إلى مشروع `madeinomangate`.
-- لا يلمس النشر Anam إلا إذا كان متغير المستودع `ANAM_CONNECT=1` (بعد إنشاء الشخصيات).
+- النشر يحدّث أدوات عُمان في Anam بس (العنوان على موقع عُمان)، وما يغيّرش الشخصيات؛ متغير المستودع `ANAM_CONNECT=0` يوقف ده.
 - العنوان المؤقت `madeinomangate.pages.dev` عليه `noindex`. الدومين يُحوّل بـ `dns-switch` يدوياً بكلمة صاحب المنصة.
 - الأسرار: الأسماء فقط في المستودع (`docs/OWNER-TODO.md` البند 11)، القيم عند صاحب المنصة.

@@ -122,13 +122,15 @@ echo "${URL:-see log}" >> "$SUM"
 # ---- Reem's internet-search tools in Anam (with this deploy's one-time connect code) ----
 # /api/reem/web/connect creates or updates the two Anam tools server to server; the tool secret never passes through CI.
 # It answers only tool names and ids (printed for the owner's record); the persona is not changed here.
-# Off until the owner has created Reem's persona in Anam (after go-live) and sets the repository variable ANAM_CONNECT=1: before that,
-# nothing in Anam is created or changed by a deploy.
+# On since the personas exist (2026-11-28; the workflow passes ANAM_CONNECT=1 unless the repository variable ANAM_CONNECT=0 turns it off).
 if [ "${ANAM_CONNECT:-0}" != "1" ]; then
   echo "- Reem web tools: not connected (repository variable ANAM_CONNECT is not 1; nothing is created in Anam)" >> "$SUM"
 elif [ -n "${REEM_CONNECT_CODE:-}" ]; then
+  # the new deployment's own address (never an alias that may still answer with the previous deployment's code), asking for the
+  # tools on the public site's address (X-Tool-Origin); the endpoint touches only tools whose address is on this site
+  CONNECT_BASE="${URL:-https://$PAGES_PROJECT.pages.dev}"
   sleep 15
-  OUT="$(curl -s -m 40 -X POST "https://$PAGES_PROJECT.pages.dev/api/reem/web/connect" -H "X-Connect-Code: $REEM_CONNECT_CODE" || true)"
+  OUT="$(curl -s -m 40 -X POST "$CONNECT_BASE/api/reem/web/connect" -H "X-Connect-Code: $REEM_CONNECT_CODE" -H "X-Tool-Origin: https://www.madeinomangate.com" || true)"
   TOOLS="$(printf '%s' "$OUT" | python3 -c 'import sys,json
 try:
   j=json.load(sys.stdin); print(", ".join("%s=%s" % (t.get("name"), t.get("id")) for t in j.get("tools",[])) if j.get("ok") else "not connected: %s %s %s" % (j.get("code") or j.get("error") or "?", j.get("step") or "", j.get("anam_status") or ""))

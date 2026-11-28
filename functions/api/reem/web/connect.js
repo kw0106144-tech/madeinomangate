@@ -8,16 +8,18 @@
      errors  {error: "عربي / English", code}: 405 method · 503 connect_off · 401 unauthorized · 429 rate_limited (wrong codes) ·
              409 anam_key_missing · 502 anam_refused {step, anam_status} · 502 anam_unreachable {step} · 502 anam_shape {step}
    The header value = websearch.js toolSecret(env) = HMAC-SHA256(ANAM_API_KEY, "reem-tool-v1"): the tools' endpoints derive the same value
-   and compare it in constant time. Idempotent: each tool is found by its exact name (GET /v1/tools?search=…) and updated in place (PUT,
+   and compare it in constant time. Idempotent: each tool is found by its exact name (GET /v1/tools?search=…) AND a webhook URL on this
+   site (TOOL_ORIGINS: another platform's tool of the same name in the shared Anam organisation is never touched) and updated in place (PUT,
    with the read's updatedAt; 409 → read again once; 404 → create), else created (POST). Two tools of one name: the oldest is updated, the
    count of the others is reported. It never attaches a tool to a persona and never changes a persona.
-   The tool URL: this request's origin when it is one of TOOL_ORIGINS, else https://madeinomangate.pages.dev (a preview address is never
-   written into a tool). After the owner points www.madeinomangate.com here, call this once from that address to move the tools. */
+   The tool URL: this request's origin when it is one of TOOL_ORIGINS, else the header X-Tool-Origin when it is one of them (the deploy
+   calls the new deployment's own address with X-Tool-Origin: https://www.madeinomangate.com), else https://madeinomangate.pages.dev
+   (a preview address is never written into a tool). */
 import { toolSecret, safeEq, sha256, WS_HEADER, out } from "../../../_lib/websearch.js";
 import { salemToolSecret, SALEM_HEADER } from "../../../_lib/salem-lookup.js";
 
 export const ANAM_API = "https://api.anam.ai/v1/";
-export const TOOL_ORIGINS = Object.freeze(["https://madeinomangate.pages.dev", "https://www.madeinomangate.com", "https://www.madeinomangate.com"]);
+export const TOOL_ORIGINS = Object.freeze(["https://madeinomangate.pages.dev", "https://www.madeinomangate.com", "https://madeinomangate.com"]);
 export const DEFAULT_ORIGIN = TOOL_ORIGINS[0];
 const TIMEOUT_MS = 8000, MAX_PAGES = 5, FAILS_PER_HOUR = 10;
 
@@ -167,7 +169,12 @@ async function anam(key, method, path, body, step) {
   } finally { clearTimeout(tm); }
 }
 const refused = (r, step) => { console.error("reem connect: anam refused", step, r.status); return new Fail(502, "anam_refused", { step, anam_status: r.status }); };
-/* every tool named exactly <name> */
+/* THIS site's tool: its webhook URL is on one of TOOL_ORIGINS. The Anam organisation also holds the other «صنع في» platforms' personas
+   and tools, some with the same names (Made in UAE / Qatar Gate's report_register_problem): a tool on another site's URL is never ours — it is
+   never updated here, and ours is created beside it. */
+export const ourToolUrl = url => { try { const u = new URL(String(url)); return TOOL_ORIGINS.includes(u.origin) && u.pathname.startsWith("/api/"); } catch (e) { return false; } };
+const urlOf = t => (t && t.config && typeof t.config.url === "string" ? t.config.url : null);
+/* every tool named exactly <name> whose URL is this site's (a listing without the config: the tool is read by its id) */
 async function findTools(key, name) {
   const hits = [];
   for (let page = 1; page <= MAX_PAGES; page++) {
@@ -178,7 +185,18 @@ async function findTools(key, name) {
     for (const t of data) if (t && typeof t === "object" && t.name === name && isUuid(t.id)) hits.push(t);
     if (!data.length || !(r.j && r.j.meta && r.j.meta.next)) break;
   }
-  return hits.sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || "")) || String(a.id).localeCompare(String(b.id)));
+  const ours = [];
+  for (const t of hits) {
+    let url = urlOf(t);
+    if (url === null) {
+      const g = await anam(key, "GET", "tools/" + encodeURIComponent(t.id), null, "tools_list");
+      if (g.status === 404) continue;
+      if (!g.ok) throw refused(g, "tools_list");
+      url = urlOf(g.j);
+    }
+    if (url !== null && ourToolUrl(url)) ours.push(t);
+  }
+  return ours.sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || "")) || String(a.id).localeCompare(String(b.id)));
 }
 const hdrOf = tool => Object.keys((tool.config && tool.config.headers) || {})[0] || WS_HEADER;
 async function createTool(key, tool, secret) {
@@ -223,7 +241,10 @@ export async function connect(request, env, nowMs = Date.now()) {
   const key = String((env && env.ANAM_API_KEY) || "").trim();
   if (!key) return failRes(409, "anam_key_missing");
   const secret = await toolSecret(env), salemSecret = await salemToolSecret(env);
-  const o = new URL(request.url).origin, origin = TOOL_ORIGINS.includes(o) ? o : DEFAULT_ORIGIN;
+  /* the tools' address: this request's origin when it is one of TOOL_ORIGINS, else the X-Tool-Origin the deploy asks for (it calls the new
+     deployment's own address, so the code that answers is always this one, and asks for the public site), else the pages.dev address */
+  const o = new URL(request.url).origin, asked = String(request.headers.get("X-Tool-Origin") || "").trim();
+  const origin = TOOL_ORIGINS.includes(o) ? o : TOOL_ORIGINS.includes(asked) ? asked : DEFAULT_ORIGIN;
   try {
     const tools = [];
     for (const t of connectTools(origin)) {

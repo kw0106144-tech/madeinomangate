@@ -37,14 +37,30 @@
 8. **أسماء المحافظات بالإنجليزية والأرقام**: السكان من صفحة «Oman by region» في موقع وزارة الخارجية (أرقام المركز الوطني للإحصاء والمعلومات)،
    والمساحة حيث تنشرها الصفحة (`regions.part.py`).
 
-## ج) المساعدين ريم وسالم (Anam) — بعد إطلاق الموقع
-9. **إنشاء الشخصيتين في Anam** (ما اتعملش أي حاجة في Anam من المستودع ده):
-   - الصور العامة بعد الإطلاق: `https://www.madeinomangate.com/img/reem.jpg` و`https://www.madeinomangate.com/img/salem.jpg`.
-   - النصوص: `docs/reem/system-prompt.md` + `knowledge-base.md` + `TESTS.md`، و`docs/salem/system-prompt.md` + `knowledge-base.md`،
-     وأداة مساعدة التسجيل `docs/assist/REGISTER-HELP-TOOL.md`.
-   - بعد الإنشاء: رقم الشخصية (UUID) يتحط في `config/assistants.mjs` (`anam_persona_id`)، أو كمتغيرات Pages `ANAM_PERSONA_REEM` /
-     `ANAM_PERSONA_SALEM`. لحد كده المكالمة الحية بترد 503 `reem_off` / `salem_off` والصفحة بتقول إنها مش متاحة لسه.
-   - أدوات البحث على الإنترنت لريم: بعد إنشاء الشخصية، يتحط متغير المستودع `ANAM_CONNECT=1`. قبل كده النشر ما بيلمسش Anam.
+## ج) المساعدين ريم وسالم (Anam)
+9. **الشخصيتين في Anam — اتعملوا 2026-11-28 بموافقة صاحب المنصة على التكلفة** (عناصر عُمان جديدة بس؛ ولا حاجة من مصر أو الإمارات أو السعودية أو قطر اتلمست):
+   - الأفاتار من الصور العامة `img/reem.jpg` و`img/salem.png` (صورة `salem.jpg` فيها الخنجر، وAnam رفضها كسلاح): ريم `98f0a1a7-9a22-4965-abd6-e266ea2cbd07`،
+     سالم `ea7d8565-11ea-47ea-9913-cfb4c4ea66f9`.
+   - الشخصيات: «Reem — Made in Oman Gate» `1164eba3-6ab8-40e0-8dfb-fb591fd26ef7`، «Salem — Made in Oman Gate» `fceafa48-bdb0-452d-8030-483f5a7da068`
+     (في `config/assistants.mjs`). النصوص من `docs/reem/system-prompt.md` و`docs/salem/system-prompt.md`؛ نفس إعدادات مريم وجاسم في قطر
+     (نفس النموذج، cara-4.1-express، warm 0.5، كشف الكلام). الصوت: صوتين عربي جاهزين من Anam (ريم «Dina – Trusted Advisor»، سالم «Tariq – Wise Advisor»):
+     ما في صوت عُماني جاهز في Anam؛ لو صاحب المنصة عايز صوت عُماني يتغيّر من Anam Lab ← الشخصية ← Voice.
+   - المعرفة: مجلدين جداد «Reem Knowledge (Made in Oman Gate)» `a54d370d-b7fa-4c7c-9763-420f464e6dcf` و«Salem Knowledge (Made in Oman Gate)»
+     `9bd30483-624b-4684-a376-319b3e6e9164` فيهم `knowledge-base.md` لكل واحد، وأداتين `Knowledge_reem` و`Knowledge_salem`. لتحديث المعرفة:
+     ارفع الملف الجديد في نفس المجلد واحذف القديم.
+   - أدوات الشاشة (عميل): `reem_navigate`، `reem_search`، `reem_fill_rfq`، `reem_fill_contact`، `reem_fill_registration`، `reem_submit_form`،
+     `salem_save_profile`، `salem_draft_email`، `salem_send_email`؛ وأداة البيانات `reem_lookup` (`https://www.madeinomangate.com/api/reem/lookup`).
+   - أدوات البحث على الإنترنت والتبليغ عن مشكلة التسجيل وبيانات سالم للأعضاء (`reem_web_search`، `reem_web_hunt`، `report_register_problem`،
+     `salem_register_problem`، `salem_lookup`) بتتعمل بسرّها مع كل نشر (متغير المستودع `ANAM_CONNECT`، شغّال من غير ما يتحط؛ `ANAM_CONNECT=0` يوقفه،
+     `deploy/ci-deploy.sh`) على عنوان `https://www.madeinomangate.com`، وبعدها اتضافت لقايمة أدوات الشخصيتين في Anam (مرة واحدة). التوصيل بيعدّل بس
+     الأدوات اللي عنوانها على موقع عُمان، وما يلمسش أداة بنفس الاسم لمنصة تانية.
+   - المقاطع: `media/reem/reem-cut-idle.mp4` (حركة الأفاتار وهي ساكتة) و`reem-cut-home.mp4` (ترحيبها، فيديو Anam
+     `avv_f0346f20-a720-4fe9-ba68-158371b4ebb1`) — مقصوصة من غير خلفية زي مريم وشيخة؛ و`media/reem/reem-idle.mp4` و`media/salem/salem-idle.mp4`
+     (حركة كل واحد في صورته في صفحته وصفحة المستشار). نص ترحيب ريم: «حياكم الله في منصة صنع في عمان! أنا ريم، مسؤولة التسجيل في المنصة.
+     منصتنا منظومة رقمية متكاملة للصناعة والتوريدات والمشتريات والتصدير، تعمل تحت مظلة اتحاد الصناعات لدول مجلس التعاون الخليجي. تبا أدوّر
+     لك على مصنع، ولا منتج، ولا مناقصة؟ اضغط على الزر اللي جنبي ونتكلم، وأنا معاك خطوة خطوة، وبأي لغة تحبها.»
+   - المكالمة الحية محتاجة سر Pages `ANAM_API_KEY` (البند 11).
+   - اختبارات القبول: `docs/reem/TESTS.md` في مكالمة حقيقية.
 
 ## د) النشر والبنية (Cloudflare / GitHub)
 10. **مستودع GitHub** `kw0106144-tech/madeinomangate`: موجود وفاضي؛ الكود يترفع عليه من النسخة المحلية (الدفع إلى `main` بينشر).

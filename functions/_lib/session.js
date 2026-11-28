@@ -1,7 +1,7 @@
 // Mints a short-lived Anam session token for Reem. The Anam key stays on the server (Pages secret ANAM_API_KEY).
 import { NAMES as N } from "./names.js";
-/* The Anam personas come from config/assistants.mjs (anam_persona_id): EMPTY until the owner creates Reem and Salem in Anam once
-   the site is live (their avatars need the public picture URLs, img/reem.jpg and img/salem.jpg). Empty → 503 reem_off / salem_off. */
+/* The Anam personas come from config/assistants.mjs (anam_persona_id; created 2026-11-28 from the public pictures img/reem.jpg and
+   img/salem.png, docs/OWNER-TODO.md item 12). Empty → 503 reem_off / salem_off. */
 export const PERSONAS = Object.freeze({ reem: N.assistant.anam_persona_id, salem: N.advisor.anam_persona_id });
 /* the persona of a call: a Pages variable ANAM_PERSONA_REEM / ANAM_PERSONA_SALEM (not a secret) wins over the config, so the owner
    can switch a persona on without a code change */
