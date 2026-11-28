@@ -1,8 +1,8 @@
 """Placeholder artwork of Made in Oman Gate, drawn from data only (no photo of another platform, no flag or logo of another country):
 the share picture, the hero and about posters, the call backdrop and one card per governorate (the outline of Oman from data/world.js,
 Natural Earth, with the governorate's seat marked), in the site's green with the red band of the Omani flag at the edge. The official
-logo is the owner's (img/logo-original.png, img/logo-site.png, 2026-11-28) and is never drawn here. The owner replaces the posters with
-real photographs (docs/OWNER-TODO.md); the file names stay the same.
+logo is the owner's (img/logo-original.png, img/logo-site.png, 2026-11-28) and is never drawn here. Real photographs replaced them
+(docs/PHOTO-CREDITS.md, 2026-11-28); a file listed there is never redrawn (real()).
 Usage (repo root): python3 -I tools/make_om_images.py      (needs Pillow with raqm for the Arabic shaping; fonts in tools/assets)"""
 import json, os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -54,7 +54,16 @@ GOV = [("MCT", "مسقط", "Muscat", 58.405, 23.588), ("DHO", "ظفار", "Dhofa
        ("DHA", "الظاهرة", "Ad Dhahirah", 56.357, 23.103), ("WUS", "الوسطى", "Al Wusta", 56.470, 19.960)]
 SEATS = [(58.405, 23.588), (56.730, 24.342), (54.101, 17.017), (57.634, 19.623), (59.530, 22.569)]   # Muscat, Sohar, Salalah, Duqm, Sur
 
+def real(path):
+    """True for a real photograph listed in docs/PHOTO-CREDITS.md (owner 2026-11-28): it is never redrawn or overwritten here"""
+    try:
+        return ('`img/%s`' % os.path.basename(path)) in open(B + 'docs/PHOTO-CREDITS.md', encoding='utf-8').read()
+    except OSError:
+        return False
+
 def poster(path, size, title_ar, title_en, sub=None, jpg_q=84):
+    if real(path):
+        return  # a real photograph (docs/PHOTO-CREDITS.md)
     im = grad(size, (0, 92, 46), (2, 30, 16)); d = ImageDraw.Draw(im)
     for x in range(0, size[0], 48): d.line([(x, 0), (x, size[1])], fill=(8, 102, 54), width=1)
     for y in range(0, size[1], 48): d.line([(0, y), (size[0], y)], fill=(8, 102, 54), width=1)
@@ -70,6 +79,8 @@ def poster(path, size, title_ar, title_en, sub=None, jpg_q=84):
 
 def governorate_cards():
     for code, a, e, lon, lat in GOV:
+        if real(B + 'img/rg-%s.jpg' % code):
+            continue  # a real photograph (docs/PHOTO-CREDITS.md)
         size = (1200, 675); im = grad(size, (0, 86, 43), (2, 28, 15)); d = ImageDraw.Draw(im)
         band(d, 56, size[1])
         draw_oman(im, (130, 30, 640, 645), (20, 140, 76, 230), (240, 214, 160, 255), dots=[(lon, lat, 16, RED)])
