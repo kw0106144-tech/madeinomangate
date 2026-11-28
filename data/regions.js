@@ -31,7 +31,7 @@
   function opts(sel, all) { return '<option value="">' + (all || "كل المحافظات") + '</option>' + L.map(function (r) { return '<option value="' + r[0] + '"' + (r[0] === sel ? " selected" : "") + '>' + r[1] + '</option>'; }).join(""); }
   var IMG = {"MCT": ["img/rg-MCT.jpg", "https://commons.wikimedia.org/wiki/File:Muttrah_Corniche_2.jpg"], "DHO": ["img/rg-DHO.jpg", "https://commons.wikimedia.org/wiki/File:OM-Salalah-hafen.jpg"], "MUS": ["img/rg-MUS.jpg", ""], "BUR": ["img/rg-BUR.jpg", "https://commons.wikimedia.org/wiki/File:SULTAN_QABOOS_MASJID_AL_BURAIMI.jpg"], "DAK": ["img/rg-DAK.jpg", "https://commons.wikimedia.org/wiki/File:Nizwa_Fort_and_Minaret_of_Friday_Mosque.JPG"], "BTN": ["img/rg-BTN.jpg", "https://commons.wikimedia.org/wiki/File:Sohar_Fort_%2850931966771%29.jpg"], "BTS": ["img/rg-BTS.jpg", "https://commons.wikimedia.org/wiki/File:Al_Rustaq_Fort_05.jpg"], "SHS": ["img/rg-SHS.jpg", "https://commons.wikimedia.org/wiki/File:Oman%2C_Sur%2C_Dhow_shipyard.jpg"], "SHN": ["img/rg-SHN.jpg", "https://commons.wikimedia.org/wiki/File:Wadi_Bani_Khalid_East_RB.jpg"], "DHA": ["img/rg-DHA.jpg", "https://commons.wikimedia.org/wiki/File:Ibri%2C_Oman_%282013%29.jpg"], "WUS": ["img/rg-WUS.jpg", "https://commons.wikimedia.org/wiki/File:Duqm_Fishing_Port.jpg"]};
   window.MIGREG = {
-    list: L, by: BY, of: of, seller: seller, opts: opts,
+    list: L, by: BY, of: of, seller: seller, opts: opts, country: "عُمان",  /* a nation-wide item (no region) */
     img: function (c) { return (IMG[c] || ["img/hero.jpg", ""])[0]; }, credit: function (c) { return (IMG[c] || ["", ""])[1]; },
     name: function (c) { return BY[c] ? BY[c][1] : "غير محددة"; },
     url: function (c) { return "region.html#" + c; },
