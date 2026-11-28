@@ -32,3 +32,24 @@ panoramio.jpg", CC BY 3.0, was refused by Wikimedia's rate limit). It is not lis
 
 Licence texts: CC BY 2.0 / 3.0 / 4.0, CC BY-SA 2.0 / 2.5 / 3.0 / 4.0 at creativecommons.org; CC0 = no rights reserved;
 public domain = released without copyright by the author (as stated on the file page).
+
+## Logos
+
+The home page strip «شركاء المنصة» (`home2.part.html`) shows, until member companies with logos register, the logos of companies of the
+factory directory (`data/factories.js`; the caption under the title says «شركات من دليل المصانع» / "Companies in the factory directory"),
+each linking to its profile page (owner 2026-11-29). Each logo is the company's own official logo, taken from the logo file its own
+official website serves (2026-11-29); nothing in it was redrawn. **The logo is the company's trademark, shown to identify the company in the
+directory.** Changes: the margins trimmed and the file resized (at most 160 px tall); SVG files rasterized to PNG.
+
+| File | Company | Logo source page | Logo file |
+|---|---|---|---|
+| `img/plogos/sohar-aluminium.png` | صحار للألمنيوم / Sohar Aluminium | https://www.sohar-aluminium.com/ | https://www.sohar-aluminium.com/sites/default/files/soharlogo.png |
+| `img/plogos/oman-cables.png` | عُمان للكابلات / Oman Cables | https://omancables.com/ | https://omancables.com/wp-content/uploads/2026/05/logo.png |
+| `img/plogos/omifco.png` | الشركة العمانية الهندية للسماد (أوميفكو) / OMIFCO | https://www.omifco.com/ | https://www.omifco.com/brand/newlogomark.svg |
+| `img/plogos/jindal-steel-oman.png` | جندال للصلب عُمان / Jindal Steel Oman | https://www.jindalsteel.om/ | https://www.jindalsteel.om/images/logos/jindal-steel-logo-black.svg |
+| `img/plogos/a-saffa-food-processing-spc.png` | الصفاء للصناعات الغذائية / A'Saffa Foods | https://www.asaffa.com/ | https://www.asaffa.com/wp-content/uploads/2024/10/ASAFFA-FOODS-LOGO-01-e1728751486155-768x169.png |
+| `img/plogos/oman-chlorine-s-a-o-g.png` | عُمان كلورين / Oman Chlorine | https://omanchlorine.com/ | https://omanchlorine.com/assets/images/oman-chlorine-logo.png |
+| `img/plogos/voltamp-transformers-oman-saoc.png` | فولتامب للمحولات / Voltamp Transformers Oman | https://voltampoman.com/ | https://voltampoman.com/wp-content/uploads/2023/03/volta-logo.png |
+| `img/plogos/dhofar-fisheries-food-industries-s-a-o-c.png` | ظفار للصناعات السمكية والغذائية / Dhofar Fisheries & Food Industries | https://dhofarfisheries.com/ | https://dhofarfisheries.com/wp-content/uploads/2020/04/cropped-logo-tranparent.png |
+| `img/plogos/national-biscuit-industries-lto-saog.png` | الشركة الوطنية لصناعة البسكويت / National Biscuit Industries | https://www.nationalbiscuits.com.om/ | https://www.nationalbiscuits.com.om/images/logo.png |
+| `img/plogos/al-jazeera-steel-products-company-s-a-o-g.png` | الجزيرة للمنتجات الحديدية / Al Jazeera Steel Products | https://www.jazeerasteel.com/ | https://www.jazeerasteel.com/images/logo.png |
