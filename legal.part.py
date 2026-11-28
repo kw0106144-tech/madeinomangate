@@ -28,6 +28,10 @@ LEGAL_CSS = COMMON_CSS + '''
 .lg-laws a:hover { border-color: var(--green); } .lg-laws small { color: var(--muted); }
 .lg-help { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: linear-gradient(90deg, #005A2B, #00843D); color: #fff; border-radius: 16px; padding: 18px 20px; }
 .lg-help b { font-size: 1.05rem; } .lg-help .btn { background: #fff; color: #005A2B; }
+.lg-ph { list-style: none; padding: 0 !important; display: grid; gap: 8px; }
+.lg-ph li { display: flex; gap: 12px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; line-height: 1.7; font-size: .9rem; }
+.lg-ph img { width: 96px; height: 54px; object-fit: cover; border-radius: 8px; flex: none; }
+.lg-ph div { min-width: 0; overflow-wrap: anywhere; } .lg-ph small { color: var(--muted); } .lg-ph bdi[dir] { white-space: nowrap; }
 mark.lgm { background: #FFE58F; padding: 0 2px; border-radius: 3px; }
 @media (max-width: 900px) { .lg-wrap { grid-template-columns: 1fr; } .lg-side { position: static; flex-direction: row; overflow-x: auto; padding: 8px; } .lg-side input { display: none; } .lg-side a { white-space: nowrap; flex: none; } .lg-doc { padding: 18px 16px; } }
 @media print { .site-hdr, .util, .site-ftr, .lg-side, .lg-cards, .lg-help, .phero, .lg-meta button, .wa-float, .sanad, .sanad-btn, .sanad-tip { display: none !important; } .lg-doc { border: 0; padding: 0; } .lg-doc article { display: block !important; page-break-after: always; } }
@@ -45,6 +49,7 @@ LG = [
  ('cookies', '🍪', 'سياسة ملفات الارتباط', 'أنواع ملفات الارتباط وأغراضها وطريقة التحكم بها.'),
  ('complaints', '⚖️', 'الشكاوى وتسوية النزاعات', 'آلية الشكوى، والمدد، والقانون الواجب التطبيق والاختصاص القضائي.'),
  ('laws', '📚', 'القوانين والتشريعات المرجعية', 'التشريعات العمانية التي تستند إليها سياسات المنصة.'),
+ ('photos', '🖼️', 'مصادر الصور', 'مصوّرو الصور الحقيقية في المنصة وتراخيصها وروابطها الأصلية.'),
 ]
 
 LG_BODY = {
@@ -113,6 +118,32 @@ LG_BODY = {
 <a href="https://mjla.gov.om/" rel="noopener" target="_blank"><b>قانون المناقصات</b><small>المرسوم السلطاني رقم 36/2008 – المرجع لمشتريات الجهات الحكومية</small></a>
 </div>''',
 }
+
+# «مصادر الصور / Photo credits»: the real photographs of the site (docs/PHOTO-CREDITS.md) with the author, the licence and the
+# original's link that their licences require; (file, where it is used, subject, author, licence, licence URL, Commons page)
+PHOTOS = [
+ ('img/og-cover.jpg', 'صورة المشاركة على الشبكات الاجتماعية', 'كورنيش مطرح عند الغروب – مسقط', 'Andrew Moore', 'CC BY-SA 2.0', 'https://creativecommons.org/licenses/by-sa/2.0', 'https://commons.wikimedia.org/wiki/File:Desert_Dusk_I._Muttrah_Corniche.jpg'),
+ ('img/hero-poster.jpg', 'الصورة الرئيسية للصفحة الأولى', 'مصفاة الدقم – محافظة الوسطى', 'AbdullahAlMaani', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Duqm_Refinery.jpg'),
+ ('img/hero.jpg', 'صورة الخلفية العامة للصفحات', 'الحوض الجاف في الدقم', 'AbdullahAlMaani', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Duqm_DryDock.jpg'),
+ ('img/about-poster.jpg', 'صورة صفحة عن المنصة', 'ميناء السلطان قابوس في مطرح – مسقط', 'Abubakr Saeed from Muscat, Oman, Sudan', 'CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0', 'https://commons.wikimedia.org/wiki/File:Maritime_Majesty_-_Flickr_-_Abubakr_Saeed.jpg'),
+ ('img/office-backdrop.jpg', 'خلفية المكالمة المرئية مع المساعدين', 'مساحة عمل مشتركة حديثة', 'Nguyendinhtruong2020', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Winplace-coworking-space.jpg'),
+ ('img/rg-MCT.jpg', 'صورة محافظة مسقط', 'كورنيش مطرح وقلعة مطرح – مسقط', 'Juozas Šalna', 'CC BY 2.0', 'https://creativecommons.org/licenses/by/2.0', 'https://commons.wikimedia.org/wiki/File:Muttrah_Corniche_2.jpg'),
+ ('img/rg-DHO.jpg', 'صورة محافظة ظفار', 'ميناء صلالة', 'Balou46', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:OM-Salalah-hafen.jpg'),
+ ('img/rg-BUR.jpg', 'صورة محافظة البريمي', 'جامع السلطان قابوس في البريمي', 'Jabirzaan241', 'CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0', 'https://commons.wikimedia.org/wiki/File:SULTAN_QABOOS_MASJID_AL_BURAIMI.jpg'),
+ ('img/rg-DAK.jpg', 'صورة محافظة الداخلية', 'قلعة نزوى ومئذنة الجامع', 'Martin Falbisoner', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Nizwa_Fort_and_Minaret_of_Friday_Mosque.JPG'),
+ ('img/rg-BTN.jpg', 'صورة محافظة شمال الباطنة', 'قلعة صحار', 'Vilphy Pulickan from Sohar, Oman', 'CC BY 2.0', 'https://creativecommons.org/licenses/by/2.0', 'https://commons.wikimedia.org/wiki/File:Sohar_Fort_%2850931966771%29.jpg'),
+ ('img/rg-BTS.jpg', 'صورة محافظة جنوب الباطنة', 'قلعة الرستاق', 'Davide Mauro', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Al_Rustaq_Fort_05.jpg'),
+ ('img/rg-SHS.jpg', 'صورة محافظة جنوب الشرقية', 'مصنع السفن الخشبية في صور', 'Dr. Thomas Liptak', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Oman%2C_Sur%2C_Dhow_shipyard.jpg'),
+ ('img/rg-SHN.jpg', 'صورة محافظة شمال الشرقية', 'وادي بني خالد', 'Richard Bartz', 'CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0', 'https://commons.wikimedia.org/wiki/File:Wadi_Bani_Khalid_East_RB.jpg'),
+ ('img/rg-DHA.jpg', 'صورة محافظة الظاهرة', 'قلعة عبري', 'J. R. Schmid', 'CC BY 3.0', 'https://creativecommons.org/licenses/by/3.0', 'https://commons.wikimedia.org/wiki/File:Ibri%2C_Oman_%282013%29.jpg'),
+ ('img/rg-WUS.jpg', 'صورة محافظة الوسطى', 'ميناء الصيد في الدقم', 'AbdullahAlMaani', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Duqm_Fishing_Port.jpg'),
+]
+
+def _ph_li(p):
+    lic = ('<a href="' + p[5] + '" target="_blank" rel="noopener license">' + p[4] + '</a>') if p[5] else p[4]
+    return ('<li><img src="' + p[0] + '" alt="" loading="lazy" width="96" height="54"><div><b>' + p[2] + '</b> <small>(' + p[1] + ')</small><br><span>تصوير:</span> '
+            '<bdi>' + p[3] + '</bdi> · <bdi dir="ltr">' + lic + '</bdi> · <a href="' + p[6] + '" target="_blank" rel="noopener">ويكيميديا كومنز ↗</a></div></li>')
+LG_BODY['photos'] = '<p>' + 'الصور الحقيقية في المنصة من ويكيميديا كومنز، وكل صورة منها منشورة بترخيص يسمح بإعادة استخدامها تجارياً. ونذكر هنا لكل صورة مصوّرها وترخيصها ورابط الصورة الأصلية كما تشترط تراخيصها.' + '</p><ul class="lg-ph">' + ''.join(_ph_li(p) for p in PHOTOS) + '</ul><p>' + 'عُدّلت الصور بالقص وتغيير المقاس فقط، والصور المنشورة بترخيص CC BY-SA متاحة بعد التعديل بالترخيص نفسه. أما الشعار وصور المساعدين فمن صاحب المنصة.' + '</p>'
 
 def _lg_page():
     cards = ''.join('<a href="#%s" data-lg="%s"><span class="i">%s</span><b>%s</b><small>%s</small></a>' % (k, k, i, t, d) for k, i, t, d in LG)

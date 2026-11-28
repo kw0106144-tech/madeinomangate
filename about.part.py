@@ -134,7 +134,7 @@ PAGES['about'] = ('عن المنصة – صنع في عمان', 'home', COMMON_C
       <p>نقدّم لكل مصنع ملفاً رقمياً متكاملاً، وسوقاً إلكترونية لمنتجاته، ومتابعة للمناقصات وطلبات عروض الأسعار والمشاريع في <b>المحافظات الإحدى عشرة</b>، ونفتح له مسارات إلى خمسة أسواق: المحلي والخليجي والأفريقي والآسيوي والأوروبي، دعماً للمنتج الوطني وعلامة «صنع في عمان».</p>
       <p>واليوم نواصل المسيرة تحت مظلة <b>اتحاد الصناعات لدول مجلس التعاون الخليجي</b>، ضمن منظومة المنصات الوطنية التي تربط الصناعة الخليجية بالأسواق الإقليمية والعالمية.</p>
     </div>
-    <figure class="apic"><img src="img/about-poster.jpg" alt="شعار منصة صنع في عمان" loading="lazy"><figcaption>منصة صنع في عمان · Made in Oman Gate<small>بوابة المنتج الصناعي العماني إلى الأسواق منذ 2020</small></figcaption></figure>
+    <figure class="apic"><img src="img/about-poster.jpg" alt="ميناء السلطان قابوس في مطرح – مسقط" loading="lazy"><figcaption>منصة صنع في عمان · Made in Oman Gate<small>بوابة المنتج الصناعي العماني إلى الأسواق منذ 2020</small></figcaption></figure>
   </div>
   <div class="astats" id="astats"><div><b data-n="6" data-s="+" id="stY">0</b><span>سنوات في الخدمة</span></div><div><b data-n="{{N_DIR}}">0</b><span>مصنع وشركة في الدليل</span></div><div><b data-n="{{N_SEC}}">0</b><span>قطاعاً صناعياً</span></div><div><b data-n="{{N_ZONES}}" id="stZ">0</b><span>منطقة صناعية وحرة</span></div><div><b data-n="8">0</b><span>محافظات</span></div><div><b data-n="5">0</b><span>أسواق مستهدفة</span></div></div>
 </div></section>
