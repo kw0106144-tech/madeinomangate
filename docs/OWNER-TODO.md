@@ -54,6 +54,9 @@
      `salem_register_problem`، `salem_lookup`) بتتعمل بسرّها مع كل نشر (متغير المستودع `ANAM_CONNECT`، شغّال من غير ما يتحط؛ `ANAM_CONNECT=0` يوقفه،
      `deploy/ci-deploy.sh`) على عنوان `https://www.madeinomangate.com`، وبعدها اتضافت لقايمة أدوات الشخصيتين في Anam (مرة واحدة). التوصيل بيعدّل بس
      الأدوات اللي عنوانها على موقع عُمان، وما يلمسش أداة بنفس الاسم لمنصة تانية.
+     أول توصيل (2026-11-28): `reem_web_search` `a8751981-70e7-44da-852c-acdea410dec1`، `reem_web_hunt` `d7ae3001-1089-4fbf-9dca-782ef45e517d`،
+     `salem_lookup` `a9de9e1a-956a-42a7-86c6-99d5bb70b323`، `report_register_problem` `99a00881-91a8-478f-9237-00db2a125bc4`،
+     `salem_register_problem` `50acfae3-13db-4f75-abe9-a8bec1a3c8a3` — ريم عندها أداتي البحث وأداة التبليغ، وسالم عنده أداتي البحث و`salem_lookup` و`salem_register_problem`.
    - المقاطع: `media/reem/reem-cut-idle.mp4` (حركة الأفاتار وهي ساكتة) و`reem-cut-home.mp4` (ترحيبها، فيديو Anam
      `avv_f0346f20-a720-4fe9-ba68-158371b4ebb1`) — مقصوصة من غير خلفية زي مريم وشيخة؛ و`media/reem/reem-idle.mp4` و`media/salem/salem-idle.mp4`
      (حركة كل واحد في صورته في صفحته وصفحة المستشار). نص ترحيب ريم: «حياكم الله في منصة صنع في عمان! أنا ريم، مسؤولة التسجيل في المنصة.
