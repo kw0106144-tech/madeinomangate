@@ -11,8 +11,8 @@ on:
         type: choice
         options: [check, apply, remove]
         default: check
-  # schedule:
-  #   - cron: "17 3 * * 1"
+  schedule:
+    - cron: "17 3 * * 1"  # weekly refresh, on since the domain points at the new site (owner 2026-11-28)
 
 permissions:
   contents: read
