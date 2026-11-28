@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""The blank INVOICE page of Made in Qatar Gate (A4, Arabic, right to left), on the Saudi platform's Arabic invoice template (2026-11-28),
-adapted to Qatar (owner 2026-11-28): «مفيش ضريبه», so a plain invoice («فاتورة»): no VAT line, no VAT number, no tax QR; and «بيانات
+"""The blank INVOICE page of Made in Oman Gate (A4, Arabic, right to left), on the Saudi platform's Arabic invoice template (2026-11-28),
+adapted to Oman (owner 2026-11-28): «مفيش ضريبه», so a plain invoice («فاتورة»): no VAT line, no VAT number, no tax QR; and «بيانات
 الفاتوره وده بيانات الحساب البنكي واخر في اخرها بيانات التواصل»: the invoice data, the bank account block, the contacts at the very end.
 
-  - header: the platform's logo (img/logo-site.png), «منصة صنع في قطر» / Made in Qatar Gate and its operator (tools/invoice/seller.json),
+  - header: the platform's logo (img/logo-site.png), «منصة صنع في عمان» / Made in Oman Gate and its operator (tools/invoice/seller.json),
     the title «فاتورة»;
   - the invoice data: number, date, status; the customer block (heading only: the rows come from each member's registration); the line
-    table (description, quantity, unit price, amount) and the totals (total = subtotal, in QAR);
+    table (description, quantity, unit price, amount) and the totals (total = subtotal, in OMR);
   - the bank account block (labels here, the values are written as text by invoice-pdf.js);
   - the contacts at the foot of the page.
 Drawn with Pillow (libraqm shapes the Arabic) at 200 dpi. render(seller) -> (PIL.Image, layout): the background, and where each value
@@ -25,8 +25,8 @@ DPI = 200
 S = DPI / 72.0
 PW, PH = 595.276, 841.89                                     # A4 in points
 L, R = 40.0, 555.0
-# the site's maroon (factory-profile.html --green / --green-deep / --green-soft)
-BRAND, DEEP, SOFT, TXT, MUT, LINE, HEAD = "#8A1538", "#5E0F27", "#F8EEF1", "#1D1D1B", "#5A5A58", "#B9AEB1", "#F3E7EB"
+# the site's green (factory-profile.html --green / --green-deep / --green-soft)
+BRAND, DEEP, SOFT, TXT, MUT, LINE, HEAD = "#00843D", "#005A2B", "#EEF9F2", "#1D1D1B", "#5A5A58", "#B9AEB1", "#F3E7EB"
 
 
 def render(seller):
@@ -123,19 +123,19 @@ def render(seller):
     rect(L, tt + 38, tx, tt + 64, fill=SOFT)
     text(tx - 6, tt + 56, "الإجمالي :", "Bold", 12, BRAND)
     field("total", L + 6, tx - 70, tt + 56, 12, "semi", "l", "brand")
-    text(R, tt + 22, "جميع المبالغ بالريال القطري (QAR).", "Regular", 8.5, MUT)
+    text(R, tt + 22, "جميع المبالغ بالريال العماني (OMR).", "Regular", 8.5, MUT)
 
     # ---- the bank account block ----
     bt = tt + 100
     heading(bt, "بيانات الحساب البنكي")
-    rect(L, bt + 14, R, bt + 14 + 5 * 19 + 10, outline=LINE, w=0.7)
+    rect(L, bt + 14, R, bt + 14 + 6 * 19 + 10, outline=LINE, w=0.7)
     colon = R - 92
-    for i, (lab, name) in enumerate([("اسم الحساب", "b_name"), ("رقم الحساب", "b_account"), ("اسم البنك", "b_bank"), ("الآيبان", "b_iban"), ("الدولة", "b_country")]):
+    for i, (lab, name) in enumerate([("اسم الحساب", "b_name"), ("رقم الحساب", "b_account"), ("اسم البنك", "b_bank"), ("الآيبان", "b_iban"), ("السويفت", "b_swift"), ("الدولة", "b_country")]):
         t = bt + 34 + i * 19
         text(R - 10, t, lab, "SemiBold", 10)
         text(colon, t, ":", "SemiBold", 10, anchor="m")
-        field(name, L + 10, colon - 6, t, 10.5, "semi" if name in ("b_name", "b_iban", "b_account") else "reg", "r")
-    end = bt + 14 + 5 * 19 + 10
+        field(name, L + 10, colon - 6, t, 10.5, "semi" if name in ("b_name", "b_iban", "b_account", "b_swift") else "reg", "r")
+    end = bt + 14 + 6 * 19 + 10
 
     # ---- the contacts, at the very end of the page ----
     hline(L, R, PH - 62, BRAND, 0.8)

@@ -1,6 +1,6 @@
 <style>
 /* Live home: night-hub hero with animated network + cycling onboarding card → count-up stats → live opportunities board (3 cols) → video → moving sponsors → markets cards → members directory → reports (bars + donut + awards) → steps demo → winners table → platforms → products → news */
-.util { background: var(--green-deep); color: #F3E6EA; font-size: .8rem; }
+.util { background: var(--green-deep); color: #E6F0EA; font-size: .8rem; }
 .util .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 18px; padding-block: 6px; }
 .util .g { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .util button { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); color: #fff; border-radius: 6px; padding: 0 9px; cursor: pointer; font-size: .78rem; line-height: 1.8; }
@@ -12,11 +12,11 @@
 .ticker .track { flex: 1; overflow: hidden; }
 .ticker .run { display: inline-flex; gap: 36px; white-space: nowrap; padding: 6px 0; animation: tick 70s linear infinite; }
 .ticker:hover .run { animation-play-state: paused; }
-.up { color: #8A1538; font-weight: 700; } .dn { color: #C0392B; font-weight: 700; }
+.up { color: #00843D; font-weight: 700; } .dn { color: #C0392B; font-weight: 700; }
 @keyframes tick { from { transform: translateX(0); } to { transform: translateX(50%); } }
 
 /* HERO */
-.hero { position: relative; overflow: hidden; background: #1A0610; color: #fff; }
+.hero { position: relative; overflow: hidden; background: #04190E; color: #fff; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4,25,14,.15), rgba(4,25,14,.75) 70%); pointer-events: none; }
 .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; padding-block: 56px 30px; }
@@ -33,28 +33,28 @@
 .onb .top { display: flex; justify-content: space-between; align-items: center; font-size: .82rem; color: #64748B; }
 .onb .top b { color: #0F172A; font-size: .95rem; }
 .onb .stage { display: flex; gap: 12px; align-items: center; background: #F0FDF4; border-radius: 12px; padding: 12px; }
-.onb .stage .ic { width: 44px; height: 44px; border-radius: 12px; background: #8A1538; color: #fff; display: grid; place-items: center; font-size: 1.3rem; flex: none; }
+.onb .stage .ic { width: 44px; height: 44px; border-radius: 12px; background: #00843D; color: #fff; display: grid; place-items: center; font-size: 1.3rem; flex: none; }
 .onb .stage b { display: block; font-size: 1rem; }
 .onb .stage small { color: #64748B; font-size: .8rem; }
 .onb .co { border: 1px solid #E2E8F0; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
 .onb .co .r { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.onb .co .lg { width: 40px; height: 40px; border-radius: 10px; background: #5E0F27; color: #fff; display: grid; place-items: center; font-weight: 800; }
+.onb .co .lg { width: 40px; height: 40px; border-radius: 10px; background: #005A2B; color: #fff; display: grid; place-items: center; font-weight: 800; }
 .onb .obar { height: 8px; border-radius: 99px; background: #F1F5F9; overflow: hidden; }
-.onb .obar b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #9C6F24, #8A1538); transition: width .8s ease; }
+.onb .obar b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #D2172A, #00843D); transition: width .8s ease; }
 .onb ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: .86rem; }
 .onb li { display: flex; gap: 8px; align-items: center; color: #94A3B8; transition: color .3s ease; }
 .onb li .ck { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #CBD5E1; display: grid; place-items: center; font-size: .7rem; transition: all .3s ease; flex: none; }
 .onb li.done { color: #0F172A; }
-.onb li.done .ck { background: #8A1538; border-color: #8A1538; color: #fff; }
+.onb li.done .ck { background: #00843D; border-color: #00843D; color: #fff; }
 .onb .dots { display: flex; gap: 5px; }
 .onb .dots i { flex: 1; height: 4px; border-radius: 99px; background: #E2E8F0; transition: background .3s ease; }
-.onb .dots i.on { background: #8A1538; }
-.badge-ok { display: inline-flex; align-items: center; gap: 4px; background: #8A1538; color: #fff; font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 99px; transform: scale(0); transition: transform .3s cubic-bezier(.3,1.6,.6,1); }
+.onb .dots i.on { background: #00843D; }
+.badge-ok { display: inline-flex; align-items: center; gap: 4px; background: #00843D; color: #fff; font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 99px; transform: scale(0); transition: transform .3s cubic-bezier(.3,1.6,.6,1); }
 .badge-ok.show { transform: scale(1); }
 .sbox { grid-column: 1 / -1; background: #fff; border-radius: 16px; padding: 10px; color: #0F172A; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 20px 50px -20px rgba(0,0,0,.6); }
 .stabs { display: flex; gap: 4px; flex-wrap: wrap; }
 .stabs button { border: 1px solid #E2E8F0; background: #F8FAFC; border-radius: 8px; padding: 4px 12px; font-weight: 700; font-size: .85rem; cursor: pointer; color: #475569; }
-.stabs button.on { background: #8A1538; border-color: #8A1538; color: #fff; }
+.stabs button.on { background: #00843D; border-color: #00843D; color: #fff; }
 .srow { display: flex; gap: 8px; flex-wrap: wrap; }
 .srow input, .srow select { font: inherit; color: #0F172A; border: 1px solid #E2E8F0; border-radius: 10px; padding: 10px 12px; background: #fff; min-width: 0; }
 .srow input { flex: 2 1 220px; }
@@ -62,7 +62,7 @@
 .kpis { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .kpis a { display: block; } .kpis a > div { transition: transform .2s ease, background .2s ease; } .kpis a:hover > div { transform: translateY(-3px); background: rgba(255,255,255,.12); }
 .kpis div { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; backdrop-filter: blur(6px); }
-.kpis .ic { width: 42px; height: 42px; border-radius: 10px; background: rgba(156,111,36,.18); color: var(--gold); display: grid; place-items: center; font-size: 1.2rem; flex: none; }
+.kpis .ic { width: 42px; height: 42px; border-radius: 10px; background: rgba(210,23,42,.18); color: var(--gold); display: grid; place-items: center; font-size: 1.2rem; flex: none; }
 .kpis b { display: block; font-size: 1.6rem; font-weight: 800; line-height: 1.2; }
 .kpis span { font-size: .8rem; opacity: .8; }
 @media (max-width: 960px) { .hero .wrap { grid-template-columns: 1fr; } .onb { justify-self: stretch; max-width: none; } .kpis { grid-template-columns: repeat(2, 1fr); } }
@@ -81,7 +81,7 @@
 .more { font-weight: 700; color: var(--green); white-space: nowrap; }
 .reveal { transition: transform .6s ease, opacity .6s ease; }
 .reveal.pre { transform: translateY(18px); opacity: .55; }
-.chip-red { background: #FBF3E4; color: #C0392B; }
+.chip-red { background: #FDECEE; color: #C0392B; }
 .chip-amber { background: #FFF4E0; color: #A86400; }
 .note { font-size: .76rem; color: var(--muted); margin-top: 10px; display: inline-flex; gap: 5px; align-items: center; }
 .note::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
@@ -127,11 +127,11 @@
 
 /* Video */
 .vids { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.vid { border-radius: 18px; overflow: hidden; position: relative; aspect-ratio: 16/9; max-width: 100%; border: 2px solid rgba(156,111,36,.6); background: #1A0610; cursor: pointer; }
+.vid { border-radius: 18px; overflow: hidden; position: relative; aspect-ratio: 16/9; max-width: 100%; border: 2px solid rgba(210,23,42,.6); background: #04190E; cursor: pointer; }
 .vid canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .vid .cap { position: absolute; inset-inline: 16px; bottom: 14px; display: flex; justify-content: space-between; align-items: end; gap: 10px; }
 .vid .cap b { font-size: 1.15rem; }
-.vid .play { position: absolute; inset: 0; margin: auto; width: 74px; height: 74px; border-radius: 50%; background: rgba(255,255,255,.95); color: #5E0F27; display: grid; place-items: center; box-shadow: 0 0 0 0 rgba(255,255,255,.5); animation: ring 2.4s infinite; }
+.vid .play { position: absolute; inset: 0; margin: auto; width: 74px; height: 74px; border-radius: 50%; background: rgba(255,255,255,.95); color: #005A2B; display: grid; place-items: center; box-shadow: 0 0 0 0 rgba(255,255,255,.5); animation: ring 2.4s infinite; }
 @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.45); } 80% { box-shadow: 0 0 0 22px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } }
 .vid .sound { position: absolute; top: 12px; inset-inline-start: 12px; background: rgba(0,0,0,.5); color: #fff; font-size: .78rem; border-radius: 99px; padding: 2px 10px; }
 .vacts { display: flex; justify-content: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
@@ -148,7 +148,7 @@
 .sprun { display: inline-flex; gap: 14px; animation: tick 50s linear infinite; }
 .spstrip:hover .sprun { animation-play-state: paused; }
 .sp { width: 290px; min-height: 100px; border-radius: 12px; display: flex; align-items: center; gap: 12px; padding: 24px 14px 10px; flex: none; background: var(--surface); border: 1px solid var(--line); border-inline-start: 4px solid var(--green); color: var(--fg); position: relative; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-.sp:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -16px rgba(94,15,39,.45); border-color: var(--green); }
+.sp:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -16px rgba(11,77,43,.45); border-color: var(--green); }
 .sp b { font-size: .92rem; display: block; line-height: 1.4; }
 .sp small { color: var(--muted); font-size: .76rem; display: block; }
 .sp .lg { width: 50px; height: 50px; border-radius: 10px; background: var(--green-soft); color: var(--green); display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; flex: none; overflow: hidden; border: 1px solid var(--line); }
@@ -185,7 +185,7 @@
 .mem .cv { display: block; height: 104px; margin: -16px -16px 0; border-radius: 14px 14px 0 0; background-size: cover; background-position: center; position: relative; }
 .mem .cv::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(0deg, rgba(4,25,14,.55), rgba(4,25,14,0) 60%); }
 .mem .top h3 { padding-top: 34px; }
-.mem .lg { width: 58px; height: 58px; box-shadow: 0 6px 16px -8px rgba(0,0,0,.4); border-radius: 12px; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; font-weight: 800; color: #8A1538; padding: 3px; flex: none; overflow: hidden; }
+.mem .lg { width: 58px; height: 58px; box-shadow: 0 6px 16px -8px rgba(0,0,0,.4); border-radius: 12px; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; font-weight: 800; color: #00843D; padding: 3px; flex: none; overflow: hidden; }
 .mem .lg img { max-width: 100%; max-height: 100%; }
 .mem h3 { font-size: .92rem; font-weight: 800; line-height: 1.45; }
 .mem .sec { padding: 0; font-size: .76rem; color: var(--gold-deep); font-weight: 700; }
@@ -241,15 +241,15 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
 .st small { color: var(--muted); font-size: .84rem; }
 .st.on { border-color: var(--green); background: var(--green-soft); box-shadow: 0 10px 24px -16px rgba(0,0,0,.3); }
 .st.on .n { background: var(--green); color: #fff; }
-.demo { background: #1A0610; border-radius: 18px; padding: 18px; min-height: 340px; position: relative; overflow: hidden; }
+.demo { background: #04190E; border-radius: 18px; padding: 18px; min-height: 340px; position: relative; overflow: hidden; }
 .screen { background: #fff; color: #0F172A; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; position: relative; }
 .screen .hd { display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
 .mrow { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border: 1px solid #E2E8F0; border-radius: 9px; font-size: .86rem; transition: all .25s ease; }
-.mrow.hot { border-color: #9C6F24; background: #FBF3E4; }
-.mrow.pick { border-color: #8A1538; background: #EAF7EF; }
-.mrow span:last-child { font-size: .75rem; font-weight: 700; color: #8A1538; }
+.mrow.hot { border-color: #D2172A; background: #FDECEE; }
+.mrow.pick { border-color: #00843D; background: #EAF7EF; }
+.mrow span:last-child { font-size: .75rem; font-weight: 700; color: #00843D; }
 .cursor { position: absolute; width: 22px; height: 22px; pointer-events: none; transition: left .7s cubic-bezier(.4,0,.2,1), top .7s cubic-bezier(.4,0,.2,1); z-index: 3; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
-.dbox { margin-top: 10px; background: #8A1538; color: #fff; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: .86rem; transform: translateY(8px); opacity: 0; transition: all .35s ease; }
+.dbox { margin-top: 10px; background: #00843D; color: #fff; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: .86rem; transform: translateY(8px); opacity: 0; transition: all .35s ease; }
 .dbox.show { transform: none; opacity: 1; }
 @media (max-width: 860px) { .steps-wrap { grid-template-columns: 1fr; } }
 
@@ -292,7 +292,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
 .mcx-arrows button:hover { background: var(--green); color: #fff; border-color: var(--green); }
 .mcx-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(270px, calc((100% - 48px) / 4)); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 8px; scrollbar-width: thin; }
 .nc { scroll-snap-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; color: var(--fg); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-.nc:hover { transform: translateY(-4px); box-shadow: 0 18px 30px -22px rgba(94,15,39,.55); border-color: var(--green); }
+.nc:hover { transform: translateY(-4px); box-shadow: 0 18px 30px -22px rgba(11,77,43,.55); border-color: var(--green); }
 .nc .im { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--sunken); }
 .nc .im img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 .nc:hover .im img { transform: scale(1.06); }
@@ -333,7 +333,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
 .plogos-track { display: inline-flex; gap: 16px; animation: tick 38s linear infinite; }
 .plogos-run:hover .plogos-track { animation-play-state: paused; }
 .pl { flex: none; width: 190px; height: 92px; border-radius: 14px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; padding: 12px 16px; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-.pl:hover { transform: translateY(-3px); border-color: var(--green); box-shadow: 0 12px 22px -16px rgba(94,15,39,.5); }
+.pl:hover { transform: translateY(-3px); border-color: var(--green); box-shadow: 0 12px 22px -16px rgba(11,77,43,.5); }
 .pl img { max-width: 100%; max-height: 64px; object-fit: contain; filter: grayscale(.25); transition: filter .2s ease; }
 .pl:hover img { filter: none; }
 .pl { grid-template-rows: 1fr auto; gap: 4px; height: 112px; }
@@ -353,7 +353,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
 .hero .eyebrow, .hero h1, .hero .lede, .hchips, .sbox, .kpis { animation: heroIn .9s cubic-bezier(.2,.8,.2,1) both; }
 .hero h1 { animation-delay: .12s; } .hero .lede { animation-delay: .24s; } .hchips { animation-delay: .36s; } .sbox { animation-delay: .48s; } .kpis { animation-delay: .6s; }
 .onb { animation: cardIn 1s cubic-bezier(.2,.8,.2,1) .3s both; }
-.hero h1 .rot { color: #E2BE72; text-shadow: 0 0 24px rgba(156,111,36,.45); }
+.hero h1 .rot { color: #E2BE72; text-shadow: 0 0 24px rgba(210,23,42,.45); }
 .stag > * { transition: transform .75s cubic-bezier(.2,.8,.2,1), opacity .75s ease, box-shadow .25s ease, border-color .25s ease; }
 .stag.pre > * { opacity: .35; transform: translateY(46px) scale(.95); }
 .reveal { transition: transform .9s cubic-bezier(.2,.8,.2,1), opacity .9s ease; }
@@ -374,7 +374,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
 @media (prefers-reduced-motion: reduce) { .hero .eyebrow, .hero h1, .hero .lede, .hchips, .sbox, .kpis, .onb, .hero h1 .rot { animation: none !important; } .hero h1 .rot { color: var(--gold); background: none; } .stag.pre > *, .reveal.pre { transform: none; opacity: 1; } }
 
 /* Real photos */
-.hero { background: #1A0610 url(img/hero-poster.jpg) center / cover no-repeat; }
+.hero { background: #04190E url(img/hero-poster.jpg) center / cover no-repeat; }
 .hero-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
 .hero canvas { opacity: .55; }
 .hero::after { background: linear-gradient(90deg, rgba(4,25,14,.55), rgba(4,25,14,.88) 70%); }
@@ -402,18 +402,18 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
 /* ===== Own identity: Hub orbit, radar, export map, deal journey ===== */
 .orbit { position: relative; width: min(460px, 100%); aspect-ratio: 1; justify-self: center; margin-bottom: 40px; }
 .orbit svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.orbit .ring { fill: none; stroke: rgba(156,111,36,.35); stroke-dasharray: 2 6; }
+.orbit .ring { fill: none; stroke: rgba(210,23,42,.35); stroke-dasharray: 2 6; }
 .orbit .ring2 { fill: none; stroke: rgba(255,255,255,.12); }
 .orbit .spoke { stroke: rgba(255,255,255,.14); stroke-width: .6; }
-.orb-core { position: absolute; left: 50%; top: 50%; width: 32%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #12955A, #5E0F27 70%); border: 3px solid var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px; box-shadow: 0 0 0 10px rgba(138,21,56,.25), 0 0 60px rgba(138,21,56,.6); z-index: 2; }
+.orb-core { position: absolute; left: 50%; top: 50%; width: 32%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #12955A, #005A2B 70%); border: 3px solid var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px; box-shadow: 0 0 0 10px rgba(0,132,61,.25), 0 0 60px rgba(0,132,61,.6); z-index: 2; }
 .orb-core b { font-size: clamp(1rem, 2.4vw, 1.35rem); font-weight: 800; }
 .orb-core small { font-size: .72rem; opacity: .85; line-height: 1.4; padding-inline: 8px; }
 .orb-core.beat { animation: beat .6s ease; }
 @keyframes beat { 40% { transform: translate(-50%, -50%) scale(1.08); } }
 .orb-node { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 4px; z-index: 2; width: 92px; text-align: center; }
-.orb-node .ic { width: 52px; height: 52px; border-radius: 16px; background: rgba(255,255,255,.95); color: #5E0F27; display: grid; place-items: center; font-size: 1.4rem; box-shadow: 0 8px 20px -6px rgba(0,0,0,.5); transition: transform .3s ease, box-shadow .3s ease; }
+.orb-node .ic { width: 52px; height: 52px; border-radius: 16px; background: rgba(255,255,255,.95); color: #005A2B; display: grid; place-items: center; font-size: 1.4rem; box-shadow: 0 8px 20px -6px rgba(0,0,0,.5); transition: transform .3s ease, box-shadow .3s ease; }
 .orb-node span { font-size: .78rem; font-weight: 700; background: rgba(4,25,14,.6); padding: 0 8px; border-radius: 99px; white-space: nowrap; }
-.orb-node.ping .ic { transform: scale(1.18); box-shadow: 0 0 0 6px rgba(156,111,36,.45), 0 8px 20px -6px rgba(0,0,0,.5); }
+.orb-node.ping .ic { transform: scale(1.18); box-shadow: 0 0 0 6px rgba(210,23,42,.45), 0 8px 20px -6px rgba(0,0,0,.5); }
 .orb-log { position: absolute; inset-inline: 0; bottom: -46px; display: flex; justify-content: center; z-index: 3; }
 .orb-log div { background: #fff; color: #0F172A; border-radius: 12px; padding: 8px 14px; font-size: .84rem; font-weight: 600; box-shadow: 0 14px 30px -12px rgba(0,0,0,.6); display: flex; gap: 8px; align-items: center; max-width: 100%; transition: transform .35s ease, opacity .35s ease; }
 .orb-log div.swap { transform: translateY(8px); opacity: .2; }
@@ -439,7 +439,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
 .rsum span { font-size: .74rem; opacity: .8; }
 .rlegend { display: flex; flex-wrap: wrap; gap: 10px; font-size: .74rem; opacity: .85; justify-content: center; }
 .rlegend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-inline-end: 4px; vertical-align: middle; }
-.ti.sel { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(156,111,36,.3); }
+.ti.sel { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(210,23,42,.3); }
 .list-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; }
 .cd { font-variant-numeric: tabular-nums; font-weight: 800; color: #C0392B; font-size: .82rem; }
 @media (max-width: 900px) { .radar-wrap { grid-template-columns: 1fr; } .radar-card { position: static; } }
@@ -450,7 +450,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
 .xlist { display: flex; flex-direction: column; gap: 10px; }
 .xm { display: grid; grid-template-columns: 74px 1fr auto; gap: 12px; align-items: center; padding: 8px; border-radius: 14px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); color: #fff; cursor: pointer; text-align: start; transition: all .25s ease; }
 .xm:hover { background: rgba(255,255,255,.1); }
-.xm.on { border-color: var(--gold); background: rgba(156,111,36,.14); transform: translateX(-6px); }
+.xm.on { border-color: var(--gold); background: rgba(210,23,42,.14); transform: translateX(-6px); }
 .xm .ph { width: 74px; height: 56px; border-radius: 10px; background-size: cover; background-position: center; }
 .xm b { display: block; font-size: .95rem; }
 .xm small { opacity: .75; font-size: .76rem; }
@@ -471,7 +471,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
 .stg b { font-size: .85rem; }
 .stg small { font-size: .72rem; color: var(--muted); }
 .stg.done .dot { border-color: var(--green); background: var(--green-soft); }
-.stg.on .dot { border-color: var(--gold); background: var(--gold); transform: scale(1.15); box-shadow: 0 0 0 8px rgba(156,111,36,.2); }
+.stg.on .dot { border-color: var(--gold); background: var(--gold); transform: scale(1.15); box-shadow: 0 0 0 8px rgba(210,23,42,.2); }
 .jdetail { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; align-items: center; background: var(--green-soft); border-radius: 16px; padding: 18px; }
 .jdetail > * { min-width: 0; }
 .jdetail h3 { font-size: 1.15rem; font-weight: 800; }
@@ -517,7 +517,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
 .ticker .run .pr { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--fg); }
 .ticker .run .pr b { font-weight: 800; } .ticker .run a.pr:hover { color: var(--green); }
 .pill { display: inline-flex; align-items: center; gap: 4px; font-size: .74rem; font-weight: 800; padding: 0 7px; line-height: 1.6; border-radius: 6px; font-variant-numeric: tabular-nums; }
-.pill.up { background: #E3F6EA; color: #8A1538; } .pill.dn { background: #FBF3E4; color: #C0392B; } .pill.st { background: var(--gold-soft); color: var(--gold-deep); }
+.pill.up { background: #E3F6EA; color: #00843D; } .pill.dn { background: #FDECEE; color: #C0392B; } .pill.st { background: var(--gold-soft); color: var(--gold-deep); }
 @media (max-width: 600px) { .ticker .lbl { font-size: .76rem; padding: 0 8px 0 18px !important; } .ticker { font-size: .8rem !important; min-height: 30px; } }
 
 .psearch { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 18px; align-items: start; }
@@ -543,7 +543,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
 .pempty { padding: 30px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 14px; width: 100%; }
 @media (max-width: 900px) { .psearch { grid-template-columns: minmax(0, 1fr); } .pfilter { position: static; } .pf select { width: 100%; } }
 
-/* 8 municipalities */
+/* 11 governorates */
 .hreg { background: var(--surface); padding-block: 40px; }
 .hrgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
 .hr { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 64px 12px 10px; isolation: isolate; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--fg); overflow: hidden; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
@@ -567,10 +567,10 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
 .fpx-track { display: inline-flex; gap: 12px; animation: tick 60s linear infinite; }
 .fpx-run:hover .fpx-track { animation-play-state: paused; }
 .fp { flex: none; width: 150px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; display: flex; flex-direction: column; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
-.fp:hover { transform: translateY(-4px); border-color: var(--green); box-shadow: 0 14px 24px -18px rgba(94,15,39,.55); }
+.fp:hover { transform: translateY(-4px); border-color: var(--green); box-shadow: 0 14px 24px -18px rgba(11,77,43,.55); }
 .fp .im { display: block; width: 150px; height: 120px; background: var(--sunken); position: relative; }
 .fp .im img { width: 100%; height: 100%; object-fit: cover; }
-.fp .im .pr { position: absolute; bottom: 6px; inset-inline-start: 6px; background: rgba(63,10,26,.85); color: #fff; font-size: .72rem; font-weight: 800; border-radius: 6px; padding: 0 6px; }
+.fp .im .pr { position: absolute; bottom: 6px; inset-inline-start: 6px; background: rgba(6,46,25,.85); color: #fff; font-size: .72rem; font-weight: 800; border-radius: 6px; padding: 0 6px; }
 .fp .tx { padding: 7px 9px 9px; display: flex; flex-direction: column; gap: 2px; }
 .fp .tx a.n { color: var(--fg); font-size: .78rem; font-weight: 800; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.8em; }
 .fp .tx a.f { color: var(--green); font-size: .7rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -601,8 +601,8 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
 <div class="scroll-prog" id="sprog"></div><button class="totop" id="totop" aria-label="العودة للأعلى">↑</button>
 <main id="top">
   <div class="tick-wrap"><div class="in">
-  <div class="ticker" aria-label="عاجل الصناعة القطرية"><span class="lbl">⚡ عاجل الصناعة القطرية</span><div class="track"><div class="run" id="newsRun"></div></div></div>
-  <div class="ticker" aria-label="أسهم وبورصة الصناعة"><a class="lbl g" href="bourse.html" style="text-decoration:none">📊 أسهم الصناعة · بورصة قطر</a><div class="track"><div class="run" id="priceRun" style="animation-duration:50s"></div></div></div>
+  <div class="ticker" aria-label="عاجل الصناعة العمانية"><span class="lbl">⚡ عاجل الصناعة العمانية</span><div class="track"><div class="run" id="newsRun"></div></div></div>
+  <div class="ticker" aria-label="أسهم وبورصة الصناعة"><a class="lbl g" href="bourse.html" style="text-decoration:none">📊 أسهم الصناعة · بورصة مسقط</a><div class="track"><div class="run" id="priceRun" style="animation-duration:50s"></div></div></div>
   </div></div>
 
   <section class="hero">
@@ -610,10 +610,10 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
     <canvas id="heroC" aria-hidden="true"></canvas>
     <div class="wrap">
       <div>
-        <span class="eyebrow"><span class="live-dot"></span> منصة صنع في قطر · مباشر الآن</span>
-        <h1>من المصنع القطري<br>إلى <span class="rot" id="rot">الأسواق الخليجية</span></h1>
-        <p class="lede">السوق الإلكتروني الذي يربط المصانع القطرية بالمشترين والموردين والجهات الحكومية وشبه الحكومية في البلديات الثماني، ويضع أمامك المناقصات وطلبات عروض الأسعار من خمسة أسواق في مكان واحد.</p>
-        <div class="hchips"><a href="factories.html" style="color:#fff"><span>🏭 <b class="num" data-count="{{N_DIR}}">{{N_DIR}}</b> منشأة في دليل المصانع</span></a><a href="cities.html" style="color:#fff"><span>📍 <b class="num" data-count="{{N_ZONES}}" data-k="zones">{{N_ZONES}}</b> منطقة صناعية وحرة</span></a><a href="region.html" style="color:#fff"><span>🇶🇦 <b class="num" data-count="8">8</b> بلديات</span></a></div>
+        <span class="eyebrow"><span class="live-dot"></span> منصة صنع في عمان · مباشر الآن</span>
+        <h1>من المصنع العماني<br>إلى <span class="rot" id="rot">الأسواق الخليجية</span></h1>
+        <p class="lede">السوق الإلكتروني الذي يربط المصانع العمانية بالمشترين والموردين والجهات الحكومية وشبه الحكومية في المحافظات الإحدى عشرة، ويضع أمامك المناقصات وطلبات عروض الأسعار من خمسة أسواق في مكان واحد.</p>
+        <div class="hchips"><a href="factories.html" style="color:#fff"><span>🏭 <b class="num" data-count="{{N_DIR}}">{{N_DIR}}</b> منشأة في دليل المصانع</span></a><a href="cities.html" style="color:#fff"><span>📍 <b class="num" data-count="{{N_ZONES}}" data-k="zones">{{N_ZONES}}</b> منطقة صناعية وحرة</span></a><a href="region.html" style="color:#fff"><span>🇴🇲 <b class="num" data-count="11">11</b> محافظة في السلطنة</span></a></div>
       </div>
       <div class="orbit" id="orbit" aria-label="المصنع في مركز المنظومة">
         <svg class="lines" viewBox="0 0 400 400" aria-hidden="true"><circle class="ring2" cx="200" cy="200" r="190"/><circle class="ring" cx="200" cy="200" r="150"/><circle class="ring2" cx="200" cy="200" r="100"/><g id="spokes"></g><g id="dots"></g></svg>
@@ -623,7 +623,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
       </div>
       <form class="sbox" id="sbox" role="search">
         <div class="stabs" id="stabs"><button type="button" class="on">الكل</button><button type="button">مصانع</button><button type="button">شركات وموردون</button><button type="button">منتجات</button><button type="button">مناقصات وطلبات أسعار</button></div>
-        <div class="srow"><input id="sq" type="search" placeholder="ابحث عن مصنع، منتج، أو طلب توريد…" aria-label="كلمة البحث"><select id="scity" aria-label="البلدية"></select><select id="ssec" aria-label="القطاع"></select><button class="btn btn-green" type="submit">بحث</button></div>
+        <div class="srow"><input id="sq" type="search" placeholder="ابحث عن مصنع، منتج، أو طلب توريد…" aria-label="كلمة البحث"><select id="scity" aria-label="المحافظة"></select><select id="ssec" aria-label="القطاع"></select><button class="btn btn-green" type="submit">بحث</button></div>
       </form>
       <div class="kpis">
         <a href="market.html" style="color:#fff"><div><span class="ic">📦</span><div><b class="num" data-count="{{N_PROD}}" data-k="prods">{{N_PROD}}</b><span>منتج من أعضاء المنصة</span></div></div></a>
@@ -636,7 +636,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
 
   <section class="sec hreg" id="regions">
     <div class="wrap">
-      <div class="sh"><div><span class="eb">البلديات الثماني</span><h2>8 بلديات · سوق صناعي واحد</h2><p>اختر بلدية لتعرض مناقصاتها وطلبات الأسعار فيها، ومصانعها ومناطقها الصناعية والحرة ومشاريعها.</p></div><a href="region.html">كل البلديات ←</a></div>
+      <div class="sh"><div><span class="eb">المحافظات الإحدى عشرة</span><h2>11 محافظة · سوق صناعي واحد</h2><p>اختر محافظة لتعرض مناقصاتها وطلبات الأسعار فيها، ومصانعها ومناطقها الصناعية والحرة ومشاريعها.</p></div><a href="region.html">كل المحافظات ←</a></div>
       <div class="hrgrid" id="hrgrid"></div>
     </div>
   </section>
@@ -652,7 +652,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
           <a class="btn btn-gold" id="secRep" href="radar.html#build" style="justify-content:center">📊 تقرير رادار القطاع الكامل ←</a><div class="rsum"><a href="dashboard.html#rfq" style="color:#fff"><div><b class="num" id="rsAll">0</b><span>فرصة لقطاعك</span></div></a><a href="dashboard.html#tenders" style="color:#fff"><div><b class="num" id="rsSoon">0</b><span>تغلق خلال 3 أيام</span></div></a><a href="dashboard.html#markets" style="color:#fff"><div><b class="num" id="rsMk">0</b><span>أسواق مفتوحة</span></div></a></div>
         </div>
         <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
-          <div class="list-head"><div class="seg" id="fk"><button class="on" data-k="">الكل</button><button data-k="gov">مناقصات حكومية</button><button data-k="pvt">طلبات عروض أسعار</button></div><select id="fReg" class="reg-sel" aria-label="البلدية"></select><span class="chip chip-gray" id="fCount"></span></div>
+          <div class="list-head"><div class="seg" id="fk"><button class="on" data-k="">الكل</button><button data-k="gov">مناقصات حكومية</button><button data-k="pvt">طلبات عروض أسعار</button></div><select id="fReg" class="reg-sel" aria-label="المحافظة"></select><span class="chip chip-gray" id="fCount"></span></div>
           <div class="feed" id="feed"></div>
         </div>
       </div>
@@ -666,20 +666,20 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
     <div class="wrap">
       <div class="sh" style="justify-content:center;text-align:center"><div style="align-items:center"><span class="eb">المركز الإعلامي</span><h2>من التسجيل إلى أول صفقة</h2><p>فيديوهات المنصة والمركز الإعلامي.</p></div></div>
       <div class="vids">
-        <a class="vid" href="media-center.html#videos" style="color:#fff;display:block"><span class="bg" style="background-image:url(img/hero-poster.jpg)"></span><div class="cap"><b>من المصنع القطري إلى الأسواق الخليجية والعالمية</b><span class="chip chip-gold">المركز الإعلامي</span></div></a>
-        <a class="vid" href="media-center.html#videos" style="color:#fff;display:block"><span class="bg" style="background-image:url(img/m0.jpg)"></span><div class="cap"><b>لقاءات وجولات مرئية في القطاع الصناعي القطري</b><span class="chip chip-gold">المرئيات</span></div></a>
+        <a class="vid" href="media-center.html#videos" style="color:#fff;display:block"><span class="bg" style="background-image:url(img/hero-poster.jpg)"></span><div class="cap"><b>من المصنع العماني إلى الأسواق الخليجية والعالمية</b><span class="chip chip-gold">المركز الإعلامي</span></div></a>
+        <a class="vid" href="media-center.html#videos" style="color:#fff;display:block"><span class="bg" style="background-image:url(img/m0.jpg)"></span><div class="cap"><b>لقاءات وجولات مرئية في القطاع الصناعي العماني</b><span class="chip chip-gold">المرئيات</span></div></a>
       </div>
       <div class="vacts"><a class="btn btn-gold" href="dashboard.html">سجّل مصنعك الآن</a><a class="btn" style="background:rgba(255,255,255,.12);color:#fff" href="#steps">رحلة الصفقة</a><a class="btn" style="background:rgba(255,255,255,.12);color:#fff" href="dashboard.html#tenders">تصفح المناقصات</a></div>
     </div>
   </section>
 
-  <div class="spstrip" aria-label="مصانع من دليل المصانع"><div class="wrap sphead"><h3><span class="live"></span>🏭 مصانع قطرية في الدليل <small>من البلديات الثماني</small></h3><a href="factories.html">دليل المصانع كاملاً ←</a></div><div class="sprun" id="sprun"></div></div>
+  <div class="spstrip" aria-label="مصانع من دليل المصانع"><div class="wrap sphead"><h3><span class="live"></span>🏭 مصانع عمانية في الدليل <small>من المحافظات الإحدى عشرة</small></h3><a href="factories.html">دليل المصانع كاملاً ←</a></div><div class="sprun" id="sprun"></div></div>
 
   <section class="sec dark">
     <div class="wrap">
       <div class="sh"><div><span class="eb" id="export-map">خريطة التصدير الحية</span><h2>من مصنعك إلى خمسة أسواق</h2><p>اختر سوقاً لترى مسار الشحن، والطلب المفتوح، والقطاعات الأكثر طلباً.</p></div></div>
       <div class="xmap">
-        <div class="xcanvas"><canvas id="xmapC" aria-label="مسارات التصدير من دولة قطر إلى الأسواق الخمسة"></canvas></div>
+        <div class="xcanvas"><canvas id="xmapC" aria-label="مسارات التصدير من سلطنة عُمان إلى الأسواق الخمسة"></canvas></div>
         <div><div class="xlist" id="xlist"></div><div class="xinfo" id="xinfo"></div></div>
       </div>
       <span class="note" style="color:rgba(255,255,255,.7)">أعداد الفرص المفتوحة محسوبة من المناقصات وطلبات الأسعار المنشورة في مصادرها؛ المسارات تقريبية.</span>
@@ -690,8 +690,8 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
 
   <section class="sec alt">
     <div class="wrap">
-      <div class="sh"><div><span class="eb">دليل المصانع</span><h2>مصانع قطرية من البلديات الثماني</h2><p><b class="num" data-count="{{N_DIR}}">{{N_DIR}}</b> منشأة في الدليل، منها <b class="num" data-count="{{N_FAC}}">{{N_FAC}}</b> ببيانات من مصادرها الرسمية</p></div><a class="btn btn-green" href="factories.html">عرض الكل</a></div>
-      <div class="mfilter"><input id="mq" type="search" placeholder="ابحث باسم المصنع أو المنتج أو التخصص…" aria-label="بحث عن مصنع أو منتج"><select id="mp" aria-label="المنتج"><option value="">كل المنتجات</option></select><select id="mc" aria-label="البلدية"></select><select id="ms" aria-label="القطاع"><option value="">كل القطاعات</option></select><button class="btn btn-line" id="mreset" type="button">مسح الفلاتر</button></div>
+      <div class="sh"><div><span class="eb">دليل المصانع</span><h2>مصانع عمانية من المحافظات الإحدى عشرة</h2><p><b class="num" data-count="{{N_DIR}}">{{N_DIR}}</b> منشأة في الدليل، منها <b class="num" data-count="{{N_FAC}}">{{N_FAC}}</b> ببيانات من مصادرها الرسمية</p></div><a class="btn btn-green" href="factories.html">عرض الكل</a></div>
+      <div class="mfilter"><input id="mq" type="search" placeholder="ابحث باسم المصنع أو المنتج أو التخصص…" aria-label="بحث عن مصنع أو منتج"><select id="mp" aria-label="المنتج"><option value="">كل المنتجات</option></select><select id="mc" aria-label="المحافظة"></select><select id="ms" aria-label="القطاع"><option value="">كل القطاعات</option></select><button class="btn btn-line" id="mreset" type="button">مسح الفلاتر</button></div>
       <div class="members" id="members"></div><div style="text-align:center;margin-top:12px"><a class="btn btn-line" id="mmore" href="factories.html"></a></div>
     </div>
   </section>
@@ -711,13 +711,13 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
 
   <section class="sec">
     <div class="wrap">
-      <div class="sh"><div><span class="eb">السوق الإلكتروني</span><h2>أحدث المنتجات الوطنية</h2><p>ابحث في منتجات المصانع حسب القطاع والبلدية، ثم أكمل الطلب في السوق الإلكتروني.</p></div><a class="btn btn-gold" href="market.html" id="goMarket">الذهاب إلى السوق الإلكتروني ←</a></div>
+      <div class="sh"><div><span class="eb">السوق الإلكتروني</span><h2>أحدث المنتجات الوطنية</h2><p>ابحث في منتجات المصانع حسب القطاع والمحافظة، ثم أكمل الطلب في السوق الإلكتروني.</p></div><a class="btn btn-gold" href="market.html" id="goMarket">الذهاب إلى السوق الإلكتروني ←</a></div>
       <div class="psearch">
         <form class="pfilter" id="pfilter" role="search" aria-label="محرك بحث المنتجات">
           <h3>🔎 محرك بحث المنتجات</h3>
           <label class="pf">المنتج أو المصنع<input type="search" id="hq" placeholder="زجاج، كابلات، جبنة، أشرطة…"></label>
           <div class="pf"><span>القطاع</span><div class="pchips" id="hcat"></div></div>
-          <label class="pf">البلدية<select id="hreg"></select></label>
+          <label class="pf">المحافظة<select id="hreg"></select></label>
           <label class="pf">المصنع<select id="hfac"><option value="">كل المصانع</option></select></label>
           <label class="pchk"><input type="checkbox" id="hver"> ✓ مصانع موثّقة فقط</label>
           <div class="pres"><b class="num" id="hcount">0</b> منتج مطابق</div>
@@ -735,11 +735,11 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
     <div class="wrap">
       <div class="sh"><div><span class="eb">📈 المرصد الصناعي</span><h2>نبض الصناعة الوطنية بالأرقام</h2><p>اضغط على أي قطاع لتتغير الأرقام.</p></div></div>
       <div class="reports" id="reports">
-        <div class="rcard"><h3>المناقصات المنشورة حسب البلدية<small>المناقصات المنشورة في مصادرها الرسمية والمحدَّدة إمارتها</small></h3><div class="hbars" id="hbars"></div></div>
+        <div class="rcard"><h3>المناقصات المنشورة حسب المحافظة<small>المناقصات المنشورة في مصادرها الرسمية والمحدَّدة إمارتها</small></h3><div class="hbars" id="hbars"></div></div>
         <div class="rcard"><h3>الفرص المفتوحة الآن حسب القطاع<small>اضغط على قطاع</small></h3><div class="donut"><svg viewBox="0 0 42 42" id="donut" role="img" aria-label="الفرص حسب القطاع"></svg><div class="legend" id="legend"></div></div></div>
         <div class="rcard"><h3>أحدث الترسيات وعقود المشاريع<small>تتحدث تلقائياً · <a href="dashboard.html#awards">كل الترسيات ←</a></small></h3><div class="awlist"><div class="awrun" id="awrun"></div></div></div>
-        <div class="rcard rmap"><h3>🗺️ خريطة المناطق الصناعية والحرة<small>خريطة تفاعلية ثلاثية الأبعاد · اضغط على أي موقع · <a href="map.html">خريطة الفرص الكاملة في كل بلدية ←</a></small></h3><div id="saMap"></div></div>
-        <div class="rstats"><a href="opportunity.html"><div><b class="num" data-count="{{N_ALL}}" data-k="all">{{N_ALL}}</b><span>مناقصة وطلب سعر منشور ←</span></div></a><a href="opportunity.html"><div><b class="num" data-count="{{N_OPEN}}" data-k="open">{{N_OPEN}}</b><span>فرصة مفتوحة الآن ←</span></div></a><a href="cities.html"><div><b class="num" data-count="8">8</b><span>بلديات مغطاة ←</span></div></a><a href="dashboard.html#rfq"><div><b class="num" data-count="{{N_RFQ}}">{{N_RFQ}}</b><span>طلب عرض سعر ←</span></div></a></div>
+        <div class="rcard rmap"><h3>🗺️ خريطة المناطق الصناعية والحرة<small>خريطة تفاعلية ثلاثية الأبعاد · اضغط على أي موقع · <a href="map.html">خريطة الفرص الكاملة في كل محافظة ←</a></small></h3><div id="saMap"></div></div>
+        <div class="rstats"><a href="opportunity.html"><div><b class="num" data-count="{{N_ALL}}" data-k="all">{{N_ALL}}</b><span>مناقصة وطلب سعر منشور ←</span></div></a><a href="opportunity.html"><div><b class="num" data-count="{{N_OPEN}}" data-k="open">{{N_OPEN}}</b><span>فرصة مفتوحة الآن ←</span></div></a><a href="cities.html"><div><b class="num" data-count="11">11</b><span>محافظة مغطاة ←</span></div></a><a href="dashboard.html#rfq"><div><b class="num" data-count="{{N_RFQ}}">{{N_RFQ}}</b><span>طلب عرض سعر ←</span></div></a></div>
       </div>
       <span class="note">الأرقام محسوبة من المناقصات وطلبات الأسعار المنشورة في مصادرها؛ مواقع الخريطة تقريبية.</span>
     </div>
@@ -758,8 +758,8 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
   <section class="sec">
     <div class="wrap">
       <div class="sh"><div><span class="eb">🏆 سجل الترسيات</span><h2>من فاز، وبكم؟</h2><p>اقرأ السوق قبل تسعير عرضك القادم.</p></div></div>
-      <div class="wtools"><input id="wq" type="search" placeholder="ابحث باسم المناقصة أو الشركة الفائزة…" aria-label="بحث في الترسيات"><select id="wr" aria-label="البلدية"><option value="">كل البلديات</option></select></div>
-      <div class="tw"><table><thead><tr><th>المناقصة</th><th>الشركة الفائزة</th><th>البلدية / الجهة</th><th>القيمة (ريال قطري)</th><th>تاريخ الترسية</th><th>الرقم</th></tr></thead><tbody id="wbody"></tbody></table></div>
+      <div class="wtools"><input id="wq" type="search" placeholder="ابحث باسم المناقصة أو الشركة الفائزة…" aria-label="بحث في الترسيات"><select id="wr" aria-label="المحافظة"><option value="">كل المحافظات</option></select></div>
+      <div class="tw"><table><thead><tr><th>المناقصة</th><th>الشركة الفائزة</th><th>المحافظة / الجهة</th><th>القيمة (ريال عماني)</th><th>تاريخ الترسية</th><th>الرقم</th></tr></thead><tbody id="wbody"></tbody></table></div>
       <span class="note" id="wNote">يُعرض هنا سجل الترسيات المنشور من مصادره الرسمية عند توفره.</span>
       <div class="pager"><button class="btn btn-sm btn-line" id="wp">السابق</button><span id="wpg" class="num"></span><button class="btn btn-sm btn-line" id="wn">التالي</button></div>
     </div>
@@ -768,7 +768,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
 
   <section class="sec alt" id="sa-projects">
     <div class="wrap">
-      <div class="sh"><div><span class="eb"><span class="live-dot"></span> مشاريع وطلبات توريد في قطر</span><h2>مشاريع تحتاج منتجك الآن</h2><p>المشاريع الحكومية وشبه الحكومية والخاصة في البلديات الثماني، والمواد التي يطلبها المقاولون والاستشاريون فيها.</p></div><a class="more" href="projects.html">كل المشاريع ←</a></div>
+      <div class="sh"><div><span class="eb"><span class="live-dot"></span> مشاريع وطلبات توريد في عُمان</span><h2>مشاريع تحتاج منتجك الآن</h2><p>المشاريع الحكومية وشبه الحكومية والخاصة في المحافظات الإحدى عشرة، والمواد التي يطلبها المقاولون والاستشاريون فيها.</p></div><a class="more" href="projects.html">كل المشاريع ←</a></div>
       <div class="seg" id="pjTabs" style="margin-bottom:14px"><button class="on" data-k="p">🏗️ أحدث المشاريع</button><button data-k="l">📦 طلبات المواد</button><button data-k="n">📰 أخبار المشاريع</button></div>
       <div id="pjBox"></div>
       <span class="note">مشاريع معلنة من مصادرها الرسمية، ولكل مشروع رابط مصدره.</span>
@@ -776,22 +776,22 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
   </section>
   <section class="sec alt">
     <div class="wrap">
-      <div class="sh"><div><span class="eb">منصات صنع في قطر</span><h2>كل ما يحتاجه المصنع تحت بوابة واحدة</h2></div></div>
+      <div class="sh"><div><span class="eb">منصات صنع في عمان</span><h2>كل ما يحتاجه المصنع تحت بوابة واحدة</h2></div></div>
       <div class="plats" id="plats"></div>
     </div>
   </section>
 
   <section class="sec mcx" id="media">
     <div class="wrap">
-      <div class="sh"><div><span class="eb">المركز الإعلامي</span><h2>أخبار الصناعة والمحتوى المرئي</h2><p>آخر أخبار القطاع الصناعي في دولة قطر، ولقاءات وجولات مرئية داخل المصانع الوطنية.</p></div><a class="btn btn-green" href="media-center.html">تصفّح المركز الإعلامي ←</a></div>
+      <div class="sh"><div><span class="eb">المركز الإعلامي</span><h2>أخبار الصناعة والمحتوى المرئي</h2><p>آخر أخبار القطاع الصناعي في سلطنة عُمان، ولقاءات وجولات مرئية داخل المصانع الوطنية.</p></div><a class="btn btn-green" href="media-center.html">تصفّح المركز الإعلامي ←</a></div>
       <div class="mcx-bar"><div class="seg" id="mcxTabs"><button class="on" data-k="">الكل</button><button data-k="أخبار">أخبار</button><button data-k="تقارير">تقارير</button><button data-k="فعاليات">فعاليات</button></div><div class="mcx-arrows"><button type="button" id="mcxP" aria-label="السابق">›</button><button type="button" id="mcxN" aria-label="التالي">‹</button></div></div>
       <div class="mcx-track" id="mcxTrack" tabindex="0" aria-label="آخر الأخبار"></div>
 
       <div class="mcx-vh"><h3>🎬 المرئيات</h3><a href="media-center.html#videos">كل الفيديوهات ←</a></div>
       <div class="mcx-vis">
         <figure class="mcx-feat" id="mcxFeat">
-          <img src="img/hero-poster.jpg" alt="منصة صنع في قطر" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover">
-          <figcaption><span class="chip chip-gold">المركز الإعلامي</span><b>من المصنع القطري إلى الأسواق الخليجية والعالمية</b><small>الفيديوهات تُنشر في المركز الإعلامي من مصادرها عند توفرها</small><a href="media-center.html#videos">كل فيديوهات المركز الإعلامي ←</a></figcaption>
+          <img src="img/hero-poster.jpg" alt="منصة صنع في عمان" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover">
+          <figcaption><span class="chip chip-gold">المركز الإعلامي</span><b>من المصنع العماني إلى الأسواق الخليجية والعالمية</b><small>الفيديوهات تُنشر في المركز الإعلامي من مصادرها عند توفرها</small><a href="media-center.html#videos">كل فيديوهات المركز الإعلامي ←</a></figcaption>
         </figure>
         <div class="mcx-vlist" id="mcxVlist"></div>
       </div>
@@ -821,23 +821,23 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
   /* Tickers */
   var NEWS = [];
   if (window.REAL && REAL.news.length) NEWS = REAL.news.slice(0, 12).map(function (n) { return n.title_ar; });
-  $("#newsRun").innerHTML = (function (h) { return h + h; })(NEWS.map(function (x) { return '<a class="nw" href="media-center.html#news">' + x + '</a><span class="sep">● صنع في قطر ●</span>'; }).join(""));
-  /* Market ticker: only the real last closes of data/real.js REAL.market (Qatar Stock Exchange instruments and commodity references,
+  $("#newsRun").innerHTML = (function (h) { return h + h; })(NEWS.map(function (x) { return '<a class="nw" href="media-center.html#news">' + x + '</a><span class="sep">● صنع في عمان ●</span>'; }).join(""));
+  /* Market ticker: only the real last closes of data/real.js REAL.market (Muscat Stock Exchange instruments and commodity references,
      updated every day by tools/daily_media/merge.py from each row's source page), with their date. Never a typed or simulated
      price: without real closes the ticker is hidden. */
   var EN_ = window.MIGLANG === "en";
   var RMK = window.REAL && REAL.market && REAL.market.length ? REAL.market.filter(function (m) { var src = (m.source_url || "") + " " + (m.exchange || "") + " " + (m.unit || "") + " " + m.symbol; return m && typeof m.close === "number" && isFinite(m.close) && m.close > 0 && /^\d{4}-\d{2}-\d{2}$/.test(m.as_of_date || "") && !/TADAWUL|TASI|\bSAR\b|-SA\b|\.sa\//i.test(src) && !/السعود/.test(m.name_ar || ""); }) : [];
-  if (!RMK.some(function (m) { return /QSE|qe\.com\.qa/i.test((m.exchange || "") + " " + (m.source_url || "")); })) RMK = [];
-  function isIdx(m) { return /^(QSI|GNRI|QE|QSE)$/i.test(m.symbol) || m.type === "index" || /^مؤشر/.test(m.name_ar || ""); }
+  if (!RMK.some(function (m) { return /MSX|msx\.om/i.test((m.exchange || "") + " " + (m.source_url || "")); })) RMK = [];
+  function isIdx(m) { return /^(MSX ?30|MSXI)$/i.test(m.symbol) || m.type === "index" || /^مؤشر/.test(m.name_ar || ""); }
   var MDAY = ""; RMK.forEach(function (m) { if (!/LME|REBAR/.test(m.symbol) && m.as_of_date > MDAY) MDAY = m.as_of_date; });
-  var PRICES = RMK.map(function (m) { var al = /LME/.test(m.symbol), rb = /REBAR/.test(m.symbol), ix = isIdx(m), nm = ix ? (m.name_ar || m.symbol).replace(/ \(.*\)$/, "") : rb ? "حديد التسليح 12مم (طن)" : al ? "الألومنيوم LME ($/طن)" : (m.name_ar || m.symbol).replace(/ \(.*\)$/, "").replace(/ «.*$/, "") + " (" + m.symbol + ")"; return [nm, m.close, typeof m.change_pct === "number" && isFinite(m.change_pct) ? m.change_pct : null, m.symbol, m.as_of_date, ix ? " نقطة" : al ? " $" : " ر.ق"]; });
+  var PRICES = RMK.map(function (m) { var al = /LME/.test(m.symbol), rb = /REBAR/.test(m.symbol), ix = isIdx(m), nm = ix ? (m.name_ar || m.symbol).replace(/ \(.*\)$/, "") : rb ? "حديد التسليح 12مم (طن)" : al ? "الألومنيوم LME ($/طن)" : (m.name_ar || m.symbol).replace(/ \(.*\)$/, "").replace(/ «.*$/, "") + " (" + m.symbol + ")"; return [nm, m.close, typeof m.change_pct === "number" && isFinite(m.change_pct) ? m.change_pct : null, m.symbol, m.as_of_date, ix ? " نقطة" : al ? " $" : " ر.ع."]; });
   function pct2(v) { return (v > 0 ? "▲ +" : v < 0 ? "▼ " : "● ") + (v === 0 ? (EN_ ? "unchanged" : "دون تغيير") : v.toFixed(2) + "%"); }
   function renderPrices() {
     var run = $("#priceRun"), box = run && run.closest(".ticker");
     if (!PRICES.length) { if (box) box.style.display = "none"; return; }
     var PID = PRICES.map(function (p) { return /REBAR/.test(p[3]) ? "rebar" : /LME/.test(p[3]) ? "aluminum" : "s-" + p[3]; });
     var h = PRICES.map(function (x, pi) { var c = x[2] > 0 ? "up" : x[2] < 0 ? "dn" : "st", v = x[1] > 1000 ? fmt.format(Math.round(x[1] * 100) / 100) : x[1] < 1 ? x[1].toFixed(3) : x[1].toFixed(2); return '<a class="pr" href="bourse.html#' + PID[pi] + '">' + x[0] + ': <b class="num">' + v + x[5] + '</b>' + (x[2] == null ? "" : '<span class="pill ' + c + '">' + pct2(x[2]) + '</span>') + (x[4] !== MDAY ? '<small class="muted num" translate="no">' + (EN_ ? "as of " : "بتاريخ ") + x[4] + '</small>' : "") + '</a>'; }).join("");
-    h = '<span class="pr" translate="no">📅 ' + (EN_ ? "Last close " + MDAY + " · Qatar Stock Exchange (QSE)" : "آخر إغلاق " + MDAY + " · بورصة قطر") + '</span>' + h;
+    h = '<span class="pr" translate="no">📅 ' + (EN_ ? "Last close " + MDAY + " · Muscat Stock Exchange (MSX)" : "آخر إغلاق " + MDAY + " · بورصة مسقط") + '</span>' + h;
     run.innerHTML = h + h;
   }
   renderPrices();
@@ -916,13 +916,13 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
 
 
   var CITIES = window.MIGZONES ? MIGZONES.map(function (z) { return z.name_ar; }) : [];
-  var SECS = [["مواد البناء", 26, "#8A1538"], ["الصناعات الغذائية", 19, "#9C6F24"], ["البلاستيك والمطاط", 14, "#5E0F27"], ["الكهرباء والكابلات", 11, "#5FAE7E"], ["البتروكيماويات", 9, "#7A5418"], ["المعادن والألمنيوم", 8, "#1F4E6B"], ["الزجاج", 6, "#7FB8C9"], ["الأدوية والطبي", 5, "#8B2E2E"], ["الأثاث", 4, "#94A3B8"]];
-  $("#scity").innerHTML = MIGREG.opts(MIGREG.get(), "كل البلديات");
+  var SECS = [["مواد البناء", 26, "#00843D"], ["الصناعات الغذائية", 19, "#D2172A"], ["البلاستيك والمطاط", 14, "#005A2B"], ["الكهرباء والكابلات", 11, "#5FAE7E"], ["البتروكيماويات", 9, "#A30F1F"], ["المعادن والألمنيوم", 8, "#1F4E6B"], ["الزجاج", 6, "#7FB8C9"], ["الأدوية والطبي", 5, "#8B2E2E"], ["الأثاث", 4, "#94A3B8"]];
+  $("#scity").innerHTML = MIGREG.opts(MIGREG.get(), "كل المحافظات");
   $("#ssec").innerHTML = "<option>كافة القطاعات</option>" + SECS.map(function (s) { return "<option>" + s[0] + "</option>"; }).join("");
   $("#stabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; $$("#stabs button").forEach(function (x) { x.classList.toggle("on", x === b); }); });
   $("#sbox").addEventListener("submit", function (e) { e.preventDefault(); var q = $("#sq").value.trim(), tab = $("#stabs .on").textContent; try { sessionStorage.setItem("mig-q", q); } catch (x) {} var rg = $("#scity").value; MIGREG.set(rg); if (rg && !q && tab === "الكل") { location.href = MIGREG.url(rg); return; } location.href = tab === "مصانع" ? "factories.html" : tab.indexOf("مناقصات") === 0 ? "dashboard.html#tenders" : "market.html#results"; });
 
-  /* 8 municipalities grid */
+  /* 11 governorates grid */
   function hrSub(r) { var nz = function (x) { return String(x).replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/\s+/g, ""); }, seen = [nz(r[1])], out = []; (r[3] || []).forEach(function (c) { if (out.length < 2 && /[\u0600-\u06FF]/.test(c) && seen.indexOf(nz(c)) < 0) { seen.push(nz(c)); out.push(c); } }); if (!out.length) out = ["مدن ومناطق صناعية"]; return out.join(" · "); }
   $("#hrgrid").innerHTML = MIGREG.list.map(function (r) { return '<a class="hr" href="region.html#' + r[0] + '" style="--rimg:url(' + MIGREG.img(r[0]) + ')"><small>' + r[0] + '</small><b>' + r[1] + '</b><span>' + hrSub(r) + '</span></a>'; }).join("");
   /* Opportunity radar */
@@ -930,13 +930,13 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
   /* members only (owner 2026-11-28): a visitor's data files hold the teaser of every tender, award, project and procurement news item;
      OPPF(f) = this member's details are in the page (data/opps.js); LKS = the badge shown where a locked value would be */
   var OPPF = function (f) { return !window.MIGOPP || MIGOPP.full(f); }, LKS = '<span class="mig-lk">🔒 للأعضاء</span>';
-  /* only the real tenders of data/real.js (inside Qatar and abroad), each with its source */
+  /* only the real tenders of data/real.js (inside Oman and abroad), each with its source */
   var T = [];
-  /* only records located in one of the 8 municipalities (or with no municipality code) are used from the data files */
-  function inQatar(c) { return !c || !!(window.MIGREG && MIGREG.by && MIGREG.by[c]); }  function realOpps(openOnly) {
+  /* only records located in one of the 11 governorates (or with no governorate code) are used from the data files */
+  function inOman(c) { return !c || !!(window.MIGREG && MIGREG.by && MIGREG.by[c]); }  function realOpps(openOnly) {
     if (!(window.REAL && REAL.tenders && REAL.tenders.length)) return null;
-    var now = new Date((window.MIGTODAY ? MIGTODAY() : new Date(Date.now() + 108e5).toISOString().slice(0, 10)) + "T00:00:00");  /* Qatar date */
-    return REAL.tenders.map(function (t, i) { return [t, i]; }).filter(function (a) { return inQatar(a[0].region_code); }).map(function (a) { var t = a[0], i = a[1];  /* i = the row in REAL.tenders (MIGOPPID) */
+    var now = new Date((window.MIGTODAY ? MIGTODAY() : new Date(Date.now() + 144e5).toISOString().slice(0, 10)) + "T00:00:00");  /* Oman date */
+    return REAL.tenders.map(function (t, i) { return [t, i]; }).filter(function (a) { return inOman(a[0].region_code); }).map(function (a) { var t = a[0], i = a[1];  /* i = the row in REAL.tenders (MIGOPPID) */
       var d = t.closing_date ? Math.round((new Date(t.closing_date + "T00:00:00") - now) / 864e5) : 0, v = t.estimated_value_aed != null ? t.estimated_value_aed : t.estimated_value_sar;
       var vs = v ? (v >= 1e9 ? (v / 1e9).toFixed(1) + " مليار" : (v / 1e6).toFixed(1) + " مليون") : "";
       return [(window.MIGOPPID ? MIGOPPID(i) : t.ref ? "ET" + t.ref : "MD" + (i + 1)), t.kind, t.title_ar, t.entity_ar, t.city || (window.MIGREG ? MIGREG.name(t.region_code) : ""), "المحلي", t.sector_ar, d, vs, t.source_url, t.ref, t.procurement_type, t.publish_date, t.closing_date];
@@ -944,7 +944,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
   }
   function realIntl(openOnly) {
     if (!(window.REAL && REAL.tenders_intl && REAL.tenders_intl.length)) return null;
-    var MK = { gulf: "الخليجي", africa: "الأفريقي", asia: "الآسيوي", europe: "الأوروبي" }, now = new Date((window.MIGTODAY ? MIGTODAY() : new Date(Date.now() + 108e5).toISOString().slice(0, 10)) + "T00:00:00");
+    var MK = { gulf: "الخليجي", africa: "الأفريقي", asia: "الآسيوي", europe: "الأوروبي" }, now = new Date((window.MIGTODAY ? MIGTODAY() : new Date(Date.now() + 144e5).toISOString().slice(0, 10)) + "T00:00:00");
     return REAL.tenders_intl.map(function (t, i) {
       var d = t.closing_date ? Math.round((new Date(t.closing_date + "T00:00:00") - now) / 864e5) : 0;
       var vs = t.estimated_value ? Math.round(t.estimated_value).toLocaleString("en-US") + " " + (t.currency || "") : "";
@@ -959,18 +959,18 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
   var MYS = ["الكل", "مواد البناء", "الصناعات الغذائية", "البلاستيك والمطاط", "البتروكيماويات", "المعادن والألمنيوم", "الكهرباء والكابلات", "الزجاج"];
   $("#mysec").innerHTML = MYS.map(function (m, i) { return '<button' + (i ? "" : ' class="on"') + ' data-s="' + (i ? m : "") + '">' + m + '</button>'; }).join("");
   function closeOf(t) { var x = new Date(NOW); x.setDate(x.getDate() + t[7]); x.setHours(15, 0, 0, 0); return x; }
-  function dAr(x) { return new Intl.DateTimeFormat("ar-QA-u-ca-gregory-nu-latn", { day: "numeric", month: "long" }).format(x); }
+  function dAr(x) { return new Intl.DateTimeFormat("ar-OM-u-ca-gregory-nu-latn", { day: "numeric", month: "long" }).format(x); }
   function chipDays(t) { var d = t[7]; return '<span class="chip ' + (d <= 3 ? "chip-red" : d <= 10 ? "chip-amber" : "chip-green") + '">' + (d === 0 ? "تغلق اليوم" : "يُغلق بعد " + d + " يوم") + '</span>'; }
   function matched() { return T.filter(function (t) { return (!F.s || t[6] === F.s) && (!F.k || t[1] === F.k) && (!F.r || MIGREG.of(t[4]) === F.r); }); }
   function blipXY(t, i) { var a = (-90 + MKS.indexOf(t[5]) * 72 + 14 + ((i * 37) % 44)) * Math.PI / 180, r = 22 + Math.min(t[7], 30) / 30 * 150; return [200 + r * Math.cos(a), 200 + r * Math.sin(a)]; }
   function renderRadar() {
     var l = matched(), h = "";
-    h += '<defs><radialGradient id="rg"><stop offset="0" stop-color="#8A1538" stop-opacity=".5"/><stop offset="1" stop-color="#1A0610" stop-opacity="0"/></radialGradient><linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3DDC84" stop-opacity="0"/><stop offset="1" stop-color="#3DDC84" stop-opacity=".45"/></linearGradient></defs>';
+    h += '<defs><radialGradient id="rg"><stop offset="0" stop-color="#00843D" stop-opacity=".5"/><stop offset="1" stop-color="#04190E" stop-opacity="0"/></radialGradient><linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3DDC84" stop-opacity="0"/><stop offset="1" stop-color="#3DDC84" stop-opacity=".45"/></linearGradient></defs>';
     h += '<circle cx="200" cy="200" r="190" fill="url(#rg)"/>';
     [[3, "3 أيام"], [10, "10 أيام"], [30, "30 يوم"]].forEach(function (r) { var R = 22 + r[0] / 30 * 150; h += '<circle cx="200" cy="200" r="' + R + '" fill="none" stroke="rgba(255,255,255,.18)" stroke-dasharray="3 5"/><text x="203" y="' + (200 - R - 3) + '" font-size="9" fill="rgba(255,255,255,.55)" font-family="Cairo">' + r[1] + '</text>'; });
     MKS.forEach(function (m, i) { var a = (-90 + i * 72) * Math.PI / 180, a2 = (-90 + i * 72 + 36) * Math.PI / 180; h += '<line x1="200" y1="200" x2="' + (200 + 185 * Math.cos(a)) + '" y2="' + (200 + 185 * Math.sin(a)) + '" stroke="rgba(255,255,255,.1)"/><text data-mki="' + i + '" style="cursor:pointer" x="' + (200 + 196 * Math.cos(a2)) + '" y="' + (200 + 196 * Math.sin(a2) + 4) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#E2BE72" font-family="Cairo"><title>فرص السوق ' + m + '</title>' + m + '</text>'; });
     h += '<g class="sweep"><path d="M200 200 L390 200 A190 190 0 0 0 334 66 Z" fill="url(#sw)"/></g>';
-    h += '<circle cx="200" cy="200" r="16" fill="#8A1538" stroke="#E2BE72" stroke-width="2"/><text x="200" y="204" text-anchor="middle" font-size="11" fill="#fff" font-family="Cairo" font-weight="800">أنت</text>';
+    h += '<circle cx="200" cy="200" r="16" fill="#00843D" stroke="#E2BE72" stroke-width="2"/><text x="200" y="204" text-anchor="middle" font-size="11" fill="#fff" font-family="Cairo" font-weight="800">أنت</text>';
     l.forEach(function (t, i) { var p = blipXY(t, T.indexOf(t)), on = F.sel === t[0]; h += '<circle class="blip' + (t[0] === F.fresh ? " blip-new" : "") + '" data-id="' + t[0] + '" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (on ? 9 : 6) + '" fill="' + (t[1] === "gov" ? "#3DDC84" : "#E2BE72") + '" stroke="' + (on ? "#fff" : "rgba(0,0,0,.4)") + '" stroke-width="' + (on ? 2.5 : 1) + '"><title>' + t[2] + '</title></circle>'; });
     $("#radarSvg").innerHTML = h;
     $("#rsAll").textContent = l.length; $("#rsSoon").textContent = l.filter(function (t) { return t[7] <= 3; }).length;
@@ -1000,12 +1000,12 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
   $$('[data-k="prods"]').forEach(function (el) { var np = window.MIGOLDP ? MIGOLDP.filter(function () { return true; }).length : 0; /* holes = removed duplicates, not counted */ if (np) { el.dataset.count = np; el.textContent = fmt.format(np); } });
 
 
-  /* one factory per municipality in turn, taken from the factories directory (data/factories.js) */
+  /* one factory per governorate in turn, taken from the factories directory (data/factories.js) */
   /* platform member factories with their real logos (old platform, data/oldfac.js), then the research directory as fallback */
   var NF = (function () { var out = [], seen = {}; (window.MIGOLDFAC || []).forEach(function (o, oi) { if (out.length < 14 && o[5] >= 0 && o[3] === "مصنع" && !seen[o[0]]) { seen[o[0]] = 1; out.push([o[0], o[1], o[2].split("،").pop().trim(), '<i class="splg" style="background-image:url(img/old/lg' + o[5] + '.jpg);background-position:' + (o[6] % 10) * 100 / 9 + '% ' + Math.floor(o[6] / 10) * 100 / 9 + '%"></i>', o[10] ? MIGREG.name(o[10]) : "عضو في المنصة", oi]); } }); if (!out.length) (window.MIGFAC || []).slice(0, 12).forEach(function (f) { out.push([f.name_ar, f.sector_ar, f.city, f.name_ar.charAt(0), MIGREG.name(f.region_code)]); }); return out; })();
 
-  var sp = NF.map(function (s) { return '<a class="sp" href="' + (s[5] != null ? (window.MIGPROF ? MIGPROF("m", s[5]) : "company.html#" + s[5]) : "factories.html") + '"' + (s[5] != null ? "" : ' data-q="' + s[0] + '"') + '><span class="when">' + s[4] + '</span><span class="lg">' + s[3] + '</span><span><b>' + s[0] + '</b><small>' + s[1] + ' · ' + s[2] + '</small>' + (s[5] != null ? '<small style="color:var(--green);font-weight:700">✓ عضو في منصة صنع في قطر</small>' : '<small style="color:var(--muted)">بيانات من مصادر عامة</small>') + '</span></a>'; }).join("")
-    + '<a class="sp cta" href="register.html"><span class="lg">+</span><span><b>سجّل مصنعك الآن</b><small>اظهر هنا مع المصانع القطرية ↗</small></span></a>';
+  var sp = NF.map(function (s) { return '<a class="sp" href="' + (s[5] != null ? (window.MIGPROF ? MIGPROF("m", s[5]) : "company.html#" + s[5]) : "factories.html") + '"' + (s[5] != null ? "" : ' data-q="' + s[0] + '"') + '><span class="when">' + s[4] + '</span><span class="lg">' + s[3] + '</span><span><b>' + s[0] + '</b><small>' + s[1] + ' · ' + s[2] + '</small>' + (s[5] != null ? '<small style="color:var(--green);font-weight:700">✓ عضو في منصة صنع في عمان</small>' : '<small style="color:var(--muted)">بيانات من مصادر عامة</small>') + '</span></a>'; }).join("")
+    + '<a class="sp cta" href="register.html"><span class="lg">+</span><span><b>سجّل مصنعك الآن</b><small>اظهر هنا مع المصانع العمانية ↗</small></span></a>';
   $("#sprun").innerHTML = sp + sp;
   $("#sprun").addEventListener("click", function (e) { var a = e.target.closest(".sp[data-q]"); if (a) { try { sessionStorage.setItem("mig-q", a.dataset.q); } catch (x) {} } });
   /* Media center: news carousel + visuals + partner logos */
@@ -1025,7 +1025,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
   var MVID = [];
   if (window.MIGVIDS && MIGVIDS.length) MVID = MIGVIDS.slice(0, 6).map(function (v) { return [v.thumb, v.title_ar, v.channel + (v.duration ? " · " + v.duration : ""), "فيديو", v.url]; });
   $("#mcxVlist").innerHTML = MVID.map(function (v) { return '<a class="vi" href="' + (v[4] || "media-center.html#videos") + '"' + (v[4] ? ' target="_blank" rel="noopener"' : '') + '><span class="th"><img src="' + v[0] + '" alt="" loading="lazy"><i>' + v[3] + '</i></span><span><b>' + v[1] + '</b><small>' + v[2] + '</small></span></a>'; }).join("");
-  /* no platform film yet (Qatar): the feature shows the poster and links to the media centre */
+  /* no platform film yet (Oman): the feature shows the poster and links to the media centre */
   /* platform partners = member companies with logos on the platform (skips the factories already shown in the strip above) */
   var PL = (function () { var out = [], seen = {}; NF.forEach(function (n) { seen[n[0]] = 1; }); (window.MIGOLDFAC || []).forEach(function (o, oi) { if (out.length < 18 && o[5] >= 0 && !seen[o[0]]) { seen[o[0]] = 1; out.push(['<i class="splg plg" style="background-image:url(img/old/lg' + o[5] + '.jpg);background-position:' + (o[6] % 10) * 100 / 9 + '% ' + Math.floor(o[6] / 10) * 100 / 9 + '%"></i>', o[0], (window.MIGPROF ? MIGPROF("m", oi) : "company.html#" + oi)]); } }); return out; })();
   var pl = PL.map(function (p) { return '<a class="pl" href="' + p[2] + '" title="' + p[1] + '" aria-label="' + p[1] + '">' + p[0] + '<span class="pln">' + p[1] + '</span></a>'; }).join("");
@@ -1043,7 +1043,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
     if (extra === "stars") { for (var i = 0; i < 60; i++) { x.fillStyle = "rgba(255,255,255," + (.2 + r() * .6) + ")"; x.fillRect(r() * W, r() * H * .5, 1.4, 1.4); } }
     var px = 0; while (px < W) { var w = 26 + r() * 70, h = H * (.18 + r() * .45); x.fillStyle = ground; x.fillRect(px, H - h, w, h); if (extra === "stars" || extra === "night") { for (var k = 0; k < 6; k++) { x.fillStyle = "rgba(255,214,140," + (r() * .8) + ")"; x.fillRect(px + 4 + r() * (w - 8), H - h + 6 + r() * (h - 12), 2.5, 2.5); } } if (r() > .6) { x.fillRect(px + w * .6, H - h - H * .15, 7, H * .15); } px += w + 4; }
   }
-  var MC = [["السوق المحلي", "دولة قطر", 486, "1–3 أيام برّاً", ["مواد البناء", "الغذائية", "البلاستيك"], .58, .52], ["السوق الخليجي", "السعودية، الكويت، قطر، عُمان، البحرين", 312, "2–5 أيام برّاً", ["الغذائية", "مواد البناء", "الزجاج"], .74, .44], ["السوق الأفريقي", "مصر، السودان، كينيا، تنزانيا…", 158, "7–14 يوماً بحراً", ["مواد البناء", "البلاستيك", "الغذائية"], .2, .78], ["السوق الآسيوي", "الهند، فيتنام، الصين…", 121, "10–20 يوماً بحراً", ["البتروكيماويات", "الألمنيوم", "الأسمدة"], .93, .62], ["السوق الأوروبي", "إيطاليا، هولندا، ألمانيا…", 68, "14–22 يوماً بحراً", ["الألمنيوم", "البتروكيماويات", "الحديد والصلب"], .22, .12]];
+  var MC = [["السوق المحلي", "سلطنة عُمان", 486, "1–3 أيام برّاً", ["مواد البناء", "الغذائية", "البلاستيك"], .58, .52], ["السوق الخليجي", "السعودية، الإمارات، الكويت، قطر، البحرين", 312, "2–5 أيام برّاً", ["الغذائية", "مواد البناء", "الزجاج"], .74, .44], ["السوق الأفريقي", "مصر، السودان، كينيا، تنزانيا…", 158, "7–14 يوماً بحراً", ["مواد البناء", "البلاستيك", "الغذائية"], .2, .78], ["السوق الآسيوي", "الهند، فيتنام، الصين…", 121, "10–20 يوماً بحراً", ["البتروكيماويات", "الألمنيوم", "الأسمدة"], .93, .62], ["السوق الأوروبي", "إيطاليا، هولندا، ألمانيا…", 68, "14–22 يوماً بحراً", ["الألمنيوم", "البتروكيماويات", "الحديد والصلب"], .22, .12]];
   /* each market: its open opportunities and their most frequent sectors, counted from the real tenders (T) */
   MC.forEach(function (m, i) { var l = T.filter(function (t) { return t[5] === MKS[i] && t[7] >= 0; }), c = {}; l.forEach(function (t) { if (t[6]) c[t[6]] = (c[t[6]] || 0) + 1; }); m[2] = l.length; m[4] = Object.keys(c).sort(function (a, b) { return c[b] - c[a]; }).slice(0, 3); });
   var xsel = 1;
@@ -1056,15 +1056,15 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
   $("#xlist").addEventListener("click", function (e) { var b = e.target.closest(".xm"); if (!b) return; if (+b.dataset.i !== xsel && !matchMedia("(hover: hover)").matches) { pickX(b); return; } location.href = "export-market.html#" + MKEY[+b.dataset.i]; });
   /* Real map (Natural Earth outlines, own Mercator projection on canvas) */
   var xc = $("#xmapC"), xx, XW, XH, xt = 0;
-  var HUB = { doha: [51.53, 25.29, "الدوحة"], hamad: [51.61, 25.01, "ميناء حمد"], raslaffan: [51.54, 25.91, "رأس لفان"], mesaieed: [51.56, 24.99, "مسيعيد"], hia: [51.61, 25.27, "مطار حمد الدولي"] };
+  var HUB = { muscat: [58.41, 23.59, "مسقط"], sohar: [56.61, 24.49, "ميناء صحار"], salalah: [54.00, 16.95, "ميناء صلالة"], duqm: [57.70, 19.64, "ميناء الدقم"], mct: [58.27, 23.60, "مطار مسقط الدولي"] };
   var DEST = [
-    { o: ["doha", "hamad"], d: [[51.44, 25.29, "الريان"], [51.60, 25.17, "الوكرة"], [51.50, 25.69, "الخور"], [51.20, 26.13, "الشمال"], [50.81, 25.42, "دخان"]], box: [50.2, 24.3, 52.2, 26.4], hl: ["634"] },
-    { o: ["hia"], d: [[46.72, 24.69, "الرياض"], [47.98, 29.37, "الكويت"], [54.37, 24.47, "أبوظبي"], [58.41, 23.59, "مسقط"], [50.58, 26.23, "المنامة"]], box: [38, 16, 62, 32], hl: ["682", "784", "414", "512", "048"] },
-    { o: ["hamad", "mesaieed"], d: [[31.24, 30.04, "القاهرة"], [39.67, -4.04, "مومباسا"], [43.15, 11.59, "جيبوتي"], [45.32, 2.04, "مقديشو"], [39.27, -6.80, "دار السلام"]], box: [14, -12, 62, 36], hl: ["818", "404", "262", "706", "834"] },
-    { o: ["raslaffan", "hamad"], d: [[72.88, 19.08, "مومباي"], [106.70, 10.78, "هو تشي منه"], [121.47, 31.23, "شنغهاي"], [79.86, 6.93, "كولومبو"], [101.69, 3.14, "كوالالمبور"]], box: [36, -2, 124, 40], hl: ["356", "704", "156", "144", "458"] },
-    { o: ["hamad", "hia"], d: [[4.48, 51.92, "روتردام"], [9.19, 45.46, "ميلانو"], [13.40, 52.52, "برلين"], [-3.70, 40.42, "مدريد"], [23.73, 37.98, "أثينا"]], box: [-12, 14, 58, 58], hl: ["528", "380", "276", "724", "300"] }
+    { o: ["muscat", "sohar"], d: [[56.73, 24.34, "صحار"], [54.10, 17.02, "صلالة"], [57.53, 22.93, "نزوى"], [59.53, 22.57, "صور"], [57.63, 19.62, "الدقم"]], box: [51.6, 16.4, 60.2, 26.6], hl: ["512"] },
+    { o: ["mct"], d: [[46.72, 24.69, "الرياض"], [47.98, 29.37, "الكويت"], [54.37, 24.47, "أبوظبي"], [51.53, 25.29, "الدوحة"], [50.58, 26.23, "المنامة"]], box: [38, 16, 62, 32], hl: ["682", "784", "414", "634", "048"] },
+    { o: ["salalah", "duqm"], d: [[31.24, 30.04, "القاهرة"], [39.67, -4.04, "مومباسا"], [43.15, 11.59, "جيبوتي"], [45.32, 2.04, "مقديشو"], [39.27, -6.80, "دار السلام"]], box: [14, -12, 62, 36], hl: ["818", "404", "262", "706", "834"] },
+    { o: ["sohar", "duqm"], d: [[72.88, 19.08, "مومباي"], [106.70, 10.78, "هو تشي منه"], [121.47, 31.23, "شنغهاي"], [79.86, 6.93, "كولومبو"], [101.69, 3.14, "كوالالمبور"]], box: [36, -2, 124, 40], hl: ["356", "704", "156", "144", "458"] },
+    { o: ["salalah", "mct"], d: [[4.48, 51.92, "روتردام"], [9.19, 45.46, "ميلانو"], [13.40, 52.52, "برلين"], [-3.70, 40.42, "مدريد"], [23.73, 37.98, "أثينا"]], box: [-12, 14, 58, 58], hl: ["528", "380", "276", "724", "300"] }
   ];
-  var GCC = { "682": 1, "784": 1, "414": 1, "512": 1, "048": 1 };
+  var GCC = { "682": 1, "784": 1, "414": 1, "634": 1, "048": 1 };
   var view = DEST[1].box.slice(), from = view.slice(), to = view.slice(), tw = 1, shownSel = -1, base = null, baseView = "";
   function merc(lat) { return Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)); }
   function proj(lon, lat) { var R = Math.PI / 180, b = view, x0 = b[0] * R, x1 = b[2] * R, y0 = merc(b[1]), y1 = merc(b[3]); var k = Math.min(XW / (x1 - x0), XH / (y1 - y0)); var ox = (XW - (x1 - x0) * k) / 2, oy = (XH - (y1 - y0) * k) / 2; return [ox + (lon * R - x0) * k, XH - oy - (merc(lat) - y0) * k]; }
@@ -1078,13 +1078,13 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
     for (var la = -10; la <= 60; la += 10) { var q1 = proj(-20, la), q2 = proj(130, la); b.beginPath(); b.moveTo(q1[0], q1[1]); b.lineTo(q2[0], q2[1]); b.stroke(); }
     var hl = {}; DEST[xsel].hl.forEach(function (h) { hl[h] = 1; });
     (window.WORLD || []).forEach(function (c) {
-      var sa = c.id === "634", gc = GCC[c.id], on = hl[c.id] && !sa;
+      var sa = c.id === "512", gc = GCC[c.id], on = hl[c.id] && !sa;
       b.beginPath();
       c.c.forEach(function (poly) { poly.forEach(function (ring) { ring.forEach(function (pt, k) { var q = proj(pt[0], pt[1]); k ? b.lineTo(q[0], q[1]) : b.moveTo(q[0], q[1]); }); b.closePath(); }); });
-      b.fillStyle = sa ? "#8A1538" : on ? "rgba(156,111,36,.55)" : gc ? "#1E5A3A" : "#16362A";
+      b.fillStyle = sa ? "#00843D" : on ? "rgba(210,23,42,.55)" : gc ? "#1E5A3A" : "#16362A";
       b.fill("evenodd"); b.strokeStyle = sa ? "#E2BE72" : "rgba(255,255,255,.22)"; b.lineWidth = sa ? 1.6 : .6; b.stroke();
     });
-    var sl = proj(54.3, 23.25); b.font = "800 " + Math.max(11, Math.min(xsel ? 15 : 20, XW / 40)) + "px Cairo, sans-serif"; b.textAlign = "center"; b.fillStyle = "rgba(255,255,255,.9)"; b.fillText("دولة قطر", sl[0], sl[1]);
+    var sl = proj(54.3, 23.25); b.font = "800 " + Math.max(11, Math.min(xsel ? 15 : 20, XW / 40)) + "px Cairo, sans-serif"; b.textAlign = "center"; b.fillStyle = "rgba(255,255,255,.9)"; b.fillText("سلطنة عُمان", sl[0], sl[1]);
   }
   function arcPts(a, c) { var mx = (a[0] + c[0]) / 2, my = (a[1] + c[1]) / 2, dx = c[0] - a[0], dy = c[1] - a[1], L = Math.sqrt(dx * dx + dy * dy); return [mx - dy * .22, my + dx * .22 - L * .08]; }
   function bez(a, m, c, u) { return [(1 - u) * (1 - u) * a[0] + 2 * (1 - u) * u * m[0] + u * u * c[0], (1 - u) * (1 - u) * a[1] + 2 * (1 - u) * u * m[1] + u * u * c[1]]; }
@@ -1104,7 +1104,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
       xx.fillStyle = "#E2BE72"; xx.beginPath(); xx.arc(c[0], c[1], 5, 0, 7); xx.fill();
       xx.font = "700 " + fs + "px Cairo, sans-serif"; xx.textAlign = "center"; xx.lineWidth = 3; xx.strokeStyle = "rgba(4,24,42,.9)"; xx.strokeText(dst[2], c[0], c[1] - 10); xx.fillStyle = "#fff"; xx.fillText(dst[2], c[0], c[1] - 10);
     });
-    Object.keys(HUB).forEach(function (h) { var q = proj(HUB[h][0], HUB[h][1]), used = D.o.indexOf(h) > -1, pulse = 6 + (Math.sin(xt * 8) + 1) * 3; if (used) { xx.fillStyle = "rgba(61,220,132,.3)"; xx.beginPath(); xx.arc(q[0], q[1], pulse + 4, 0, 7); xx.fill(); } xx.fillStyle = used ? "#3DDC84" : "#fff"; xx.strokeStyle = "#1A0610"; xx.lineWidth = 2; xx.beginPath(); xx.arc(q[0], q[1], used ? 6 : 4, 0, 7); xx.fill(); xx.stroke(); xx.font = "700 " + (fs - 1) + "px Cairo, sans-serif"; xx.lineWidth = 3; xx.strokeStyle = "rgba(4,24,42,.9)"; xx.strokeText(HUB[h][2], q[0], q[1] + 18); xx.fillStyle = used ? "#3DDC84" : "rgba(255,255,255,.85)"; xx.fillText(HUB[h][2], q[0], q[1] + 18); });
+    Object.keys(HUB).forEach(function (h) { var q = proj(HUB[h][0], HUB[h][1]), used = D.o.indexOf(h) > -1, pulse = 6 + (Math.sin(xt * 8) + 1) * 3; if (used) { xx.fillStyle = "rgba(61,220,132,.3)"; xx.beginPath(); xx.arc(q[0], q[1], pulse + 4, 0, 7); xx.fill(); } xx.fillStyle = used ? "#3DDC84" : "#fff"; xx.strokeStyle = "#04190E"; xx.lineWidth = 2; xx.beginPath(); xx.arc(q[0], q[1], used ? 6 : 4, 0, 7); xx.fill(); xx.stroke(); xx.font = "700 " + (fs - 1) + "px Cairo, sans-serif"; xx.lineWidth = 3; xx.strokeStyle = "rgba(4,24,42,.9)"; xx.strokeText(HUB[h][2], q[0], q[1] + 18); xx.fillStyle = used ? "#3DDC84" : "rgba(255,255,255,.85)"; xx.fillText(HUB[h][2], q[0], q[1] + 18); });
     xx.font = "600 11px Cairo, sans-serif"; xx.textAlign = "start"; xx.fillStyle = "rgba(255,255,255,.55)"; xx.fillText("المسارات تقريبية · حدود الدول: Natural Earth", 10, XH - 10);
   }
   xInit();
@@ -1131,16 +1131,16 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
   renderMem();
 
   /* Reports */
-  var RCOL = { DOH: "#8A1538", RAY: "#5E0F27", WAK: "#9C6F24", KHO: "#5FAE7E", SHA: "#7A5418", USL: "#7FB8C9", DAA: "#94A3B8", SHH: "#B8862F" }, RCNT = {};
+  var RCOL = { MCT: "Muscat", DHO: "Dhofar", MUS: "Musandam", BUR: "Al Buraimi", DAK: "Ad Dakhiliyah", BTN: "North Al Batinah", BTS: "South Al Batinah", SHS: "South Ash Sharqiyah", SHN: "North Ash Sharqiyah", DHA: "Ad Dhahirah", WUS: "Al Wusta" }, RCNT = {};
   ((window.REAL && REAL.tenders) || []).forEach(function (t) { if (t.region_code && RCOL[t.region_code]) RCNT[t.region_code] = (RCNT[t.region_code] || 0) + 1; });
   var REG = MIGREG.list.map(function (r) { return [r[1], RCNT[r[0]] || 0, RCOL[r[0]] || "#94A3B8", r[0]]; }).sort(function (a, b) { return b[1] - a[1]; });
   /* the donut: the open opportunities by their own sector (the 8 largest, the rest together) */
-  var DCOL = ["#8A1538", "#9C6F24", "#5E0F27", "#5FAE7E", "#7A5418", "#1F4E6B", "#7FB8C9", "#8B2E2E", "#94A3B8"], DS = {};
+  var DCOL = ["#00843D", "#D2172A", "#005A2B", "#5FAE7E", "#A30F1F", "#1F4E6B", "#7FB8C9", "#8B2E2E", "#94A3B8"], DS = {};
   T.filter(function (t) { return t[7] >= 0; }).forEach(function (t) { var k = t[6] || "أخرى"; DS[k] = (DS[k] || 0) + 1; });
   SECS = Object.keys(DS).map(function (k) { return [k, DS[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
   if (SECS.length > 9) { var rest = SECS.slice(8).reduce(function (a, x) { return a + x[1]; }, 0); SECS = SECS.slice(0, 8).concat([["قطاعات أخرى", rest]]); }
   SECS = SECS.map(function (x, i) { return [x[0], x[1], DCOL[i]]; });
-  $("#hbars").innerHTML = REG.map(function (r) { return '<a class="hb" href="region.html#' + r[3] + '" title="فرص بلدية ' + r[0] + '"><span>' + r[0] + '</span><span class="t"><i data-w="' + (r[1] / Math.max(1, REG[0][1]) * 100) + '" style="background:' + r[2] + '"></i></span><span class="v">' + fmt.format(r[1]) + '</span></a>'; }).join("");
+  $("#hbars").innerHTML = REG.map(function (r) { return '<a class="hb" href="region.html#' + r[3] + '" title="فرص محافظة ' + r[0] + '"><span>' + r[0] + '</span><span class="t"><i data-w="' + (r[1] / Math.max(1, REG[0][1]) * 100) + '" style="background:' + r[2] + '"></i></span><span class="v">' + fmt.format(r[1]) + '</span></a>'; }).join("");
   var rio = "IntersectionObserver" in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { $$("#hbars i").forEach(function (i) { i.style.width = i.dataset.w + "%"; }); drawDonut(); rio.disconnect(); } }); }, { threshold: .25 }) : null;
   rio ? rio.observe($("#reports")) : setTimeout(function () { $$("#hbars i").forEach(function (i) { i.style.width = i.dataset.w + "%"; }); }, 50);
   var dsel = -1;
@@ -1156,11 +1156,11 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
   $("#legend").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; dsel = dsel === +b.dataset.i ? -1 : +b.dataset.i; drawDonut(); });
   /* the real announced awards only (data/real.js REAL.awards); with none the box says so and links to the awards page */
   var AW = [];
-  var RAW_ = window.REAL && REAL.awards ? REAL.awards.filter(function (a) { return inQatar(a.region_code); }) : [];
+  var RAW_ = window.REAL && REAL.awards ? REAL.awards.filter(function (a) { return inOman(a.region_code); }) : [];
   /* an award of the Gulf or abroad (market ≠ local) carries its country and, when published, its value in its own currency */
   function awWhere(a) { return a.market && a.market !== "local" ? (a.country_ar || "") + (a.city ? " – " + a.city : "") : ""; }
-  function awFx(a) { return a.value_million && a.currency && a.currency !== "QAR" ? fmt.format(Math.round(a.value_million * 1e6)) + " " + a.currency : ""; }
-  if (RAW_.length) AW = RAW_.map(function (a) { var vm = a.value_aed_million != null ? a.value_aed_million : a.value_sar_million, fx = awFx(a); return [awWhere(a) || a.city, a.title_ar + (a.winner_ar ? " — " + a.winner_ar : "") + (vm ? " · " + (vm >= 1000 ? (vm / 1000).toFixed(1) + " مليار" : vm + " مليون") + " ريال قطري" : fx ? " · " + fx : ""), a.source_url]; });
+  function awFx(a) { return a.value_million && a.currency && a.currency !== "OMR" ? fmt.format(Math.round(a.value_million * 1e6)) + " " + a.currency : ""; }
+  if (RAW_.length) AW = RAW_.map(function (a) { var vm = a.value_aed_million != null ? a.value_aed_million : a.value_sar_million, fx = awFx(a); return [awWhere(a) || a.city, a.title_ar + (a.winner_ar ? " — " + a.winner_ar : "") + (vm ? " · " + (vm >= 1000 ? (vm / 1000).toFixed(1) + " مليار" : vm + " مليون") + " ريال عماني" : fx ? " · " + fx : ""), a.source_url]; });
   var aw = AW.map(function (a) { return '<a class="aw" href="' + (a[2] || "winners.html") + '"' + (a[2] ? ' target="_blank" rel="noopener"' : '') + ' style="color:inherit"><span class="ic">🏆</span><div><b>' + a[1] + '</b><br><small class="muted">' + a[0] + ' · تفاصيل الترسية ←</small></div></a>'; }).join("");
   if (aw) $("#awrun").innerHTML = aw + aw; else { $("#awrun").style.animation = "none"; $("#awrun").innerHTML = '<a class="aw" href="winners.html" style="color:inherit"><span class="ic">🏆</span><div><b>لا توجد ترسيات منشورة حالياً</b><br><small class="muted">صفحة الترسيات المعلنة ←</small></div></a>'; }
   if (window.MIGSAMap) MIGSAMap.mount(document.getElementById("saMap"));
@@ -1189,7 +1189,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
   /* the real awards (REAL.awards) only */
   var WIN = [];
   if (RAW_.length) $("#wNote").hidden = true;
-  if (RAW_.length) WIN = RAW_.map(function (a, i) { var vm = a.value_aed_million != null ? a.value_aed_million : a.value_sar_million, dt = a.date ? new Date(a.date + "T00:00:00") : null; return [a.title_ar, a.winner_ar, (awWhere(a) || (window.MIGREG && a.region_code ? MIGREG.name(a.region_code) : a.city || "")) + (a.awarding_entity_ar ? " – " + a.awarding_entity_ar : ""), vm ? fmt.format(Math.round(vm * 1e6)) : awFx(a) || "—", dt && !isNaN(dt) ? new Intl.DateTimeFormat("ar-QA-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric" }).format(dt) : (a.date || ""), "AW-" + (i + 1)]; });
+  if (RAW_.length) WIN = RAW_.map(function (a, i) { var vm = a.value_aed_million != null ? a.value_aed_million : a.value_sar_million, dt = a.date ? new Date(a.date + "T00:00:00") : null; return [a.title_ar, a.winner_ar, (awWhere(a) || (window.MIGREG && a.region_code ? MIGREG.name(a.region_code) : a.city || "")) + (a.awarding_entity_ar ? " – " + a.awarding_entity_ar : ""), vm ? fmt.format(Math.round(vm * 1e6)) : awFx(a) || "—", dt && !isNaN(dt) ? new Intl.DateTimeFormat("ar-OM-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric" }).format(dt) : (a.date || ""), "AW-" + (i + 1)]; });
   var regs = []; WIN.forEach(function (w) { var r = w[2].split(" – ")[0]; if (regs.indexOf(r) < 0) regs.push(r); });
   $("#wr").innerHTML += regs.map(function (r) { return "<option>" + r + "</option>"; }).join("");
   var wp = 0;
@@ -1219,10 +1219,10 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
   }
   function heroFrame() {
     hx.clearRect(0, 0, HW, HH);
-    var g = hx.createRadialGradient(HW * .3, HH * .45, 10, HW * .3, HH * .45, HW * .6); g.addColorStop(0, "rgba(138,21,56,.45)"); g.addColorStop(1, "rgba(4,25,14,0)"); hx.fillStyle = g; hx.fillRect(0, 0, HW, HH);
+    var g = hx.createRadialGradient(HW * .3, HH * .45, 10, HW * .3, HH * .45, HW * .6); g.addColorStop(0, "rgba(0,132,61,.45)"); g.addColorStop(1, "rgba(4,25,14,0)"); hx.fillStyle = g; hx.fillRect(0, 0, HW, HH);
     for (var i = 0; i < nodes.length; i++) { var n = nodes[i]; n.x += n.vx; n.y += n.vy; if (n.x < 0 || n.x > HW) n.vx *= -1; if (n.y < 0 || n.y > HH) n.vy *= -1;
-      for (var j = i + 1; j < nodes.length; j++) { var m = nodes[j], dx = n.x - m.x, dy = n.y - m.y, d = dx * dx + dy * dy; if (d < 22000) { hx.strokeStyle = "rgba(156,111,36," + (0.22 * (1 - d / 22000)) + ")"; hx.lineWidth = 1; hx.beginPath(); hx.moveTo(n.x, n.y); hx.lineTo(m.x, m.y); hx.stroke(); } } }
-    nodes.forEach(function (n) { hx.fillStyle = n.big ? "rgba(156,111,36,.95)" : "rgba(255,255,255,.55)"; hx.beginPath(); hx.arc(n.x, n.y, n.big ? 3.4 : 1.8, 0, 7); hx.fill(); });
+      for (var j = i + 1; j < nodes.length; j++) { var m = nodes[j], dx = n.x - m.x, dy = n.y - m.y, d = dx * dx + dy * dy; if (d < 22000) { hx.strokeStyle = "rgba(210,23,42," + (0.22 * (1 - d / 22000)) + ")"; hx.lineWidth = 1; hx.beginPath(); hx.moveTo(n.x, n.y); hx.lineTo(m.x, m.y); hx.stroke(); } } }
+    nodes.forEach(function (n) { hx.fillStyle = n.big ? "rgba(210,23,42,.95)" : "rgba(255,255,255,.55)"; hx.beginPath(); hx.arc(n.x, n.y, n.big ? 3.4 : 1.8, 0, 7); hx.fill(); });
     if (Math.random() < .06) { var a = nodes[Math.floor(Math.random() * nodes.length)], b = nodes[Math.floor(Math.random() * nodes.length)]; pulses.push({ a: a, b: b, t: 0 }); }
     pulses = pulses.filter(function (p) { p.t += .02; if (p.t > 1) return false; var x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t; hx.fillStyle = "rgba(61,220,132,.9)"; hx.beginPath(); hx.arc(x, y, 2.4, 0, 7); hx.fill(); return true; });
     var r = rng(3), px = 0; hx.fillStyle = "rgba(0,0,0,.35)";
@@ -1235,11 +1235,11 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
 
   /* Video thumbs */
   function paintVid() {
-    $$(".vid canvas").forEach(function (c) { var i = +c.dataset.v; skyline(c, 21 + i * 6, i ? "#2A0A14" : "#071426", i ? "#0E3B24" : "#163256", "rgba(0,0,0,.7)", "stars"); var a = c.getContext("2d"), r = c.getBoundingClientRect(); a.fillStyle = "rgba(4,25,14,.35)"; a.fillRect(0, 0, r.width, r.height); });
+    $$(".vid canvas").forEach(function (c) { var i = +c.dataset.v; skyline(c, 21 + i * 6, i ? "#0B2A1A" : "#071426", i ? "#0E3B24" : "#163256", "rgba(0,0,0,.7)", "stars"); var a = c.getContext("2d"), r = c.getBoundingClientRect(); a.fillStyle = "rgba(4,25,14,.35)"; a.fillRect(0, 0, r.width, r.height); });
   }
   function paintStatic() {
     $$(".mc canvas").forEach(function (c) { var m = MC[+c.dataset.m][5]; skyline(c, 5 + +c.dataset.m * 9, m[0], m[1], m[2], m[3]); });
-    $$(".ev canvas").forEach(function (c) { var e = EV[+c.dataset.e]; skyline(c, e[4], e[3], "#1A0610", "rgba(0,0,0,.45)", "night"); });
+    $$(".ev canvas").forEach(function (c) { var e = EV[+c.dataset.e]; skyline(c, e[4], e[3], "#04190E", "rgba(0,0,0,.45)", "night"); });
     paintVid();
   }
   paintStatic();
@@ -1252,9 +1252,9 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
   }
 
   /* Utility bar */
-  try { $("#hijri").textContent = new Intl.DateTimeFormat("ar-QA-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Qatar" }).format(NOW); } catch (e) {}
-  $("#greg").textContent = new Intl.DateTimeFormat("ar-QA-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Qatar" }).format(NOW);
-  function clock() { $("#clk").textContent = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Asia/Qatar" }).format(new Date()); }
+  try { $("#hijri").textContent = new Intl.DateTimeFormat("ar-OM-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Muscat" }).format(NOW); } catch (e) {}
+  $("#greg").textContent = new Intl.DateTimeFormat("ar-OM-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Muscat" }).format(NOW);
+  function clock() { $("#clk").textContent = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Asia/Muscat" }).format(new Date()); }
   clock(); setInterval(clock, 1000);
   var fs = 15; function setFs(v) { fs = Math.max(13, Math.min(19, v)); document.body.style.fontSize = fs + "px"; }
   $("#fsUp").onclick = function () { setFs(fs + 1); }; $("#fsDn").onclick = function () { setFs(fs - 1); };
@@ -1281,7 +1281,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
   (function () {
     if (!window.MIGP && !window.MIGFAC) return;
     var C = window.MIGP ? MIGP.cats : { food: "الصناعات الغذائية", build: "مواد البناء", plastic: "البلاستيك والتغليف", elec: "الكهرباء والتكييف", glass: "الزجاج", metal: "المعادن والألمنيوم", petro: "البتروكيماويات", med: "الطبي والأدوية", furn: "الأثاث" }, hs = { cat: "" };
-    /* catalogue items located in one of the 8 municipalities; otherwise the main products of the factories directory (data/factories.js), price on request */
+    /* catalogue items located in one of the 11 governorates; otherwise the main products of the factories directory (data/factories.js), price on request */
     var IT = (window.MIGP ? MIGP.items : []).filter(function (p) { return MIGREG.of(p[8]); });
     /* real products of platform members with their photos (old platform, data/oldprod.js) come first */
     if (window.MIGOLDP) { var OP = []; MIGOLDP.forEach(function (o, i) { if (o[3] >= 0 && C[o[2]]) OP.push(["op" + i, o[0], o[2], "مورد مسجّل في المنصة", "SP:" + o[3] + ":" + o[4], null, "", 0, ""]); }); IT = OP.concat(IT); }
@@ -1293,7 +1293,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
     function pa(p) { return p[5] == null ? ' data-fq="' + String(sp(p) ? p[1] : p[3]).replace(/"/g, "&quot;") + '"' : ' data-openp="' + p[0] + '"'; }
     function spImg(p) { var a = String(p[4]).split(":"), c = +a[2]; return '<span class="spimg" role="img" aria-label="' + String(p[1]).replace(/"/g, "") + '" style="background-image:url(img/old/pr' + a[1] + '.jpg);background-position:' + (c % 10) * 100 / 9 + '% ' + Math.floor(c / 10) * 100 / 9 + '%"></span>'; }
     var ICO = { food: "M4 10h16v10H4zM6 10V7a6 3 0 0 1 12 0v3", build: "M3 21h18M5 21V9h14v12M9 9V5h6v4", plastic: "M9 3h6v4l2 3v11H7V10l2-3z", elec: "M13 2 4 14h7l-1 8 9-12h-7z", glass: "M4 4h16v16H4zM4 4l16 16M14 4l6 6", metal: "M3 7h18v4H3zM3 13h18v4H3z", petro: "M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3", med: "M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z", furn: "M5 10h14v4H5zM7 14v6M17 14v6M7 10V5h10v5" };
-    function th(p) { return sp(p) ? spImg(p) : p[4] ? '<img src="img/' + p[4] + '.jpg" alt="' + p[1] + '" loading="lazy">' : ('<svg class="ico" viewBox="0 0 24 24" fill="#8A153822" stroke="#8A1538" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="' + ICO[p[2]] + '"/></svg>'); }
+    function th(p) { return sp(p) ? spImg(p) : p[4] ? '<img src="img/' + p[4] + '.jpg" alt="' + p[1] + '" loading="lazy">' : ('<svg class="ico" viewBox="0 0 24 24" fill="#00843D22" stroke="#00843D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="' + ICO[p[2]] + '"/></svg>'); }
     $("#hcat").innerHTML = '<button type="button" class="on" data-c="">الكل</button>' + Object.keys(C).map(function (k) { return '<button type="button" data-c="' + k + '">' + C[k] + '</button>'; }).join("");
     var regs = [], facs = []; IT.forEach(function (p) { if (regs.indexOf(p[8]) < 0) regs.push(p[8]); if (facs.indexOf(p[3]) < 0) facs.push(p[3]); });
     $("#hreg").innerHTML = MIGREG.opts("");
@@ -1303,7 +1303,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
       var l = list(); $("#hcount").textContent = l.length;
       var parts = []; if (hs.cat) parts.push(C[hs.cat]); if ($("#hreg").value) parts.push(MIGREG.name($("#hreg").value)); if ($("#hfac").value) parts.push($("#hfac").value); if ($("#hq").value.trim()) parts.push('"' + $("#hq").value.trim().replace(/[<>&"]/g, "") + '"');
       $("#hsum").textContent = (parts.length ? parts.join(" · ") : "كل المنتجات") + " — " + l.length + " منتج";
-      $("#prow").innerHTML = l.length ? l.map(function (p, i) { return '<article class="prod2" style="animation:cin2 .45s ease ' + Math.min(i, 8) * 50 + 'ms both"><a class="im" href="' + (p[5] == null ? "factories.html" : "market.html#results") + '"' + pa(p) + '>' + th(p) + '<span class="chip chip-gold">' + C[p[2]] + '</span></a><div class="b"><h3>' + p[1] + '</h3><a class="fac2" href="' + (p[5] == null ? "factories.html" : "factory.html") + '"' + (p[5] == null ? ' data-fq="' + String(p[3]).replace(/"/g, "&quot;") + '"' : "") + '>🏭 ' + p[3] + (p[7] ? ' ✓' : '') + '</a><span class="rg">📍 ' + p[8] + ' · ' + (p[5] == null ? "السعر عند الطلب" : '<b class="num">' + fmt.format(p[5]) + '</b> ر.ق / ' + p[6]) + '</span><a class="btn btn-sm btn-green" href="' + (p[5] == null ? "factories.html" : "market.html#results") + '"' + pa(p) + '>' + (p[5] == null ? "عرض المصنع" : "طلب عرض سعر") + '</a></div></article>'; }).join("") : '<div class="pempty">لا توجد منتجات بهذه الفلاتر. جرّب قطاعاً أو بلدية أخرى.</div>';
+      $("#prow").innerHTML = l.length ? l.map(function (p, i) { return '<article class="prod2" style="animation:cin2 .45s ease ' + Math.min(i, 8) * 50 + 'ms both"><a class="im" href="' + (p[5] == null ? "factories.html" : "market.html#results") + '"' + pa(p) + '>' + th(p) + '<span class="chip chip-gold">' + C[p[2]] + '</span></a><div class="b"><h3>' + p[1] + '</h3><a class="fac2" href="' + (p[5] == null ? "factories.html" : "factory.html") + '"' + (p[5] == null ? ' data-fq="' + String(p[3]).replace(/"/g, "&quot;") + '"' : "") + '>🏭 ' + p[3] + (p[7] ? ' ✓' : '') + '</a><span class="rg">📍 ' + p[8] + ' · ' + (p[5] == null ? "السعر عند الطلب" : '<b class="num">' + fmt.format(p[5]) + '</b> ر.ع. / ' + p[6]) + '</span><a class="btn btn-sm btn-green" href="' + (p[5] == null ? "factories.html" : "market.html#results") + '"' + pa(p) + '>' + (p[5] == null ? "عرض المصنع" : "طلب عرض سعر") + '</a></div></article>'; }).join("") : '<div class="pempty">لا توجد منتجات بهذه الفلاتر. جرّب قطاعاً أو محافظة أخرى.</div>';
       $("#prow").scrollLeft = 0;
     }
     $("#hcat").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; hs.cat = b.dataset.c; $$("#hcat button").forEach(function (x) { x.classList.toggle("on", x === b); }); draw(); });
@@ -1311,24 +1311,24 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
     $("#hq").addEventListener("input", draw); ["#hreg", "#hfac", "#hver"].forEach(function (id) { $(id).addEventListener("change", draw); });
     $("#hclear").onclick = function () { hs.cat = ""; $("#hq").value = ""; $("#hreg").value = ""; $("#hfac").value = ""; $("#hver").checked = false; $$("#hcat button").forEach(function (x, i) { x.classList.toggle("on", !i); }); draw(); };
     var FPX = IT.filter(function (p) { return p[4]; }).slice(0, 40);
-    var fpx = FPX.map(function (p) { return '<div class="fp"><a class="im" href="market.html#results" data-openp="' + p[0] + '" aria-label="' + p[1] + '">' + (sp(p) ? spImg(p) : '<img src="img/' + p[4] + '.jpg" alt="" loading="lazy">') + '<span class="pr num">' + (p[5] == null ? "السعر عند الطلب" : p[5].toLocaleString("en-US") + ' ر.ق') + '</span></a><div class="tx"><a class="n" href="market.html#results" data-openp="' + p[0] + '">' + p[1] + '</a><a class="f" href="factories.html" data-fq="' + p[3] + '">🏭 ' + p[3] + '</a></div></div>'; }).join("");
+    var fpx = FPX.map(function (p) { return '<div class="fp"><a class="im" href="market.html#results" data-openp="' + p[0] + '" aria-label="' + p[1] + '">' + (sp(p) ? spImg(p) : '<img src="img/' + p[4] + '.jpg" alt="" loading="lazy">') + '<span class="pr num">' + (p[5] == null ? "السعر عند الطلب" : p[5].toLocaleString("en-US") + ' ر.ع.') + '</span></a><div class="tx"><a class="n" href="market.html#results" data-openp="' + p[0] + '">' + p[1] + '</a><a class="f" href="factories.html" data-fq="' + p[3] + '">🏭 ' + p[3] + '</a></div></div>'; }).join("");
     $("#fpx").innerHTML = fpx + fpx; if (!FPX.length) { var fsec = document.querySelector(".fpx"); if (fsec) fsec.hidden = true; }
     $("#fpx").addEventListener("click", function (e) { var f = e.target.closest("[data-fq]"); if (f) { try { sessionStorage.setItem("mig-q", f.dataset.fq); } catch (x) {} } });
-    /* retail offers from stores in the 8 municipalities only; sample deals only from sellers listed in Qatar factories directory */
-    var OFU = (window.MIGOFFERS || []).filter(function (o) { return (!window.MIGOFFOK || MIGOFFOK(o)) && (!o.region_codes || !o.region_codes.length || o.region_codes.some(function (c) { return inQatar(c); })); });  /* ended offers are not shown */
+    /* retail offers from stores in the 11 governorates only; sample deals only from sellers listed in Oman factories directory */
+    var OFU = (window.MIGOFFERS || []).filter(function (o) { return (!window.MIGOFFOK || MIGOFFOK(o)) && (!o.region_codes || !o.region_codes.length || o.region_codes.some(function (c) { return inOman(c); })); });  /* ended offers are not shown */
     var FACN = {}; (window.MIGFAC || []).forEach(function (f) { FACN[f.name_ar] = 1; });
     var DLU = (window.MIGDEALS || []).filter(function (d) { return FACN[d.seller]; });
     if (OFU.length) {
-      function uaeMade(o) { return o.uae_made === true || o.made_in_qatar === true; } function pAed(o, k) { return o[k + "_aed"] != null ? o[k + "_aed"] : o[k + "_sar"]; }
+      function uaeMade(o) { return o.uae_made === true || o.made_in_oman === true; } function pAed(o, k) { return o[k + "_aed"] != null ? o[k + "_aed"] : o[k + "_sar"]; }
       var OFS = OFU.slice().sort(function (a, b) { return uaeMade(b) - uaeMade(a) || (b.discount_pct || 0) - (a.discount_pct || 0); }).slice(0, 24);
-      $("#dlx").innerHTML = OFS.map(function (o) { return '<a class="dl" href="offer.html#' + o.id + '">' + (o.discount_pct ? '<span class="off">خصم ' + o.discount_pct + '%</span>' : '') + '<span class="im" style="background:#fff">' + (o.img ? '<img src="' + o.img + '" alt="" loading="lazy" style="object-fit:contain">' : '') + '</span><span class="tx"><b class="n">' + o.product_ar + (o.size_unit ? ' – ' + o.size_unit : '') + '</b><span class="pr"><b class="num">' + pAed(o, "price") + ' ر.ق</b>' + (pAed(o, "old_price") ? '<s class="num">' + pAed(o, "old_price") + '</s>' : '') + '</span><span class="sl">🏪 ' + o.store_ar + ' · 📍 ' + (o.branch_example ? o.branch_example.split(" - ").pop() : "جميع الفروع") + '</span></span></a>'; }).join("");
+      $("#dlx").innerHTML = OFS.map(function (o) { return '<a class="dl" href="offer.html#' + o.id + '">' + (o.discount_pct ? '<span class="off">خصم ' + o.discount_pct + '%</span>' : '') + '<span class="im" style="background:#fff">' + (o.img ? '<img src="' + o.img + '" alt="" loading="lazy" style="object-fit:contain">' : '') + '</span><span class="tx"><b class="n">' + o.product_ar + (o.size_unit ? ' – ' + o.size_unit : '') + '</b><span class="pr"><b class="num">' + pAed(o, "price") + ' ر.ع.</b>' + (pAed(o, "old_price") ? '<s class="num">' + pAed(o, "old_price") + '</s>' : '') + '</span><span class="sl">🏪 ' + o.store_ar + ' · 📍 ' + (o.branch_example ? o.branch_example.split(" - ").pop() : "جميع الفروع") + '</span></span></a>'; }).join("");
       $("#dlxN").onclick = function () { $("#dlx").scrollBy({ left: -360 }); }; $("#dlxP").onclick = function () { $("#dlx").scrollBy({ left: 360 }); };
       var chk = OFS.map(function (o) { return o.source_checked || ""; }).sort().pop();  /* the latest date the offers shown were checked at the stores */
       $("#dlxT").parentNode.innerHTML = chk ? "📅 تحقّقنا منها لدى المتاجر في " + chk : "";
       setInterval(function () { var r = $("#dlx"); if (!r || r.matches(":hover")) return; if (Math.abs(r.scrollLeft) >= r.scrollWidth - r.clientWidth - 4) r.scrollTo({ left: 0 }); else r.scrollBy({ left: -180 }); }, 3500);
     } else if (DLU.length) {
       var ICON = { food: "🍞", build: "🧱", plastic: "🧪", elec: "🔌", glass: "🪟", metal: "⚙️", petro: "🛢️", med: "💊", furn: "🪑" };
-      $("#dlx").innerHTML = DLU.map(function (d) { var off = Math.round((1 - d.price / d.old) * 100); return '<a class="dl" href="market.html#deals" data-openp="' + d.id + '"><span class="off">خصم ' + off + '%</span><span class="im">' + (d.img ? '<img src="img/' + d.img + '.jpg" alt="" loading="lazy">' : (ICON[d.cat] || "📦")) + '</span><span class="tx"><b class="n">' + d.name + '</b><span class="pr"><b class="num">' + d.price.toLocaleString("en-US") + ' ر.ق</b><s class="num">' + d.old.toLocaleString("en-US") + '</s></span><span class="sl">🏭 ' + d.seller + '</span></span></a>'; }).join("");
+      $("#dlx").innerHTML = DLU.map(function (d) { var off = Math.round((1 - d.price / d.old) * 100); return '<a class="dl" href="market.html#deals" data-openp="' + d.id + '"><span class="off">خصم ' + off + '%</span><span class="im">' + (d.img ? '<img src="img/' + d.img + '.jpg" alt="" loading="lazy">' : (ICON[d.cat] || "📦")) + '</span><span class="tx"><b class="n">' + d.name + '</b><span class="pr"><b class="num">' + d.price.toLocaleString("en-US") + ' ر.ع.</b><s class="num">' + d.old.toLocaleString("en-US") + '</s></span><span class="sl">🏭 ' + d.seller + '</span></span></a>'; }).join("");
       $("#dlxN").onclick = function () { $("#dlx").scrollBy({ left: -360 }); }; $("#dlxP").onclick = function () { $("#dlx").scrollBy({ left: 360 }); };
       (function tick() { var n = new Date(), e = new Date(n); e.setHours(24, 0, 0, 0); var ms = e - n, h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4), sc = Math.floor(ms % 6e4 / 1e3); $("#dlxT").textContent = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(sc).padStart(2, "0"); setTimeout(tick, 1000); })();
       var dlxA = setInterval(function () { var r = $("#dlx"); if (!r || r.matches(":hover")) return; if (Math.abs(r.scrollLeft) >= r.scrollWidth - r.clientWidth - 4) r.scrollTo({ left: 0 }); else r.scrollBy({ left: -180 }); }, 3500);
@@ -1340,7 +1340,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
   })();
   $("#prN").onclick = function () { $("#prow").scrollBy({ left: -468, behavior: "smooth" }); };
 
-  /* Qatar projects section */
+  /* Oman projects section */
   (function () {
     if (!window.MIG) return;
     function sb(s) { var x = ""; for (var i = 0; i < 7; i++) x += '<i class="' + (i < s ? "on" : i === s ? "now" : "") + '"></i>'; return '<span class="sbar2">' + x + '</span>'; }

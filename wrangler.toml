@@ -1,14 +1,14 @@
-# Cloudflare Pages configuration of the project "madeinqatargate" — read by `wrangler pages deploy` in .github/workflows/deploy-site.yml
+# Cloudflare Pages configuration of the project "madeinomangate" — read by `wrangler pages deploy` in .github/workflows/deploy-site.yml
 # and by `wrangler pages dev` locally. The site is built by `bash deploy/build.sh _stage`; the Functions are functions/.
 # No secrets here: they are Pages secrets copied from GitHub secrets by the workflow (ANAM_API_KEY, NGENIUS_API_KEY, NGENIUS_OUTLET_REF, …).
-name = "madeinqatargate"
+name = "madeinomangate"
 pages_build_output_dir = "_stage"
 compatibility_date = "2026-11-01"
 
-# D1 database mqa-db (registrations, invoices, payments; schema/*.sql). It does not exist yet: the first deploy of the workflow looks it
+# D1 database mom-db (registrations, invoices, payments; schema/*.sql). It does not exist yet: the first deploy of the workflow looks it
 # up by name or creates it, writes its id here in the runner's copy (the placeholder below is never used as it is), applies
 # schema/*.sql, then uploads. Without D1 the site still deploys and the APIs answer 503 db_off.
 [[d1_databases]]
 binding = "DB"
-database_name = "mqa-db"
+database_name = "mom-db"
 database_id = "00000000-0000-0000-0000-000000000000"

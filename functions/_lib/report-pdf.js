@@ -1,6 +1,6 @@
 /* A text report as a PDF (A4, as many pages as it needs), written with the repository's own PDF code: the fonts of
    functions/_lib/invoice-assets.js (DejaVu Sans: Arabic and Latin) and the Arabic shaping / right-to-left order of
-   functions/_lib/invoice-pdf.js. Used by Jassim's daily report to the partner members (jassim-daily.js).
+   functions/_lib/invoice-pdf.js. Used by Salem's daily report to the partner members (salem-daily.js).
    reportPdf({title, subtitle, blocks: [{h: "heading"} | {p: "paragraph"} | {li: "list line"} | {gap: true}]}) -> Uint8Array.
    Real text (searchable, copyable); a character the font does not have is left out; nothing is invented here: the caller's lines only. */
 import { FONTS } from "./invoice-assets.js";
@@ -57,7 +57,7 @@ export function reportPdf({ title, subtitle, blocks }) {
     if (y - before - lead < BOTTOM) newPage(); else y -= before;
     for (const ln of ls) { if (y - lead < BOTTOM) newPage(); y -= lead; draw(ln, size, color, indent); }
   };
-  para(title || "Made in Qatar Gate", 17, GREEN, 24);
+  para(title || "Made in Oman Gate", 17, GREEN, 24);
   if (subtitle) para(subtitle, 10, MUTED, 15);
   ops.push(`${GREEN} RG 1.2 w ${num(M)} ${num(y - 8)} m ${num(PW - M)} ${num(y - 8)} l S`); y -= 14;
   for (const b of blocks || []) {
@@ -69,7 +69,7 @@ export function reportPdf({ title, subtitle, blocks }) {
   }
   newPage();
   const total = pages.length;
-  pages.forEach((p, i) => { const ln = { text: drawable(`madeinqatar.qa · ${i + 1} / ${total}`), rtl: false }; const sv = y; y = 26; ops = p; draw(ln, 8, MUTED); y = sv; });
+  pages.forEach((p, i) => { const ln = { text: drawable(`madeinomangate.com · ${i + 1} / ${total}`), rtl: false }; const sv = y; y = 26; ops = p; draw(ln, 8, MUTED); y = sv; });
 
   /* ---------- the file ---------- */
   const objs = [], add = parts => { objs.push(parts); return objs.length; };
@@ -92,7 +92,7 @@ export function reportPdf({ title, subtitle, blocks }) {
   });
   objs[pagesId - 1] = [`<< /Type /Pages /Kids [${kids.map(k => k + " 0 R").join(" ")}] /Count ${kids.length} >>`];
   objs[catalog - 1] = [`<< /Type /Catalog /Pages ${pagesId} 0 R >>`];
-  const info = add([`<< /Title (${String(drawable(title)).replace(/[^\x20-\x7e]/g, "").replace(/[()\\]/g, "").trim() || "Made in Qatar Gate report"}) /Producer (madeinqatar.qa) >>`]);
+  const info = add([`<< /Title (${String(drawable(title)).replace(/[^\x20-\x7e]/g, "").replace(/[()\\]/g, "").trim() || "Made in Oman Gate report"}) /Producer (madeinomangate.com) >>`]);
   const chunks = [enc("%PDF-1.7\n%\xE2\xE3\xCF\xD3\n")]; let off = chunks[0].length; const xref = [];
   objs.forEach((parts, i) => { xref.push(off); for (const p of [`${i + 1} 0 obj\n`, ...parts, "\nendobj\n"]) { const b = typeof p === "string" ? enc(p) : p; chunks.push(b); off += b.length; } });
   let tail = `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + xref.map(o => String(o).padStart(10, "0") + " 00000 n \n").join("");

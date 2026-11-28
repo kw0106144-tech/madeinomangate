@@ -2,19 +2,19 @@
 # advisor.html — «@@ADVISOR_AR@@», the business-development advisor of the paying partner members (the way «باسم» works for the partner members of
 # Made in Egypt Gate, advisor.part.py there). noindex (seo.part.py, deploy/build.sh _headers), not in the sitemap.
 #   signed-in member whose plan in force is partner / strategic → his name, plan and end date, «🎥 ابدأ المكالمة مع @@ADVISOR_AR@@»: the live call
-#     opens here (data/maryam-call.js persona "jassim": @@ADVISOR_EN@@ seated at his desk, no chroma key, the shared screen like @@ASSISTANT_EN@@'s), and
-#     what @@ADVISOR_EN@@ saved of his company profile (GET /api/jassim/profile)
+#     opens here (data/reem-call.js persona "salem": @@ADVISOR_EN@@ seated at his desk, no chroma key, the shared screen like @@ASSISTANT_EN@@'s), and
+#     what @@ADVISOR_EN@@ saved of his company profile (GET /api/salem/profile)
 #   anybody else → an honest explanation and the way in: sign in (data/mig-api.js), or the plans (register.html#partner); an expired
-#     partner plan is told so. The server decides again at every call (POST /api/jassim/session: 401 / 403).
-# @@ADVISOR_EN@@'s client tools (company profile, e-mail drafts and approval-bound sends): data/jassim-tools.js, loaded by this page only.
-# @@ASSISTANT_EN@@'s standing figure stays away from this page (MARYAM_EMBED). Every visible string Arabic + English (T), containers translate="no".
-PAGES['advisor'] = ('@@ADVISOR_AR@@ – مستشار تطوير الأعمال – صنع في قطر', '', COMMON_CSS + '''
-.advh { background: linear-gradient(120deg, #3F0A1A 0%, var(--green-deep) 55%, var(--green) 100%); color: #fff; }
+#     partner plan is told so. The server decides again at every call (POST /api/salem/session: 401 / 403).
+# @@ADVISOR_EN@@'s client tools (company profile, e-mail drafts and approval-bound sends): data/salem-tools.js, loaded by this page only.
+# @@ASSISTANT_EN@@'s standing figure stays away from this page (REEM_EMBED). Every visible string Arabic + English (T), containers translate="no".
+PAGES['advisor'] = ('@@ADVISOR_AR@@ – مستشار تطوير الأعمال – صنع في عمان', '', COMMON_CSS + '''
+.advh { background: linear-gradient(120deg, #003D1D 0%, var(--green-deep) 55%, var(--green) 100%); color: #fff; }
 .advh .wrap { padding-block: 26px 26px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 24px; align-items: center; }
 .advh .crumb { font-size: .8rem; opacity: .85; } .advh .crumb a { color: #fff; }
 .advh h1 { font-size: clamp(1.4rem, 3.4vw, 2.1rem); font-weight: 800; color: #fff; margin: 6px 0 8px; }
 .advh p { opacity: .92; margin: 0; line-height: 1.85; max-width: 44em; }
-.advh .pic { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 3 / 2; background: #2A0A14; box-shadow: 0 20px 44px -18px rgba(0,0,0,.6); border: 1px solid rgba(233,196,106,.5); }
+.advh .pic { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 3 / 2; background: #0B2A1A; box-shadow: 0 20px 44px -18px rgba(0,0,0,.6); border: 1px solid rgba(233,196,106,.5); }
 .advh .pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
 .advh .pic b { position: absolute; bottom: 10px; inset-inline-start: 10px; background: rgba(4,18,26,.82); color: #fff; border-radius: 999px; padding: 4px 12px; font-size: .8rem; font-weight: 800; display: inline-flex; gap: 7px; align-items: center; }
 .advh .pic b i { width: 8px; height: 8px; border-radius: 50%; background: #e9c46a; }
@@ -39,23 +39,23 @@ PAGES['advisor'] = ('@@ADVISOR_AR@@ – مستشار تطوير الأعمال �
 @media (max-width: 520px) { .advgo { width: 100%; } .adva .btn { flex: 1 1 auto; text-align: center; } .advdl { grid-template-columns: minmax(0, 1fr); gap: 2px; } .advdl dd { margin-bottom: 6px; } }
 ''', '''
 <section class="advh" translate="no"><div class="wrap"><div><nav class="crumb" id="advCr"><a href="home.html">الرئيسية</a> › @@ADVISOR_AR@@</nav><h1 id="advH">@@ADVISOR_AR@@، مستشارك لتطوير الأعمال</h1><p id="advP"></p></div>
-<div class="pic"><img src="img/jassim-desk.webp" width="1152" height="768" alt="" decoding="async"><b><i aria-hidden="true"></i><span id="advTag"></span></b></div></div></section>
+<div class="pic"><img src="img/salem-desk.webp" width="1152" height="768" alt="" decoding="async"><b><i aria-hidden="true"></i><span id="advTag"></span></b></div></div></section>
 <main class="wrap advw" id="top" translate="no"><section class="advc" id="advBox" aria-live="polite"><div class="advsk"></div><div class="advsk" style="width:60%"></div></section><aside class="advs" id="advSide"></aside></main>
-<script src="data/jassim-tools.js" defer></script>
+<script src="data/salem-tools.js" defer></script>
 ''', r'''
 var W = window, EN = W.MIGLANG === "en", T = function (a, e) { return EN ? e : a; };
-W.MARYAM_EMBED = 1; /* @@ASSISTANT_EN@@'s standing figure stays off this page: @@ADVISOR_EN@@'s call opens here */
+W.REEM_EMBED = 1; /* @@ASSISTANT_EN@@'s standing figure stays off this page: @@ADVISOR_EN@@'s call opens here */
 var ELIG = { partner: 1, strategic: 1 };
 var PLAN_N = { visitor: ["زائر", "Visitor"], profile: ["باقة بيانات الشركة", "Company profile"], basic: ["الباقة الأساسية", "Basic"], premium: ["الباقة المميزة", "Premium"], partner: ["باقة الشريك الأساسي", "Core Partner"], strategic: ["باقة الشريك الاستراتيجي", "Strategic Partner"] };
 var LAB = { products: ["المنتجات", "Products"], specs: ["المواصفات", "Specifications"], capacity: ["الطاقة الإنتاجية", "Production capacity"], target_markets: ["الأسواق المستهدفة", "Target markets"], certifications: ["الشهادات", "Certifications"], export_experience: ["خبرة التصدير", "Export experience"], notes: ["ملاحظات", "Notes"] };
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"'`]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;", "`": "&#96;" }[c]; }); }
-function day(s) { if (!s) return ""; try { return new Intl.DateTimeFormat(EN ? "en-GB" : "ar-QA-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Qatar" }).format(new Date(s)); } catch (e) { return String(s).slice(0, 10); } }
+function day(s) { if (!s) return ""; try { return new Intl.DateTimeFormat(EN ? "en-GB" : "ar-OM-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Muscat" }).format(new Date(s)); } catch (e) { return String(s).slice(0, 10); } }
 function planName(p) { var n = PLAN_N[p] || PLAN_N.visitor; return T(n[0], n[1]); }
 function box(h) { $("#advBox").innerHTML = h; }
 function st(kind, title, text) { return '<div class="advst ' + kind + '" role="status"><b>' + esc(title) + "</b>" + (text ? '<br><span style="font-weight:600">' + esc(text) + "</span>" : "") + "</div>"; }
 function first(n) { var w = String(n || "").replace(/^\s*(?:(?:ال)?(?:دكتورة?|مهندسة?|أستاذة?|استاذة?|سيدة?|@@ASSISTANT_AR@@?)|dr|eng|mr|mrs|ms|prof)\.?\s+/i, "").split(/\s+/); return w[0] || ""; }
 function frame() {
-  document.title = T("@@ADVISOR_AR@@ – مستشار تطوير الأعمال – صنع في قطر", "@@ADVISOR_EN@@ – business-development advisor – Made in Qatar Gate");
+  document.title = T("@@ADVISOR_AR@@ – مستشار تطوير الأعمال – صنع في عمان", "@@ADVISOR_EN@@ – business-development advisor – Made in Oman Gate");
   $("#advCr").innerHTML = '<a href="home.html">' + T("الرئيسية", "Home") + "</a> › " + T("@@ADVISOR_AR@@، مستشار تطوير الأعمال", "@@ADVISOR_EN@@, business-development advisor");
   $("#advH").textContent = T("@@ADVISOR_AR@@، مستشارك لتطوير الأعمال", "@@ADVISOR_EN@@, your business-development advisor");
   $("#advP").textContent = T("مستشار بالذكاء الاصطناعي لأعضاء باقتي الشريك الأساسي والشريك الاستراتيجي: يتكلم معك بالفيديو، يدوّر لك في بيانات المنصة، يسجّل ملف شركتك، ويكتب لك الإيميلات وما يرسلها إلا بموافقتك.",
@@ -68,14 +68,14 @@ function frame() {
     + '<div class="advc"><h3>🔒 ' + T("الخصوصية والأمانة", "Privacy and honesty") + '</h3><p class="advnote">' + T("@@ADVISOR_AR@@ مساعد بالذكاء الاصطناعي. يقول لك اللي عنده فقط، وما يضمن ترسية ولا عقد؛ الشروط والمواعيد النهائية عند الجهة نفسها. ملف شركتك يشوفه @@ADVISOR_AR@@ وأنت فقط.", "@@ADVISOR_EN@@ is an AI assistant. He tells you only what he has and guarantees no award or contract; the terms and deadlines are with the issuing body itself. Your company profile is seen only by @@ADVISOR_EN@@ and you.") + "</p></div>";
 }
 function call() {
-  var C = W.MARYAM_CALL;
-  if (C && C.open) { C.open({ persona: "jassim", start: true, screen: "tenders.html" }); return; }
+  var C = W.REEM_CALL;
+  if (C && C.open) { C.open({ persona: "salem", start: true, screen: "tenders.html" }); return; }
   box(st("warn", T("ما قدرنا نحمّل المكالمة", "The call could not load"), T("حدّث الصفحة وجرّب مرة ثانية.", "Refresh the page and try again.")));
 }
-function signIn() { if (W.MIGAPI && MIGAPI.open) MIGAPI.open({ why: "jassim" }).then(function (m) { render(m); }, function () {}); }
+function signIn() { if (W.MIGAPI && MIGAPI.open) MIGAPI.open({ why: "salem" }).then(function (m) { render(m); }, function () {}); }
 function profile() {
   var el = $("#advProf"); if (!el || !W.MIGAPI) return;
-  MIGAPI.request("/jassim/profile").then(function (j) {
+  MIGAPI.request("/salem/profile").then(function (j) {
     var p = (j && j.profile) || {}, rows = "";
     for (var k in LAB) if (LAB.hasOwnProperty(k) && p[k] != null) rows += "<dt>" + esc(T(LAB[k][0], LAB[k][1])) + "</dt><dd>" + esc(Object.prototype.toString.call(p[k]) === "[object Array]" ? p[k].join(T("، ", ", ")) : p[k]) + "</dd>";
     el.innerHTML = "<h3>🏭 " + T("ملف شركتك عند @@ADVISOR_AR@@", "Your company profile with @@ADVISOR_EN@@") + "</h3>" + (rows ? '<dl class="advdl">' + rows + "</dl>" + (j.updated_at ? '<p class="advnote">' + T("آخر تحديث: ", "Last updated: ") + esc(day(j.updated_at)) + "</p>" : "")

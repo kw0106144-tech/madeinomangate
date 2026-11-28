@@ -1,0 +1,11 @@
+# Dictionary entries (data/i18n-en.js) that may name Qatar: each is the English of a text that names Qatar as one of the GCC states or
+# links to its sister platform, on a page where deploy/check.py already accepts it (a GCC list). One Arabic key per line, exactly.
+قطر
+دولة قطر
+سوق قطر
+منصة صنع في قطر
+منصة المنتجات الوطنية بدولة قطر
+قطر – وزارة التجارة والصناعة
+السجلات والتراخيص الصناعية في دولة قطر.
+السعودية، الإمارات، الكويت، قطر، البحرين
+السعودية، الإمارات، قطر، الكويت، البحرين: سوق خليجية مشتركة واتحاد جمركي يعفي المنتج الوطني المستوفي لقواعد المنشأ من الرسوم الجمركية.

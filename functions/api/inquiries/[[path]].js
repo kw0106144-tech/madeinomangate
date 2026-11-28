@@ -31,6 +31,6 @@ async function afterInquiry(env, origin, body, answer) {
   if (body && body.kind === "rfq") { try { await routeRequest(env, answer.ref); } catch (e) { console.warn("rfq routing failed", e && e.name); } }
   const said = [f.subject, f.message].filter(x => typeof x === "string").join("\n");
   if (body && body.kind !== "signup" && registerTrouble(said)) {
-    try { await registerHelpAlert(env, { what: said, name: f.name, company: f.company, email: f.email, phone: f.phone, persona: body.source === "maryam" ? "maryam" : "form", page: body.page, verified: true, ref: answer.ref }); } catch (e) { /* the team's copy went anyway */ }
+    try { await registerHelpAlert(env, { what: said, name: f.name, company: f.company, email: f.email, phone: f.phone, persona: body.source === "reem" ? "reem" : "form", page: body.page, verified: true, ref: answer.ref }); } catch (e) { /* the team's copy went anyway */ }
   }
 }

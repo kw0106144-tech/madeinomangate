@@ -1,11 +1,11 @@
 {
-  "_note": "THE one source of the five packages (owner decision 2026-11-27: the official sheet «Reg-form&pricelist» is the reference; «جاسم» only in the two partner packages). register.part.py renders the page from it; functions/_tests/plans.test.mjs fails when data/plan.js, functions/_lib/inquiries.js, register.part.py or @@ASSISTANT_EN@@'s documents (docs/maryam/*.md) disagree with it. Fees are yearly in QAR (Qatari riyals). Qatar has no VAT today: the invoice carries no VAT line (functions/_lib/inquiries.js VAT_BP = 0 keeps the code able to add one). Prices: the UAE numbers in QAR, pending the owner's confirmation (docs/OWNER-TODO.md).",
-  "vat_note_ar": "ريال قطري سنوياً",
-  "vat_note_en": "QAR a year",
+  "_note": "THE one source of the five packages (owner decision 2026-11-27: the official sheet «Reg-form&pricelist» is the reference; «@@ADVISOR_AR@@» only in the two partner packages). register.part.py renders the page from it; functions/_tests/plans.test.mjs fails when data/plan.js, functions/_lib/inquiries.js, register.part.py or the assistant documents (docs/reem/*.md) disagree with it. Fees are yearly in OMR (Omani rials), the owner's prices for Oman (2026-11-28: 400 · 1,000 · 2,500 · 5,000 · 10,000). No VAT (owner decision 2026-11-28): the invoice carries no VAT line (functions/_lib/inquiries.js VAT_BP = 0 keeps the code able to add one).",
+  "vat_note_ar": "ريال عماني سنوياً",
+  "vat_note_en": "OMR a year",
   "gates": { "tenders": 2, "rfq": 2, "products": 2, "awards": 2, "winners": 2, "projects": 2, "procurement": 2, "leads": 2, "radar": 4, "intl": 3, "export": 4 },
   "plans": [
     {
-      "key": "profile", "lv": 1, "fee": 4000, "products": 0, "markets": [], "jassim": false,
+      "key": "profile", "lv": 1, "fee": 400, "products": 0, "markets": [], "salem": false,
       "ar": "تسجيل بيانات الشركة فقط", "en": "Company data only",
       "for_ar": "بروفايل للشركة فقط: ظهور الشركة في الدليل وفي نتائج البحث (الاسم والشعار ونبذة تعريفية وبيانات التواصل الرسمية)",
       "for_en": "A company profile only: the company in the directory and in search results (name, logo, short description and official contact details)",
@@ -16,11 +16,11 @@
       "not_ar": [], "not_en": []
     },
     {
-      "key": "basic", "lv": 2, "fee": 10000, "products": 20, "markets": ["local", "gulf", "arab"], "jassim": false,
+      "key": "basic", "lv": 2, "fee": 1000, "products": 20, "markets": ["local", "gulf", "arab"], "salem": false,
       "ar": "الباقة الأساسية", "en": "Basic",
-      "for_ar": "للمصانع الصغيرة والمتوسطة لعرض المنتجات واستقبال الطلبات في سوق قطر والخليج",
-      "for_en": "For small and medium factories to show their products and receive requests in Qatar and GCC market",
-      "scope_ar": ["🇶🇦 قطر", "🌍 الخليج", "🌍 الدول العربية"], "scope_en": ["🇶🇦 Qatar", "🌍 GCC", "🌍 Arab countries"],
+      "for_ar": "للمصانع الصغيرة والمتوسطة لعرض المنتجات واستقبال الطلبات في سوق عُمان والخليج",
+      "for_en": "For small and medium factories to show their products and receive requests in Oman and GCC market",
+      "scope_ar": ["🇴🇲 عُمان", "🌍 الخليج", "🌍 الدول العربية"], "scope_en": ["🇴🇲 Oman", "🌍 GCC", "🌍 Arab countries"],
       "products_ar": "20 منتجاً", "products_en": "20 products",
       "inherits_ar": "", "inherits_en": "",
       "features_ar": ["ملف تعريفي للشركة في دليل المصانع", "حتى 20 منتجاً في السوق الإلكتروني", "المناقصات وطلبات الأسعار والشركات الفائزة", "المشاريع والفرص وبيانات الموردين والمقاولين", "الرد على المناقصات وطلبات الأسعار من المنصة", "استقبال طلبات المشترين المطابقة لنشاطك", "تنبيهات وملخصات بالجديد في قطاعك", "فرص أسواق الخليج والدول العربية"],
@@ -28,11 +28,11 @@
       "not_ar": ["فرص أفريقيا وآسيا وأوروبا", "مستشار الأعمال الذكي «@@ADVISOR_AR@@»"], "not_en": ["Africa, Asia and Europe opportunities", "«@@ADVISOR_EN@@», the smart business advisor"]
     },
     {
-      "key": "premium", "lv": 3, "fee": 25000, "products": 80, "markets": ["local", "gulf", "arab", "africa", "asia", "europe"], "jassim": false,
+      "key": "premium", "lv": 3, "fee": 2500, "products": 80, "markets": ["local", "gulf", "arab", "africa", "asia", "europe"], "salem": false,
       "ar": "الباقة المميزة", "en": "Premium",
       "for_ar": "للمصانع ذات حضور أقوى في الأسواق الخليجية والدول العربية",
       "for_en": "For factories with a stronger presence in the GCC and Arab markets",
-      "scope_ar": ["🇶🇦 قطر", "🌍 الخليج والدول العربية", "🌍 أفريقيا وآسيا وأوروبا"], "scope_en": ["🇶🇦 Qatar", "🌍 GCC and Arab countries", "🌍 Africa, Asia and Europe"],
+      "scope_ar": ["🇴🇲 عُمان", "🌍 الخليج والدول العربية", "🌍 أفريقيا وآسيا وأوروبا"], "scope_en": ["🇴🇲 Oman", "🌍 GCC and Arab countries", "🌍 Africa, Asia and Europe"],
       "products_ar": "80 منتجاً", "products_en": "80 products",
       "inherits_ar": "كل مزايا الباقة الأساسية، بالإضافة إلى:", "inherits_en": "Everything in Basic, plus:",
       "features_ar": ["حتى 80 منتجاً في السوق الإلكتروني", "كل الفرص والبيانات في أسواق الخليج والدول العربية", "أولوية في توزيع طلبات المشترين", "أولوية في نتائج البحث والمناقصات", "بانر إعلاني يظهر بالتناوب", "شعار الشركة أسفل صفحات المنتجات", "فرص أفريقيا وآسيا وأوروبا", "أولوية في الطلبات والظهور محلياً وخليجياً"],
@@ -40,11 +40,11 @@
       "not_ar": ["مستشار الأعمال الذكي «@@ADVISOR_AR@@»", "دليل المصدّرين على المنصة"], "not_en": ["«@@ADVISOR_EN@@», the smart business advisor", "The platform's exporters directory"]
     },
     {
-      "key": "partner", "lv": 4, "fee": 50000, "products": 200, "markets": ["local", "gulf", "arab", "africa", "asia", "europe", "world"], "jassim": true,
+      "key": "partner", "lv": 4, "fee": 5000, "products": 200, "markets": ["local", "gulf", "arab", "africa", "asia", "europe", "world"], "salem": true,
       "ar": "باقة الشريك الأساسي", "en": "Core Partner",
       "for_ar": "للشركات الكبرى المستعدة للتوسع إقليمياً",
       "for_en": "For large companies ready to expand regionally",
-      "scope_ar": ["🇶🇦 قطر", "🌍 الخليج والدول العربية", "🌐 آسيا وأوروبا ودول العالم"], "scope_en": ["🇶🇦 Qatar", "🌍 GCC and Arab countries", "🌐 Asia, Europe and the world"],
+      "scope_ar": ["🇴🇲 عُمان", "🌍 الخليج والدول العربية", "🌐 آسيا وأوروبا ودول العالم"], "scope_en": ["🇴🇲 Oman", "🌍 GCC and Arab countries", "🌐 Asia, Europe and the world"],
       "products_ar": "200 منتج", "products_en": "200 products",
       "inherits_ar": "كل مزايا الباقة المميزة، بالإضافة إلى:", "inherits_en": "Everything in Premium, plus:",
       "features_ar": ["حتى 200 منتج في السوق الإلكتروني", "مستشار الأعمال الذكي للصفقات «@@ADVISOR_AR@@»", "متابعة يومية للصفقات وصياغة التعاقدات", "حضور فعاليات المنصة واتحاد الصناعات الخليجي", "شهادة «شريك أساسي» وشعار الشركة على المنصة", "بانر في الصفحة الرئيسية", "إدراج في دليل المصدّرين على المنصة", "فرص آسيا وأوروبا ودول العالم", "صفة المورد المفضل محلياً وإقليمياً"],
@@ -52,15 +52,15 @@
       "not_ar": ["منتجات غير محدودة وبانر حصري في كل الصفحات"], "not_en": ["Unlimited products and an exclusive banner on every page"]
     },
     {
-      "key": "strategic", "lv": 5, "fee": 100000, "products": null, "markets": ["local", "gulf", "arab", "africa", "asia", "europe", "world"], "jassim": true,
+      "key": "strategic", "lv": 5, "fee": 10000, "products": null, "markets": ["local", "gulf", "arab", "africa", "asia", "europe", "world"], "salem": true,
       "ar": "باقة الشريك الاستراتيجي", "en": "Strategic Partner",
       "for_ar": "للشركات القابضة والمصدّرين الكبار",
       "for_en": "For holding companies and major exporters",
-      "scope_ar": ["🇶🇦 قطر", "🌍 الخليج والدول العربية", "🌐 كل الأسواق: آسيا وأوروبا وأفريقيا"], "scope_en": ["🇶🇦 Qatar", "🌍 GCC and Arab countries", "🌐 Every market: Asia, Europe and Africa"],
+      "scope_ar": ["🇴🇲 عُمان", "🌍 الخليج والدول العربية", "🌐 كل الأسواق: آسيا وأوروبا وأفريقيا"], "scope_en": ["🇴🇲 Oman", "🌍 GCC and Arab countries", "🌐 Every market: Asia, Europe and Africa"],
       "products_ar": "منتجات غير محدودة", "products_en": "Unlimited products",
       "inherits_ar": "كل مزايا الشريك الأساسي، بالإضافة إلى:", "inherits_en": "Everything in Core Partner, plus:",
-      "features_ar": ["منتجات غير محدودة", "كل الفرص والبيانات في كل الأسواق: آسيا وأوروبا وأفريقيا", "مستشار الأعمال @@ADVISOR_AR@@ للصفقات", "بانر حصري للشريك الاستراتيجي في كل الصفحات", "تكريم من اتحاد الصناعات لدول مجلس التعاون الخليجي", "دعوات للمعارض والمؤتمرات الصناعية في قطر والخارج", "الصفوف الأولى في الفعاليات واللقاءات", "أعلى مستويات الظهور والثقة المؤسسية في كل الأسواق"],
-      "features_en": ["Unlimited products", "All opportunities and data in every market: Asia, Europe and Africa", "@@ADVISOR_EN@@, the business advisor for deals", "An exclusive Strategic Partner banner on every page", "Recognition from the Federation of GCC Industries", "Invitations to industrial exhibitions and conferences in Qatar and abroad", "The front rows at events and meetings", "The highest visibility and institutional trust in every market"],
+      "features_ar": ["منتجات غير محدودة", "كل الفرص والبيانات في كل الأسواق: آسيا وأوروبا وأفريقيا", "مستشار الأعمال @@ADVISOR_AR@@ للصفقات", "بانر حصري للشريك الاستراتيجي في كل الصفحات", "تكريم من اتحاد الصناعات لدول مجلس التعاون الخليجي", "دعوات للمعارض والمؤتمرات الصناعية في عُمان والخارج", "الصفوف الأولى في الفعاليات واللقاءات", "أعلى مستويات الظهور والثقة المؤسسية في كل الأسواق"],
+      "features_en": ["Unlimited products", "All opportunities and data in every market: Asia, Europe and Africa", "@@ADVISOR_EN@@, the business advisor for deals", "An exclusive Strategic Partner banner on every page", "Recognition from the Federation of GCC Industries", "Invitations to industrial exhibitions and conferences in Oman and abroad", "The front rows at events and meetings", "The highest visibility and institutional trust in every market"],
       "not_ar": [], "not_en": []
     }
   ]

@@ -1,32 +1,32 @@
-/* «التقرير اليومي للأعضاء» — the 10:00 (Qatar) e-mail to every REGISTERED member whose plan is in force (owner decision 2026-11-28):
-   the NEW opportunities that match his products / sector / municipality — tenders (in the markets his plan includes), RFQs, projects,
+/* «التقرير اليومي للأعضاء» — the 10:00 (Oman) e-mail to every REGISTERED member whose plan is in force (owner decision 2026-11-28):
+   the NEW opportunities that match his products / sector / governorate — tenders (in the markets his plan includes), RFQs, projects,
    procurement news, contract awards — the matching industry news, and his own activity on the platform (buyer requests routed to him in
    the last day, requests still waiting for his answer). Members-only details go only to a plan that includes them (functions/_lib/opps.js:
    the Basic plan or above; an international tender only in a market of his plan); the «company data only» plan gets the teaser of each
-   opportunity (title, municipality, deadline) with the upgrade link. Nothing to report → no e-mail. A one-click stop link («daily») in each.
-   A partner member (Core / Strategic Partner in force) gets this report INSIDE Jassim's 06:15 morning e-mail with its PDF (jassim-daily.js,
-   owner decision 2026-11-28: one daily e-mail), not at 10:00 — unless he stopped Jassim's report: then here, as before.
-     POST /api/mail/daily-run[?limit=N] — public on purpose (.github/workflows/member-daily.yml calls it at 10:00 Qatar and again until it
-       answers more:false): it never sends before 10:00 Qatar, never twice to a member on one Qatar day (the day row is claimed in D1 BEFORE the
+   opportunity (title, governorate, deadline) with the upgrade link. Nothing to report → no e-mail. A one-click stop link («daily») in each.
+   A partner member (Core / Strategic Partner in force) gets this report INSIDE Salem's 06:15 morning e-mail with its PDF (salem-daily.js,
+   owner decision 2026-11-28: one daily e-mail), not at 10:00 — unless he stopped Salem's report: then here, as before.
+     POST /api/mail/daily-run[?limit=N] — public on purpose (.github/workflows/member-daily.yml calls it at 10:00 Oman and again until it
+       answers more:false): it never sends before 10:00 Oman, never twice to a member on one Oman day (the day row is claimed in D1 BEFORE the
        e-mail goes out), only NEW items, and never to an address that pressed «إيقاف». A call handles at most N members (default 25).
    Only the platform's own data; links go to the platform's pages, never to a source. No address, subject or body is ever logged. */
 import { lookup } from "./lookup.js";
 import { sendMail, bilingual, mailOn } from "./mail.js";
 import { now, line } from "./db.js";
-import { grade, daysLeft } from "./jassim-daily.js";
+import { grade, daysLeft } from "./salem-daily.js";
 import { PLAN_LV, PLAN_MARKETS, oppsData, NEED } from "./opps.js";
 import { registeredMembers } from "./rfq-route.js";
-import { SITE, qaDay, qaHour, isStopped, stopParts } from "./mail-center.js";
-import { firstName, JASSIM_PLANS } from "./jassim.js";
+import { SITE, omDay, omHour, isStopped, stopParts } from "./mail-center.js";
+import { firstName, SALEM_PLANS } from "./salem.js";
 
 export const MDAILY = Object.freeze({ hourQa: 10, batch: 25, maxBatch: 60, perSection: { tenders: 5, rfqs: 3, projects: 3, procurement: 3, awards: 3, news: 3 }, maxKeywords: 8 });
 export const SECTIONS = { tenders: ["مناقصات جديدة تطابق نشاطك", "New tenders that match your activity"], rfqs: ["طلبات عروض أسعار", "Requests for quotation"],
   projects: ["مشاريع تحتاج منتجاتك", "Projects that need your products"], procurement: ["أخبار المشتريات", "Procurement news"], awards: ["ترسيات العقود", "Contract awards"],
   news: ["أخبار القطاع والمشتريات", "Industry and procurement news"] };
 /* the plan's markets (data/plan.js) as the search's market codes (functions/_lib/lookup.js MARKETS) */
-const MK = { local: "qa", gulf: "gcc", africa: "africa", asia: "asia", europe: "europe" };
-const EM = { DOH: "الدوحة", RAY: "الريان", WAK: "الوكرة", KHO: "الخور والذخيرة", SHA: "الشمال", USL: "أم صلال", DAA: "الضعاين", SHH: "الشحانية" };
-const abs = u => { const s = String(u || ""); if (/^https?:\/\/([a-z0-9-]+\.)*(madeinqatar\.qa|madeinqatargate\.pages\.dev)\//i.test(s)) return s; if (/^https?:/i.test(s) || !s) return SITE + "/"; return SITE + "/" + s.replace(/^\/+/, ""); };
+const MK = { local: "om", gulf: "gcc", africa: "africa", asia: "asia", europe: "europe" };
+const EM = { MCT: "مسقط", DHO: "ظفار", MUS: "مسندم", BUR: "البريمي", DAK: "الداخلية", BTN: "شمال الباطنة", BTS: "جنوب الباطنة", SHS: "جنوب الشرقية", SHN: "شمال الشرقية", DHA: "الظاهرة", WUS: "الوسطى" };
+const abs = u => { const s = String(u || ""); if (/^https?:\/\/([a-z0-9-]+\.)*(madeinomangate\.com|madeinomangate\.pages\.dev)\//i.test(s)) return s; if (/^https?:/i.test(s) || !s) return SITE + "/"; return SITE + "/" + s.replace(/^\/+/, ""); };
 const keyOf = (s, it) => s + ":" + (it.id || it.open_url && it.open_url.includes("#") && it.open_url || it.title || it.name || "");
 
 /* the contract awards: their public teaser (the site's /data/real.js) and, for a plan that includes them, the details (functions/_gen/opps.js) */
@@ -50,14 +50,14 @@ export async function memberPicks(env, origin, m, nowMs, seen) {
   const lv = PLAN_LV[m.plan] || 0, full = lv >= PLAN_LV[NEED], words = m.words.slice(0, MDAILY.maxKeywords), q = words.join(" "), picked = {};
   const take = (s, rows, n) => { picked[s] = rows.map(it => ({ s, it, g: grade(it, words), k: keyOf(s, it), d: daysLeft(it.deadline, nowMs) }))
     .filter(x => x.g && !seen.has(x.k) && (x.d === null || x.d >= 0)).sort((a, b) => b.g.rank - a.g.rank).slice(0, n); };
-  const place = EM[m.municipality] || "";
-  /* tenders: only the markets of his plan; a «company data only» member: Qatar teaser */
-  const mks = full ? (PLAN_MARKETS[m.plan] || []).map(x => MK[x]).filter(Boolean) : ["qa"];
+  const place = EM[m.governorate] || "";
+  /* tenders: only the markets of his plan; a «company data only» member: Oman teaser */
+  const mks = full ? (PLAN_MARKETS[m.plan] || []).map(x => MK[x]).filter(Boolean) : ["om"];
   let tenders = [];
   for (const mk of [...new Set(mks)]) tenders = tenders.concat((await lookup(env, origin, { section: "tenders", query: q, market: mk, limit: 10 }, { full })).results || []);
   take("tenders", tenders, MDAILY.perSection.tenders);
-  take("rfqs", (await lookup(env, origin, { section: "rfqs", query: q, municipality: place, limit: 10 }, { full })).results || [], MDAILY.perSection.rfqs);
-  take("projects", (await lookup(env, origin, { section: "projects", query: q, municipality: place, limit: 10 }, { full })).results || [], MDAILY.perSection.projects);
+  take("rfqs", (await lookup(env, origin, { section: "rfqs", query: q, governorate: place, limit: 10 }, { full })).results || [], MDAILY.perSection.rfqs);
+  take("projects", (await lookup(env, origin, { section: "projects", query: q, governorate: place, limit: 10 }, { full })).results || [], MDAILY.perSection.projects);
   /* news: a plan without the details gets the procurement news as locked teasers; a plan with them gets every matching news with its text */
   const news = (await lookup(env, origin, { section: "news", query: q, limit: 10 }, { full })).results || [];
   take("procurement", news.filter(n => n.members_only), MDAILY.perSection.procurement);
@@ -83,8 +83,8 @@ export async function memberActivity(env, m, nowMs) {
   } catch (e) { return { fresh: 0, pending: [] }; }
 }
 
-/* the report's sections and the member's activity, as lines ({n, ar, en, groups}: groups = the rows listed, per section); `hide` = titles already listed in the same e-mail (Jassim's
-   part of a partner's one morning e-mail, jassim-daily.js), so an item is never shown twice */
+/* the report's sections and the member's activity, as lines ({n, ar, en, groups}: groups = the rows listed, per section); `hide` = titles already listed in the same e-mail (Salem's
+   part of a partner's one morning e-mail, salem-daily.js), so an item is never shown twice */
 export function memberDailyLines(m, picked, act, hide) {
   const lv = PLAN_LV[m.plan] || 0, full = lv >= PLAN_LV[NEED], A = [], E = [], groups = [];
   let n = 0;
@@ -117,20 +117,20 @@ export function memberDailyLines(m, picked, act, hide) {
 
 export function composeMemberDaily(m, picked, act, stop, day) {
   const fn = firstName(m.name), A = [], E = [];
-  A.push(`صباح الخير${fn ? " " + fn : ""}، هذا تقريركم اليومي من منصة صنع في قطر لشركة ${line(m.company, 160) || "شركتكم"} (${day}).`);
-  E.push(`Good morning${fn ? " " + fn : ""}, here is your daily report from Made in Qatar Gate for ${line(m.company, 160) || "your company"} (${day}).`);
+  A.push(`صباح الخير${fn ? " " + fn : ""}، هذا تقريركم اليومي من منصة صنع في عمان لشركة ${line(m.company, 160) || "شركتكم"} (${day}).`);
+  E.push(`Good morning${fn ? " " + fn : ""}, here is your daily report from Made in Oman Gate for ${line(m.company, 160) || "your company"} (${day}).`);
   const b = memberDailyLines(m, picked, act), n = b.n;
   A.push(...b.ar); E.push(...b.en);
   const subject = n ? `تقريركم اليومي: ${n} جديد يطابق نشاطكم · ${day}` : `تقريركم اليومي: نشاطكم على المنصة · ${day}`;
   return { n, subject, ...bilingual({ lang: "ar", ar: A.join("\n"), en: E.join("\n"), stop,
-    footAr: "منصة صنع في قطر — التقرير اليومي لأعضاء المنصة المسجّلين.", footEn: "Made in Qatar Gate — the daily report of the platform's registered members.",
+    footAr: "منصة صنع في عمان — التقرير اليومي لأعضاء المنصة المسجّلين.", footEn: "Made in Oman Gate — the daily report of the platform's registered members.",
     button: { url: SITE + "/dashboard.html", ar: "افتح لوحة المصنع", en: "Open your dashboard" } }) };
 }
 
-/* the members the morning report serves (jassim-daily.js dailyRun: a partner plan in force, his «إيقاف» of Jassim's report not pressed) */
-const morningSql = () => " AND NOT (m.plan IN (" + JASSIM_PLANS.map(() => "?").join(",") + ") AND m.plan_until > ? AND m.id NOT IN (SELECT member_id FROM jassim_daily_prefs WHERE stopped = 1))";
+/* the members the morning report serves (salem-daily.js dailyRun: a partner plan in force, his «إيقاف» of Salem's report not pressed) */
+const morningSql = () => " AND NOT (m.plan IN (" + SALEM_PLANS.map(() => "?").join(",") + ") AND m.plan_until > ? AND m.id NOT IN (SELECT member_id FROM salem_daily_prefs WHERE stopped = 1))";
 
-/* this report's part of a partner member's one morning e-mail (jassim-daily.js), under this report's own rules: his address has not
+/* this report's part of a partner member's one morning e-mail (salem-daily.js), under this report's own rules: his address has not
    stopped it (kind "daily"), once a day (the member_daily row is claimed here, before the e-mail goes out), only items not sent before
    (member_daily_items), the details of his plan. → null (stopped / not registered / already today) | {m, picked, all, act, stop, fin} */
 export async function memberDailyPart(env, origin, id, nowMs, day, stamp) {
@@ -155,12 +155,12 @@ export async function memberDailyDone(env, part, sent, mailId, stamp) {
 
 export async function memberDailyRun(env, origin, nowMs = Date.now(), opts = {}) {
   if (!env.DB) return { status: 503, body: { error: "db_off", code: "db_off" } };
-  if (qaHour(nowMs) < MDAILY.hourQa) return { status: 200, body: { ok: true, skipped: "before_10am_qa", more: false } };
+  if (omHour(nowMs) < MDAILY.hourQa) return { status: 200, body: { ok: true, skipped: "before_10am_qa", more: false } };
   if (!mailOn(env)) return { status: 200, body: { ok: true, skipped: "mail_off", more: false } };
-  const day = qaDay(nowMs), stamp = now(), lim = Math.min(MDAILY.maxBatch, Math.max(1, opts.limit | 0 || MDAILY.batch));
+  const day = omDay(nowMs), stamp = now(), lim = Math.min(MDAILY.maxBatch, Math.max(1, opts.limit | 0 || MDAILY.batch));
   let ms;
-  /* a partner member whose morning report is on gets this report inside it (one e-mail a day: jassim-daily.js), never a second one here */
-  try { ms = await registeredMembers(env, nowMs, " AND m.id NOT IN (SELECT member_id FROM member_daily WHERE day = ?)" + morningSql(), [day, ...JASSIM_PLANS, new Date(nowMs).toISOString()], lim); }
+  /* a partner member whose morning report is on gets this report inside it (one e-mail a day: salem-daily.js), never a second one here */
+  try { ms = await registeredMembers(env, nowMs, " AND m.id NOT IN (SELECT member_id FROM member_daily WHERE day = ?)" + morningSql(), [day, ...SALEM_PLANS, new Date(nowMs).toISOString()], lim); }
   catch (e) { if (/no such table/i.test(String(e && e.message))) return { status: 503, body: { error: "store_off", code: "store_off" } }; throw e; }
   const out = { ok: true, day, members: 0, sent: 0, nothing_new: 0, stopped: 0, already: 0, failed: 0, more: ms.length >= lim };
   for (const m of ms) {

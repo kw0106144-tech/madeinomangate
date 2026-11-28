@@ -1,4 +1,4 @@
--- Made in Qatar Gate — bank-transfer payments (owner decision 2026-11-26: no online card payment; bank transfer only).
+-- Made in Oman Gate — bank-transfer payments (owner decision 2026-11-26: no online card payment; bank transfer only).
 -- The customer uploads the transfer receipt on pay.html (POST /api/pay/proof); the owner confirms the money arrived from the review
 -- link in his e-mail (pay-admin.html → POST /api/pay/activate | /api/pay/reject). Logic: functions/_lib/pay-bank.js.
 -- Additive and idempotent (CREATE ... IF NOT EXISTS only): applied again on every deploy. The invoice's own status stays

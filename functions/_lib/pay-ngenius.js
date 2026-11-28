@@ -2,12 +2,18 @@
 // server-side (the return URL and a webhook only say "look again"). Config from Pages secrets / vars:
 //   NGENIUS_API_KEY (secret, the portal's API key — sent as "Authorization: Basic <key>"), NGENIUS_OUTLET_REF (secret, outlet UUID),
 //   NGENIUS_ENV = "sandbox" (default) | "live".
-// Amounts are integers in minor units (QAR: fils). No card data ever passes through here.
+// Amounts are integers in hundredths of the currency everywhere in the platform (inquiries.js: fee × 100). N-Genius takes the ISO 4217
+// minor unit, which for the Omani rial is the baisa (1/1000 OMR, 3 decimals): ngValue / fromNgValue convert at this boundary only, so
+// 400.00 OMR = 40000 hundredths = 400000 baisa. No card data ever passes through here.
 import { ApiError, sha256, line } from "./db.js";
 
 export const NG_HOST = Object.freeze({ sandbox: "api-gateway.sandbox.ngenius-payments.com", live: "api-gateway.ngenius-payments.com" });
 const OUTLET_RX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, KEY_RX = /^[\x21-\x7e]{16,1024}$/;
 const PAGE_RX = /^(?:[a-z0-9-]+\.){1,4}ngenius-payments\.com$/;
+/* ISO 4217 currencies with three decimals (the rest have two) */
+const DEC3 = new Set(["OMR", "BHD", "KWD", "JOD", "IQD", "LYD", "TND"]);
+export const ngValue = (hundredths, cur) => DEC3.has(String(cur || "").toUpperCase()) ? hundredths * 10 : hundredths;
+export const fromNgValue = (v, cur) => { const n = Number(v); return DEC3.has(String(cur || "").toUpperCase()) ? (n % 10 === 0 ? n / 10 : NaN) : n; };
 
 export const ngMode = env => (String((env && env.NGENIUS_ENV) || "").trim().toLowerCase() === "live" ? "live" : "sandbox");
 /* the configuration for one mode (a payment is always queried in the mode it was created in) */
@@ -54,7 +60,7 @@ export async function ngToken(cfg) {
 export async function ngCreateOrder(cfg, o) {
   if (!Number.isInteger(o.amount_minor) || o.amount_minor <= 0) throw new ApiError(500, "bad_amount", "amount");
   const tok = await ngToken(cfg);
-  const b = { action: "PURCHASE", amount: { currencyCode: o.currency, value: o.amount_minor }, emailAddress: o.email || undefined, merchantOrderReference: o.merchant_ref, language: o.lang === "en" ? "en" : "ar",
+  const b = { action: "PURCHASE", amount: { currencyCode: o.currency, value: ngValue(o.amount_minor, o.currency) }, emailAddress: o.email || undefined, merchantOrderReference: o.merchant_ref, language: o.lang === "en" ? "en" : "ar",
     merchantAttributes: { redirectUrl: o.redirect_url, cancelUrl: o.cancel_url, skipConfirmationPage: true } };
   const r = await call(`https://${cfg.host}/transactions/outlets/${encodeURIComponent(cfg.outlet)}/orders`, { method: "POST", headers: { Authorization: "Bearer " + tok, "Content-Type": "application/vnd.ni-payment.v2+json", Accept: "application/vnd.ni-payment.v2+json" }, body: JSON.stringify(b) });
   const j = r.json || {}, href = j._links && j._links.payment && j._links.payment.href;
@@ -81,5 +87,5 @@ export async function ngGetOrder(cfg, ref) {
   if (!r.ok || !o || String(o.reference || "") !== String(ref)) throw provErr(r, "status");
   const c = ngClassify(o);
   return { event_key: `ngenius:${ref}:${c.raw}`, status: c.status, raw_status: c.raw, provider_txn: c.txn,
-    amount_minor: Number(o.amount && o.amount.value), currency: line((o.amount && o.amount.currencyCode) || "", 3).toUpperCase(), merchant_ref: line(o.merchantOrderReference || "", 80) };
+    amount_minor: fromNgValue(o.amount && o.amount.value, o.amount && o.amount.currencyCode), currency: line((o.amount && o.amount.currencyCode) || "", 3).toUpperCase(), merchant_ref: line(o.merchantOrderReference || "", 80) };
 }

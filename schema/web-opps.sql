@@ -1,7 +1,7 @@
--- «فرص من الإنترنت» (owner decision 2026-11-28): opportunities Maryam / Jassim found outside the platform and published on it automatically
+-- «فرص من الإنترنت» (owner decision 2026-11-28): opportunities Reem / Salem found outside the platform and published on it automatically
 -- (functions/_lib/webopps.js: an official source page, a future closing date for tenders / RFQs, no personal contact, no duplicate).
 -- Members only like every opportunity: the public list gives the teaser (title, sector, place, closing date); the link, the issuing site
--- and the summary go to members (/api/opps) and to Jassim. hidden = 1 takes a row off the platform without deleting it.
+-- and the summary go to members (/api/opps) and to Salem. hidden = 1 takes a row off the platform without deleting it.
 -- Additive and safe to re-run. Until it is applied the code publishes nothing and reads nothing (fail soft).
 CREATE TABLE IF NOT EXISTS web_opps (
   id          TEXT PRIMARY KEY,

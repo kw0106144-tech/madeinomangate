@@ -1,4 +1,4 @@
-/* MIGAPI — member accounts of Made in Qatar Gate in the browser (ES5, no dependencies). Loaded on every page right after data/plan.js.
+/* MIGAPI — member accounts of Made in Oman Gate in the browser (ES5, no dependencies). Loaded on every page right after data/plan.js.
    Ported from Made in Egypt Gate's data/mig-api.js (the e-mail code sign-in form and dialog), with Gulf / standard Arabic texts.
    Server (functions/_lib/auth.js): POST /api/auth/request {email, lang} → {ok} · POST /api/auth/verify {email, code} → {token, member}
      · GET /api/me (Bearer) → {member} · POST /api/me {name, company, phone} → {member} · POST /api/auth/logout.
@@ -106,17 +106,17 @@
 
   /* ---------- styles (dialog, form, header chip) ---------- */
   var CSS = ".mig-dlg{position:fixed;inset:0;z-index:9500;background:rgba(10,25,18,.62);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}"
-    + ".mig-card{width:min(420px,100%);background:var(--surface,#fff);color:var(--fg,#111);border-radius:20px;padding:24px 22px 20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);border-top:5px solid #9C6F24;position:relative;margin:auto;box-sizing:border-box}"
+    + ".mig-card{width:min(420px,100%);background:var(--surface,#fff);color:var(--fg,#111);border-radius:20px;padding:24px 22px 20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);border-top:5px solid #D2172A;position:relative;margin:auto;box-sizing:border-box}"
     + ".mig-card .x{position:absolute;inset-inline-end:10px;top:10px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:inherit;font-size:1.05rem;cursor:pointer}.mig-card .x:hover{background:var(--sunken,#f1f5f2)}"
     + ".mig-t{font-size:1.3rem;font-weight:800;margin:0 0 2px;padding-inline-end:36px}.mig-sub{color:var(--muted,#555);margin:0 0 14px;font-size:.9rem}"
     + ".mig-sf{display:flex;flex-direction:column;gap:8px}.mig-sf label{font-weight:700;font-size:.9rem}"
     + ".mig-fld{font:inherit;font-size:1rem;border:1px solid var(--line,#ccc);border-radius:10px;padding:11px 12px;background:var(--surface,#fff);color:var(--fg,#111);width:100%;box-sizing:border-box;min-height:46px}"
-    + ".mig-fld:focus{outline:2px solid #8A1538;border-color:#8A1538}.mig-fld[readonly]{background:var(--sunken,#f3f5f4);color:var(--muted,#555)}.mig-fld[aria-invalid=true]{border-color:#B42318}"
+    + ".mig-fld:focus{outline:2px solid #00843D;border-color:#00843D}.mig-fld[readonly]{background:var(--sunken,#f3f5f4);color:var(--muted,#555)}.mig-fld[aria-invalid=true]{border-color:#B42318}"
     + ".mig-code{letter-spacing:.35em;font-size:1.3rem;text-align:center;direction:ltr}"
-    + ".mig-er{color:#B42318;font-weight:700;font-size:.88rem;margin:0;min-height:0}.mig-er:empty,.mig-ok:empty{display:none}.mig-ok{color:#8A1538;font-weight:700;font-size:.88rem;margin:0}"
+    + ".mig-er{color:#B42318;font-weight:700;font-size:.88rem;margin:0;min-height:0}.mig-er:empty,.mig-ok:empty{display:none}.mig-ok{color:#00843D;font-weight:700;font-size:.88rem;margin:0}"
     + ".mig-hint{color:var(--muted,#555);font-size:.84rem;margin:0;line-height:1.6}"
-    + ".mig-go{font:inherit;font-weight:800;font-size:1rem;border:0;border-radius:12px;background:#8A1538;color:#fff;padding:12px;cursor:pointer;min-height:46px;margin-top:4px}.mig-go:hover{filter:brightness(1.08)}.mig-go[disabled]{opacity:.7;cursor:default}"
-    + ".mig-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.mig-lnk{font:inherit;font-size:.86rem;font-weight:700;border:0;background:none;color:#8A1538;cursor:pointer;padding:6px 0}.mig-lnk[disabled]{color:var(--muted,#777);cursor:default}"
+    + ".mig-go{font:inherit;font-weight:800;font-size:1rem;border:0;border-radius:12px;background:#00843D;color:#fff;padding:12px;cursor:pointer;min-height:46px;margin-top:4px}.mig-go:hover{filter:brightness(1.08)}.mig-go[disabled]{opacity:.7;cursor:default}"
+    + ".mig-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.mig-lnk{font:inherit;font-size:.86rem;font-weight:700;border:0;background:none;color:#00843D;cursor:pointer;padding:6px 0}.mig-lnk[disabled]{color:var(--muted,#777);cursor:default}"
     + ".mig-fine{color:var(--muted,#666);font-size:.76rem;margin:6px 0 0;line-height:1.6}.mig-fine a{color:inherit;text-decoration:underline}"
     + "html.mig-modal{overflow:hidden}html.mig-modal .wa-float{display:none}"
     + ".mig-chip{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}";
@@ -268,7 +268,7 @@
     var p = new Promise(function (a, b) { resolveF = a; rejectF = b; });
     var d = document.createElement("div"); d.className = "mig-dlg"; d.setAttribute("dir", EN() ? "ltr" : "rtl"); d.setAttribute("lang", EN() ? "en" : "ar"); d.setAttribute("translate", "no");
     d.innerHTML = '<div class="mig-card" role="dialog" aria-modal="true" aria-labelledby="migLT" aria-describedby="migLD"><button type="button" class="x" aria-label="' + esc(T("إغلاق", "Close")) + '">✕</button>'
-      + '<h2 class="mig-t" id="migLT">' + esc(opts.title || T("الدخول إلى المنصة", "Sign in to the platform")) + '</h2><p class="mig-sub" id="migLD">' + esc(opts.why || T("منصة صنع في قطر", "Made in Qatar Gate")) + '</p><div class="mig-host"></div></div>';
+      + '<h2 class="mig-t" id="migLT">' + esc(opts.title || T("الدخول إلى المنصة", "Sign in to the platform")) + '</h2><p class="mig-sub" id="migLD">' + esc(opts.why || T("منصة صنع في عمان", "Made in Oman Gate")) + '</p><div class="mig-host"></div></div>';
     DLG = d; d.__p = p; document.body.appendChild(d); document.documentElement.classList.add("mig-modal");
     var box = d.querySelector(".mig-card");
     function close(ok, m) {
@@ -291,17 +291,17 @@
   function activeMember() { var k = planOf(ME); return !!(token() && ME && k !== "visitor" && !(ME.plan_until && Date.parse(ME.plan_until) < new Date().getTime())); }
   function registered() { return !!(token() && ME && !(planOf(ME) !== "visitor" && ME.plan_until && Date.parse(ME.plan_until) < new Date().getTime())); }
   /* «🎥 مستشارك @@ADVISOR_AR@@» in the header for a partner / strategic member whose plan is in force (advisor.html; the server checks again) */
-  function paintJassim() {
+  function paintSalem() {
     var acts = document.querySelector(".hdr-acts"); if (!acts) return;
-    var b = acts.querySelector("a[data-mig-jassim]"), k = planOf(ME), on = activeMember() && (k === "partner" || k === "strategic") && !/(^|\/)advisor(\.html)?$/.test(location.pathname);
+    var b = acts.querySelector("a[data-mig-salem]"), k = planOf(ME), on = activeMember() && (k === "partner" || k === "strategic") && !/(^|\/)advisor(\.html)?$/.test(location.pathname);
     if (on && !b) {
-      b = document.createElement("a"); b.className = "btn btn-sm btn-green"; b.href = "advisor.html"; b.setAttribute("data-mig-jassim", "1"); b.setAttribute("translate", "no");
-      b.innerHTML = '<img src="img/jassim.webp" alt="" width="22" height="22" style="width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-inline-end:6px">' + esc(T("مستشارك @@ADVISOR_AR@@", "Your advisor @@ADVISOR_EN@@"));
+      b = document.createElement("a"); b.className = "btn btn-sm btn-green"; b.href = "advisor.html"; b.setAttribute("data-mig-salem", "1"); b.setAttribute("translate", "no");
+      b.innerHTML = '<img src="img/salem.webp" alt="" width="22" height="22" style="width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-inline-end:6px">' + esc(T("مستشارك @@ADVISOR_AR@@", "Your advisor @@ADVISOR_EN@@"));
       acts.insertBefore(b, acts.firstChild);
     } else if (!on && b) b.parentNode.removeChild(b);
   }
   function paintReg() {
-    paintJassim();
+    paintSalem();
     var on = registered(), r = document.querySelectorAll('.hdr-acts a[href^="register.html"], .shk-reg'), i;
     for (i = 0; i < r.length; i++) r[i].style.display = on ? "none" : "";
   }

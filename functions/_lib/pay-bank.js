@@ -1,6 +1,6 @@
 // Bank-transfer payment of an invoice (owner decision 2026-11-26: no online card payment).
 //   POST /api/pay/proof {t, file: base64, type, name, note}  → the customer's transfer receipt (pay token = the only key) → stored in
-//        pay_proofs, the team (TEAM_EMAIL, default info@madeinqatar.qa) gets it ATTACHED with the invoice summary and the review link.
+//        pay_proofs, the team (TEAM_EMAIL, default info@madeinomangate.com) gets it ATTACHED with the invoice summary and the review link.
 //   GET  /api/pay/review?i=<invoice id>&k=<key>                → the owner's review: invoice, company details, receipts, history
 //   GET  /api/pay/proof-file?i=&k=&n=<1..>                     → one receipt file (its sniffed Content-Type, no-store)
 //   POST /api/pay/activate {i, k}                             → invoice paid (bank_transfer), plan activated, customer e-mailed with the
@@ -21,9 +21,9 @@ const MIMES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "
 const ID_RX = /^[a-z0-9]{16}$/, KEY_RX = /^[0-9a-f]{64}$/;
 const NOT_FOUND = "رابط الدفع غير صحيح. / This payment link is not valid.";
 const BAD_KEY = "رابط المراجعة غير صحيح. / This review link is not valid.";
-const FOOT_AR = "منصة صنع في قطر · info@madeinqatar.qa", FOOT_EN = "Made in Qatar Gate · info@madeinqatar.qa";
-const DAY = s => { try { return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Qatar" }).format(new Date(s)); } catch (e) { return String(s).slice(0, 10); } };
-const money = m => (Math.round(m) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " QAR";
+const FOOT_AR = "منصة صنع في عمان · info@madeinomangate.com", FOOT_EN = "Made in Oman Gate · info@madeinomangate.com";
+const DAY = s => { try { return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Muscat" }).format(new Date(s)); } catch (e) { return String(s).slice(0, 10); } };
+const money = m => (Math.round(m) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " OMR";
 
 /* ---------------------------------------------------------------- helpers ---------------------------------------------------------------- */
 const enc = new TextEncoder();
@@ -68,7 +68,7 @@ export function toBytes(v) {
 }
 const invByToken = (env, t) => (TOKEN_RX.test(String(t || "")) ? env.DB.prepare("SELECT * FROM invoices WHERE pay_token = ?").bind(t).first() : null);
 const invById = (env, id) => env.DB.prepare("SELECT * FROM invoices WHERE id = ?").bind(id).first();
-const inquiryOf = (env, inv) => (inv.inquiry_ref ? env.DB.prepare("SELECT ref, name, company, email, phone, municipality, lang, payload_json FROM inquiries WHERE ref = ?").bind(inv.inquiry_ref).first() : null);
+const inquiryOf = (env, inv) => (inv.inquiry_ref ? env.DB.prepare("SELECT ref, name, company, email, phone, governorate, lang, payload_json FROM inquiries WHERE ref = ?").bind(inv.inquiry_ref).first() : null);
 const proofsOf = (env, id) => env.DB.prepare("SELECT id, mime, size, sha256, name, note, status, reason, mail, created_at, reviewed_at FROM pay_proofs WHERE invoice_id = ? ORDER BY created_at, rowid").bind(id).all().then(r => r.results || []);
 export async function audit(env, invoiceId, action, actor, detail, ipH) {
   try { await env.DB.prepare("INSERT INTO pay_audit (invoice_id, action, actor, detail, ip_hash, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(invoiceId || "", action, actor || "", line(detail, 300), ipH || "", now()).run(); }
@@ -117,7 +117,7 @@ export async function submitProof(env, request, origin, body, wait) {
 }
 
 async function mailTeam(env, origin, inv, pf) {
-  const to = String((env && env.TEAM_EMAIL) || "info@madeinqatar.qa").trim();
+  const to = String((env && env.TEAM_EMAIL) || "info@madeinomangate.com").trim();
   const q = (await inquiryOf(env, inv).catch(() => null)) || {};
   const k = await reviewKey(env, inv.id), link = k ? reviewUrl(origin, inv.id, k) : "";
   const summary = [
@@ -157,7 +157,7 @@ export async function review(env, request, url) {
   return {
     invoice: { id: inv.id, no: inv.no, status: inv.status, review: rs.state, plan: inv.plan, plan_name: inv.plan_name_ar, plan_name_en: inv.plan_name_en, period_days: inv.period_days,
       net_minor: inv.net_minor, vat_bp: inv.vat_bp, vat_minor: inv.vat_minor, total_minor: inv.total_minor, currency: inv.currency, issued_at: inv.issued_at, paid_at: inv.paid_at, method: inv.provider },
-    customer: { company: inv.company || q.company || "", email: inv.email, name: q.name || "", phone: q.phone || "", municipality: q.municipality || "", ref: inv.inquiry_ref,
+    customer: { company: inv.company || q.company || "", email: inv.email, name: q.name || "", phone: q.phone || "", governorate: q.governorate || "", ref: inv.inquiry_ref,
       licence_no: f.licence_no || "", trn: f.trn || "", address: f.address || "", officer_name: f.officer_name || "", officer_mobile: f.officer_mobile || "", officer_email: f.officer_email || "", lang: q.lang || "ar" },
     proofs: ps.map((p, n) => ({ n: n + 1, mime: p.mime, size: p.size, name: p.name, note: p.note, status: p.status, reason: p.reason, at: p.created_at, mailed: /^sent:/.test(p.mail || "") })),
     activation: await activationState(env, inv),
@@ -234,9 +234,9 @@ async function mailCustomer(env, inv, kind, o) {
     const until = DAY(o.until), signin = o.origin + "/dashboard.html", bank = inv.provider === "bank_transfer";
     let doc = null; try { doc = await invoiceDocument(env, inv); } catch (e) { console.error("invoice pdf", e && e.message); doc = null; }
     const pdf = doc && inv.pay_token ? o.origin + "/api/pay/invoice-pdf?t=" + inv.pay_token + "&dl=1" : "";
-    const ar = `تم تفعيل حسابك في منصة صنع في قطر\n\n${hello.ar}\n\nوصل مبلغ الفاتورة ${inv.no} (${money(inv.total_minor)}) ${bank ? "بالتحويل البنكي" : "بالدفع الإلكتروني"}، وتم تفعيل ${inv.plan_name_ar} لشركة ${inv.company || ""} حتى ${until}.\n\nللدخول: افتح ${signin} واكتب بريد الشركة (${inv.email})، وسيصلك كود دخول من 6 أرقام على هذا البريد. لا توجد كلمة مرور.${doc ? "\n\nالفاتورة مرفقة بهذا البريد (PDF)" + (pdf ? "، وتقدر تحمّلها في أي وقت من هذا الرابط:\n" + pdf : ".") : ""}`;
-    const en = `Your account on Made in Qatar Gate is active\n\n${hello.en}\n\nThe amount of invoice ${inv.no} (${money(inv.total_minor)}) arrived ${bank ? "by bank transfer" : "by online payment"}, and the ${inv.plan_name_en} of ${inv.company || "your company"} is active until ${until}.\n\nTo sign in: open ${signin} and type the company e-mail (${inv.email}); a 6-digit sign-in code arrives at this e-mail. There is no password.${doc ? "\n\nYour invoice is attached to this e-mail (PDF)" + (pdf ? "; you can download it at any time here:\n" + pdf : ".") : ""}`;
-    const r = await sendMail(env, { to: inv.email, id: "act-" + inv.id, subject: lang === "en" ? `Your account is active — ${inv.no} — Made in Qatar Gate` : `تم تفعيل حسابك — ${inv.no} — منصة صنع في قطر`,
+    const ar = `تم تفعيل حسابك في منصة صنع في عمان\n\n${hello.ar}\n\nوصل مبلغ الفاتورة ${inv.no} (${money(inv.total_minor)}) ${bank ? "بالتحويل البنكي" : "بالدفع الإلكتروني"}، وتم تفعيل ${inv.plan_name_ar} لشركة ${inv.company || ""} حتى ${until}.\n\nللدخول: افتح ${signin} واكتب بريد الشركة (${inv.email})، وسيصلك كود دخول من 6 أرقام على هذا البريد. لا توجد كلمة مرور.${doc ? "\n\nالفاتورة مرفقة بهذا البريد (PDF)" + (pdf ? "، وتقدر تحمّلها في أي وقت من هذا الرابط:\n" + pdf : ".") : ""}`;
+    const en = `Your account on Made in Oman Gate is active\n\n${hello.en}\n\nThe amount of invoice ${inv.no} (${money(inv.total_minor)}) arrived ${bank ? "by bank transfer" : "by online payment"}, and the ${inv.plan_name_en} of ${inv.company || "your company"} is active until ${until}.\n\nTo sign in: open ${signin} and type the company e-mail (${inv.email}); a 6-digit sign-in code arrives at this e-mail. There is no password.${doc ? "\n\nYour invoice is attached to this e-mail (PDF)" + (pdf ? "; you can download it at any time here:\n" + pdf : ".") : ""}`;
+    const r = await sendMail(env, { to: inv.email, id: "act-" + inv.id, subject: lang === "en" ? `Your account is active — ${inv.no} — Made in Oman Gate` : `تم تفعيل حسابك — ${inv.no} — منصة صنع في عمان`,
       ...bilingual({ lang, ar, en, footAr: FOOT_AR, footEn: FOOT_EN, button: { url: signin, ar: "الدخول إلى حسابك", en: "Sign in to your account" } }),
       ...(doc ? { attachments: [asAttachment(doc)] } : {}) });
     return { ...r, invoice_pdf: !!doc };
@@ -244,7 +244,7 @@ async function mailCustomer(env, inv, kind, o) {
   const link = o.origin + "/pay.html#inv=" + inv.pay_token;
   const ar = `لم نتمكن من تأكيد التحويل للفاتورة ${inv.no}\n\n${hello.ar}\n\nراجع فريق المنصة إيصال التحويل الذي رفعتموه ولم يتمكن من تأكيده للسبب التالي:\n${o.reason}\n\nحسابكم لم يُفعَّل بعد. حوّلوا مبلغ الفاتورة كاملاً (${money(inv.total_minor)}) واكتبوا رقم الفاتورة ${inv.no} مرجعاً للتحويل، ثم ارفعوا الإيصال الصحيح من صفحة الفاتورة:\n${link}`;
   const en = `We could not confirm the transfer for invoice ${inv.no}\n\n${hello.en}\n\nThe platform team reviewed the transfer receipt you uploaded and could not confirm it, for this reason:\n${o.reason}\n\nYour account is not active yet. Transfer the full invoice amount (${money(inv.total_minor)}) with the invoice number ${inv.no} as the reference, then upload the correct receipt on the invoice page:\n${link}`;
-  return sendMail(env, { to: inv.email, id: "rej-" + inv.id + "-" + Date.now(), subject: lang === "en" ? `Transfer not confirmed — ${inv.no} — Made in Qatar Gate` : `لم يتأكد التحويل — ${inv.no} — منصة صنع في قطر`,
+  return sendMail(env, { to: inv.email, id: "rej-" + inv.id + "-" + Date.now(), subject: lang === "en" ? `Transfer not confirmed — ${inv.no} — Made in Oman Gate` : `لم يتأكد التحويل — ${inv.no} — منصة صنع في عمان`,
     ...bilingual({ lang, ar, en, footAr: FOOT_AR, footEn: FOOT_EN, button: { url: link, ar: "رفع إيصال التحويل", en: "Upload the transfer receipt" } }) });
 }
 

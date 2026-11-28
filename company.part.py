@@ -1,6 +1,6 @@
 # Company profile page: company.html#<index in MIGOLDFAC> (members registered on the platform) and company.html#x-<slug> (the
 # public-source directory companies of data/factories.js MIGFAC, with their official contacts: owner decision 2026-11-28)
-PAGES['company'] = ('ملف المصنع – صنع في قطر', 'factories', COMMON_CSS + '''
+PAGES['company'] = ('ملف المصنع – صنع في عمان', 'factories', COMMON_CSS + '''
 .cph .lgx { width: 112px; height: 112px; border-radius: 22px; background: #fff; box-shadow: 0 14px 30px -14px rgba(0,0,0,.6); display: grid; place-items: center; overflow: hidden; flex: none; border: 3px solid #fff; }
 .cph .lgx i { display: block; width: 100%; height: 100%; background-size: 1000% 1000%; background-repeat: no-repeat; }
 .cph .lgx b { font-size: 2.6rem; color: var(--green); }
@@ -38,8 +38,8 @@ var F = window.MIGOLDFAC || [], id = parseInt((location.hash || "").slice(1), 10
 /* a removed duplicate listing (data/oldfac.js MIGOLDFAC_TO): its old company#N opens the record that was kept */
 if (!F[id] && TO_[id] != null) { id = TO_[id]; try { history.replaceState(null, "", "#" + id); } catch (e) {} }
 var o = F[id];
-var EMN = { DOH: "الدوحة", RAY: "الريان", WAK: "الوكرة", KHO: "الخور والذخيرة", SHA: "الشمال", USL: "أم صلال", DAA: "الضعاين", SHH: "الشحانية" };
-var COVER = [["الغذائية", "m2"], ["الأغذية", "m2"], ["مواد البناء", "m3"], ["الأسمنت", "m3"], ["الحديد", "m4"], ["الألمنيوم", "m4"], ["المعادن", "m4"], ["البتروكيماويات", "m1"], ["الكيماويات", "m1"], ["النفط", "m1"], ["الأدوية", "e1"], ["الطبية", "e1"], ["الكهرباء", "e2"], ["التكييف", "e2"], ["الإلكترونيات", "e2"], ["البلاستيك", "m3"], ["الأثاث", "m0"], ["الزجاج", "m0"]];
+var EMN = { MCT: "مسقط", DHO: "ظفار", MUS: "مسندم", BUR: "البريمي", DAK: "الداخلية", BTN: "شمال الباطنة", BTS: "جنوب الباطنة", SHS: "جنوب الشرقية", SHN: "شمال الشرقية", DHA: "الظاهرة", WUS: "الوسطى" };
+var COVER = [["الغذائية", "m2"], ["الأغذية", "m2"], ["مواد البناء", "m3"], ["الأسمنت", "m3"], ["الحديد", "m4"], ["الألمنيوم", "m4"], ["المعادن", "m4"], ["البتروكيماويات", "m1"], ["الكيماويات", "m1"], ["النفط", "m1"], ["الأدوية", "e1"], ["الطبية", "e1"], ["الكهرباء", "e2"], ["التكييف", "e2"], ["الإلكترونيات", "e2"], ["البلاستيك", "m3"], ["الأثاث", "m0"], ["الزجاج", "m0"], ["الخرسانة", "m3"], ["الرخام", "m3"], ["المياه", "m2"], ["المخابز", "m2"], ["الزراعة", "m2"]];
 function cover(s) { for (var i = 0; i < COVER.length; i++) if ((s || "").indexOf(COVER[i][0]) > -1) return COVER[i][1]; return "e3"; }
 function pos(c) { return (c % 10) * 100 / 9 + "% " + Math.floor(c / 10) * 100 / 9 + "%"; }
 function lgStyle(x) { return x[5] >= 0 ? "background-image:url(img/old/lg" + x[5] + ".jpg);background-position:" + pos(x[6]) : ""; }
@@ -53,9 +53,9 @@ function XPROF(f) {
   var EN = window.MIGLANG === "en";
   function T(a, e) { return EN ? e : a; }
   function TR(a) { var r = EN && window.MIGTR ? MIGTR(a) : null; return r == null ? a : r; }
-  var EMN_EN = { DOH: "Doha", RAY: "Al Rayyan", WAK: "Al Wakrah", KHO: "Al Khor and Al Thakhira", SHA: "Al Shamal", USL: "Umm Salal", DAA: "Al Daayen", SHH: "Al Shahaniya" };
+  var EMN_EN = { MCT: "Muscat", DHO: "Dhofar", MUS: "Musandam", BUR: "Al Buraimi", DAK: "Ad Dakhiliyah", BTN: "North Al Batinah", BTS: "South Al Batinah", SHS: "South Ash Sharqiyah", SHN: "North Ash Sharqiyah", DHA: "Ad Dhahirah", WUS: "Al Wusta" };
   var CN = { "Kitemark": ["علامة كايت مارك من BSI", "BSI Kitemark"], "Halal": ["شهادة حلال", "Halal certified"],
-    "GMP": ["ممارسات التصنيع الجيد (GMP)", "Good Manufacturing Practice (GMP)"], "Municipalities Quality Mark": ["علامة الجودة القطرية", "Municipalities Quality Mark"], "FM Approved": ["اعتماد FM", "FM Approved"], "CE": ["علامة CE", "CE marking"],
+    "GMP": ["ممارسات التصنيع الجيد (GMP)", "Good Manufacturing Practice (GMP)"], "Governorates Quality Mark": ["علامة الجودة العمانية", "Governorates Quality Mark"], "FM Approved": ["اعتماد FM", "FM Approved"], "CE": ["علامة CE", "CE marking"],
     "Kosher": ["شهادة كوشر", "Kosher"], 
     "UL": ["مدرجة لدى UL", "UL listed"] };
   function CL(c) { return CN[c] ? CN[c][EN ? 1 : 0] : c; }
@@ -64,7 +64,7 @@ function XPROF(f) {
   var addr = EN ? (f.address_en || "") : (f.address_ar || ""), mk = (EN ? f.export_markets_en : f.export_markets_ar) || [];
   var web = f.website ? "https://" + String(f.website).replace(/^https?:\/\//, "") : "", webT = String(f.website || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
   var tel = f.official_tel || "", mail = f.official_email || "";
-  document.title = name + T(" – دليل المصانع | صنع في قطر", " – Factory directory | Made in Qatar Gate");
+  document.title = name + T(" – دليل المصانع | صنع في عمان", " – Factory directory | Made in Oman Gate");
   $("#cpT").textContent = name;
   $("#cpBg").style.backgroundImage = "url(img/" + cover(f.sector_ar) + ".jpg)";
   $("#cpLg").innerHTML = "<b>" + esc((EN && f.name_en ? f.name_en : f.name_ar.replace(/^(مصنع|شركة|الشركة|مؤسسة)\s+/, "")).charAt(0)) + "</b>";
@@ -101,7 +101,7 @@ function XPROF(f) {
   $("#cpShare").addEventListener("click", function () { var u = location.href; try { navigator.clipboard.writeText(u); } catch (x) {} this.textContent = T("✓ تم نسخ الرابط", "✓ Link copied"); });
   document.addEventListener("click", function (e) { var a = e.target.closest(".chip[data-q]"); if (a) try { sessionStorage.setItem("mig-mq", a.dataset.q); } catch (x) {} });
   var ld = { "@context": "https://schema.org", "@type": "Organization", name: f.name_en || f.name_ar, alternateName: f.name_ar, description: f.description_en || f.description_ar,
-    address: { "@type": "PostalAddress", addressLocality: TR(f.city || ""), addressRegion: EMN_EN[f.region_code] || "", addressCountry: "QA" } };
+    address: { "@type": "PostalAddress", addressLocality: TR(f.city || ""), addressRegion: EMN_EN[f.region_code] || "", addressCountry: "OM" } };
   if (f.address_en) ld.address.streetAddress = f.address_en;
   if (web) ld.url = web;
   if (tel) ld.telephone = tel;
@@ -114,19 +114,19 @@ function XPROF(f) {
 /* the static page of this company (profiles.part.py → /fac-paths.js): the canonical address and a link to it */
 function PERMA(k, v) {
   var p = window.MIGFACURL && MIGFACURL[k] && MIGFACURL[k][String(v)]; if (!p) return;
-  var u = "https://madeinqatar.qa/" + p;
+  var u = "https://www.madeinomangate.com/" + p;
   setTimeout(function () { var c = document.querySelector('link[rel="canonical"]'); if (c) c.setAttribute("href", u); var m = document.querySelector('meta[property="og:url"]'); if (m) m.setAttribute("content", u); }, 60);
   var cpa = document.querySelector(".cpa"); if (cpa) cpa.insertAdjacentHTML("beforeend", '<a class="btn btn-line" href="' + p + '">📄 ' + (window.MIGLANG === "en" ? "The company's page" : "صفحة المنشأة") + '</a>');
 }
 if (XF) { XPROF(XF); PERMA("x", XF.slug); }
 else if (!o) { $("#cpD").innerHTML = '<div class="card2">لم يُعثر على المنشأة. <a href="factories.html">ارجع إلى دليل المصانع ←</a></div>'; }
 else {
-  var em = EMN[o[10]] || "", city = o[2] || "دولة قطر";
-  document.title = o[0] + " – دليل المصانع | صنع في قطر";
+  var em = EMN[o[10]] || "", city = o[2] || "سلطنة عُمان";
+  document.title = o[0] + " – دليل المصانع | صنع في عمان";
   $("#cpT").textContent = o[0];
   $("#cpBg").style.backgroundImage = "url(img/" + cover(o[1]) + ".jpg)";
   $("#cpLg").innerHTML = o[5] >= 0 ? '<i role="img" aria-label="شعار ' + esc(o[0]) + '" style="' + lgStyle(o) + '"></i>' : '<b>' + esc(o[0].replace(/^(مصنع|شركة|الشركة|مؤسسة)\s+/, "").charAt(0)) + '</b>';
-  $("#cpC").innerHTML = '<span>🏷️ ' + esc(o[1]) + '</span><span>' + (o[3] === "مصنع" ? "🏭 مصنع" : "🏢 " + esc(o[3])) + '</span><span>📍 ' + esc(em || city) + '</span><span>✓ عضو في منصة صنع في قطر</span>';
+  $("#cpC").innerHTML = '<span>🏷️ ' + esc(o[1]) + '</span><span>' + (o[3] === "مصنع" ? "🏭 مصنع" : "🏢 " + esc(o[3])) + '</span><span>📍 ' + esc(em || city) + '</span><span>✓ عضو في منصة صنع في عمان</span>';
   /* product photos: match the member's product names with the platform's product listings */
   var PIMG = {}; (window.MIGOLDP || []).forEach(function (p) { if (p[3] >= 0 && !PIMG[p[0]]) PIMG[p[0]] = p; });
   var own = (window.MIGOLDP || []).map(function (p, i) { return [p, i]; }).filter(function (a) { return window.MIGP2F && MIGP2F[a[1]] && MIGP2F[a[1]] === o[7] && a[0][3] >= 0; });
@@ -136,18 +136,18 @@ else {
   var sim = F.map(function (x, i) { return [x, i]; }).filter(function (a) { return a[1] !== id && a[0][1] === o[1]; }).sort(function (a, b) { return (b[0][5] >= 0) - (a[0][5] >= 0); }).slice(0, 8);
   var sHtml = sim.length ? '<div class="sim">' + sim.map(function (a) { var x = a[0]; return '<a href="company.html#' + a[1] + '"><span class="l" style="' + lgStyle(x) + '">' + (x[5] >= 0 ? "" : esc(x[0].charAt(0))) + '</span><span style="min-width:0"><b>' + esc(x[0]) + '</b><small>' + esc(EMN[x[10]] || x[2]) + '</small></span></a>'; }).join("") + '</div>' : '';
   $("#cpD").innerHTML = '<div class="cpg"><div style="display:flex;flex-direction:column;gap:16px;min-width:0">'
-    + '<div class="card2"><h2>عن المنشأة</h2><p class="desc">' + esc(o[8] || "منشأة مسجّلة في منصة صنع في قطر.") + '</p></div>'
+    + '<div class="card2"><h2>عن المنشأة</h2><p class="desc">' + esc(o[8] || "منشأة مسجّلة في منصة صنع في عمان.") + '</p></div>'
     + '<div class="card2"><h2>المنتجات والخدمات</h2>' + pHtml + '</div>'
     + (sHtml ? '<div class="card2"><h2>منشآت في نفس القطاع</h2>' + sHtml + '</div>' : '')
     + '</div><aside style="display:flex;flex-direction:column;gap:14px">'
-    + '<div class="card2"><span class="vbadge">✓ عضو مسجّل</span><dl class="cpf" style="margin-top:12px"><dt>القطاع</dt><dd>' + esc(o[1]) + '</dd><dt>النوع</dt><dd>' + esc(o[3]) + '</dd><dt>الموقع</dt><dd>' + esc(city) + '</dd>' + (em ? '<dt>البلدية</dt><dd>' + em + '</dd>' : '') + '<dt>المنتجات</dt><dd>' + (o[9] || []).length + '</dd></dl>'
+    + '<div class="card2"><span class="vbadge">✓ عضو مسجّل</span><dl class="cpf" style="margin-top:12px"><dt>القطاع</dt><dd>' + esc(o[1]) + '</dd><dt>النوع</dt><dd>' + esc(o[3]) + '</dd><dt>الموقع</dt><dd>' + esc(city) + '</dd>' + (em ? '<dt>المحافظة</dt><dd>' + em + '</dd>' : '') + '<dt>المنتجات</dt><dd>' + (o[9] || []).length + '</dd></dl>'
     + '<div class="cpa"><a class="btn btn-green" href="contact.html#rfq-form" id="cpRfq">📝 اطلب عرض سعر من المنشأة</a>' + (o[7] && !(window.MIGOWN && MIGOWN(o[7])) ? '<a class="btn btn-line" href="' + esc(o[7]) + '" target="_blank" rel="noopener">الصفحة على موقع المنصة ↗</a>' : '') + '<button class="btn btn-line" type="button" id="cpShare">🔗 نسخ رابط الملف</button></div></div>'
     + '<div class="card2"><h2>هل هذه منشأتك؟</h2><p class="muted" style="font-size:.88rem">ادخل إلى لوحة المصنع لتحديث البيانات وإضافة المنتجات والشهادات والصور.</p><a class="btn btn-gold" style="width:100%;justify-content:center;margin-top:8px" href="dashboard.html">دخول المصانع</a></div>'
     + '</aside></div>';
   $("#cpRfq").addEventListener("click", function () { try { sessionStorage.setItem("mig-rfq-to", o[0]); } catch (x) {} });
   $("#cpShare").addEventListener("click", function () { var u = location.href; try { navigator.clipboard.writeText(u); } catch (x) {} this.textContent = "✓ تم نسخ الرابط"; });
   document.addEventListener("click", function (e) { var a = e.target.closest(".pi[data-q]"); if (a) try { sessionStorage.setItem("mig-mq", a.dataset.q); } catch (x) {} });
-  window.__seoDone = 1; setTimeout(function () { if (window.MIGSEO) MIGSEO(document.title, (o[8] || o[0]).slice(0, 155), { "@context": "https://schema.org", "@type": "Organization", name: o[0], address: { "@type": "PostalAddress", addressLocality: city, addressCountry: "QA" } }); }, 0);
+  window.__seoDone = 1; setTimeout(function () { if (window.MIGSEO) MIGSEO(document.title, (o[8] || o[0]).slice(0, 155), { "@context": "https://schema.org", "@type": "Organization", name: o[0], address: { "@type": "PostalAddress", addressLocality: city, addressCountry: "OM" } }); }, 0);
 }
 if (!XF && o) PERMA("m", id);
 window.addEventListener("hashchange", function () { location.reload(); window.scrollTo(0, 0); });

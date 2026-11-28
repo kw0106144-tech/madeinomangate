@@ -44,7 +44,7 @@ PCSS = COMMON_CSS + '''
 .stages li { text-align: center; font-size: .74rem; display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; }
 .stages .d { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--line); background: var(--surface); display: grid; place-items: center; font-size: .7rem; font-weight: 800; z-index: 1; }
 .stages li.done .d { background: var(--green); border-color: var(--green); color: #fff; }
-.stages li.now .d { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 6px rgba(156,111,36,.25); }
+.stages li.now .d { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 6px rgba(210,23,42,.25); }
 .stages li::before { content: ""; position: absolute; top: 13px; inset-inline-start: -50%; width: 100%; height: 3px; background: var(--line); }
 .stages li:first-child::before { display: none; }
 .stages li.done::before, .stages li.now::before { background: var(--green); }
@@ -61,7 +61,7 @@ function leadModal(id) {
   var l = MIG.LEADS.filter(function (x) { return x[0] === id; })[0]; if (!l) return;
   if (window.MIGPLAN && !MIGPLAN.can("projects")) { try { sessionStorage.setItem("mig-gate", "التواصل بخصوص طلب: " + l[4]); } catch (x) {} location.href = "register.html#partner"; return; }
   var o = document.createElement("div"); o.className = "ov2";
-  o.innerHTML = '<div class="box" role="dialog" aria-modal="true"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h2 style="font-size:1.15rem;font-weight:800">طلب تواصل مع ' + (l[1] === "contractor" ? "المقاول" : "الاستشاري") + '</h2><button class="btn btn-sm btn-line" data-x>✕</button></div><p class="muted">بند توريد متوقع: <b>' + l[4] + '</b> (' + (l[5] + ' ' + l[6]).trim() + ') · الجهة المرتبطة بالمشروع: ' + l[2] + '.</p><p class="muted" style="font-size:.85rem">تحمي المنصة بيانات التواصل؛ يصل طلبك إلى فريق المنصة برقم مرجعي، ويتواصل معك بشأن هذا البند على بريدك أو هاتفك.</p><form class="fgrid2" novalidate><label class="f2">اسم المصنع / الشركة *<input data-f="company" maxlength="160" autocomplete="organization"></label><label class="f2">الاسم *<input data-f="name" maxlength="120" autocomplete="name"></label><label class="f2">البريد الإلكتروني *<input data-f="email" type="email" dir="ltr" maxlength="254" autocomplete="email"></label><label class="f2">الهاتف<input data-f="phone" type="tel" dir="ltr" maxlength="24" autocomplete="tel" placeholder="+974"></label><label class="f2 full">عرض مختصر<textarea data-f="message" maxlength="4000"></textarea></label><p class="ferr full" role="alert" hidden style="color:#B42318;font-weight:700;margin:0"></p><button class="btn btn-gold full" type="submit">إرسال طلب التواصل</button></form></div>';
+  o.innerHTML = '<div class="box" role="dialog" aria-modal="true"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h2 style="font-size:1.15rem;font-weight:800">طلب تواصل مع ' + (l[1] === "contractor" ? "المقاول" : "الاستشاري") + '</h2><button class="btn btn-sm btn-line" data-x>✕</button></div><p class="muted">بند توريد متوقع: <b>' + l[4] + '</b> (' + (l[5] + ' ' + l[6]).trim() + ') · الجهة المرتبطة بالمشروع: ' + l[2] + '.</p><p class="muted" style="font-size:.85rem">تحمي المنصة بيانات التواصل؛ يصل طلبك إلى فريق المنصة برقم مرجعي، ويتواصل معك بشأن هذا البند على بريدك أو هاتفك.</p><form class="fgrid2" novalidate><label class="f2">اسم المصنع / الشركة *<input data-f="company" maxlength="160" autocomplete="organization"></label><label class="f2">الاسم *<input data-f="name" maxlength="120" autocomplete="name"></label><label class="f2">البريد الإلكتروني *<input data-f="email" type="email" dir="ltr" maxlength="254" autocomplete="email"></label><label class="f2">الهاتف<input data-f="phone" type="tel" dir="ltr" maxlength="24" autocomplete="tel" placeholder="+968"></label><label class="f2 full">عرض مختصر<textarea data-f="message" maxlength="4000"></textarea></label><p class="ferr full" role="alert" hidden style="color:#B42318;font-weight:700;margin:0"></p><button class="btn btn-gold full" type="submit">إرسال طلب التواصل</button></form></div>';
   document.body.appendChild(o);
   o.addEventListener("click", function (e) { if (e.target === o || e.target.closest("[data-x]")) o.remove(); });
   var fm = o.querySelector("form"), key = window.MIGINQ ? MIGINQ.key() : "", busy = false, EN = window.MIGLANG === "en", T = function (a, b) { return EN ? b : a; };
@@ -79,17 +79,17 @@ function leadModal(id) {
   });
 }
 document.addEventListener("click", function (e) { var b = e.target.closest("[data-lead]"); if (b) { e.preventDefault(); leadModal(b.dataset.lead); } });
-function leadRow(l, i) { var p = MIG.proj(l[3]); return '<article class="lk cin" style="animation-delay:' + Math.min(i || 0, 10) * 50 + 'ms"><span class="av' + (l[1] === "consultant" ? " cs" : "") + '">' + (l[1] === "contractor" ? "🏗️" : "📐") + '</span><div style="min-width:0;display:flex;flex-direction:column;gap:5px"><div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip ' + (l[1] === "contractor" ? "chip-green" : "chip-gold") + '">' + (l[1] === "contractor" ? "مقاول" : "استشاري") + '</span><span class="chip ' + (l[8] <= 5 ? "chip-red" : l[8] <= 10 ? "chip-amber" : "chip-gray") + '">يُغلق بعد ' + l[8] + ' يوم</span></div><h3><a href="lead.html#' + l[0] + '" style="color:inherit">' + l[4] + ' — ' + (l[5] + ' ' + l[6]).trim() + '</a></h3><div class="meta"><span>🏢 الجهة المرتبطة: ' + l[2] + '</span><span>📍 ' + l[7] + '</span>' + (p ? '<a href="project.html#' + p[0] + '">🏗️ ' + p[1] + '</a>' : '') + (l[9] !== "—" && l[9] !== "غير معلنة" ? '<span>💰 ' + l[9] + ' ريال قطري</span>' : '') + '</div><span class="muted" style="font-size:.82rem">' + l[10] + '</span><span class="locked">🔒 بيانات التواصل تظهر بعد موافقة الطرف الطالب</span></div><div class="act"><a class="btn btn-sm btn-green" href="lead.html#' + l[0] + '">التفاصيل</a><button class="btn btn-sm btn-gold" type="button" data-lead="' + l[0] + '">اطلب تواصل</button>' + (p ? '<a class="btn btn-sm btn-line" href="project.html#' + p[0] + '">المشروع</a>' : '') + '</div></article>'; }
+function leadRow(l, i) { var p = MIG.proj(l[3]); return '<article class="lk cin" style="animation-delay:' + Math.min(i || 0, 10) * 50 + 'ms"><span class="av' + (l[1] === "consultant" ? " cs" : "") + '">' + (l[1] === "contractor" ? "🏗️" : "📐") + '</span><div style="min-width:0;display:flex;flex-direction:column;gap:5px"><div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip ' + (l[1] === "contractor" ? "chip-green" : "chip-gold") + '">' + (l[1] === "contractor" ? "مقاول" : "استشاري") + '</span><span class="chip ' + (l[8] <= 5 ? "chip-red" : l[8] <= 10 ? "chip-amber" : "chip-gray") + '">يُغلق بعد ' + l[8] + ' يوم</span></div><h3><a href="lead.html#' + l[0] + '" style="color:inherit">' + l[4] + ' — ' + (l[5] + ' ' + l[6]).trim() + '</a></h3><div class="meta"><span>🏢 الجهة المرتبطة: ' + l[2] + '</span><span>📍 ' + l[7] + '</span>' + (p ? '<a href="project.html#' + p[0] + '">🏗️ ' + p[1] + '</a>' : '') + (l[9] !== "—" && l[9] !== "غير معلنة" ? '<span>💰 ' + l[9] + ' ريال عماني</span>' : '') + '</div><span class="muted" style="font-size:.82rem">' + l[10] + '</span><span class="locked">🔒 بيانات التواصل تظهر بعد موافقة الطرف الطالب</span></div><div class="act"><a class="btn btn-sm btn-green" href="lead.html#' + l[0] + '">التفاصيل</a><button class="btn btn-sm btn-gold" type="button" data-lead="' + l[0] + '">اطلب تواصل</button>' + (p ? '<a class="btn btn-sm btn-line" href="project.html#' + p[0] + '">المشروع</a>' : '') + '</div></article>'; }
 '''
 
 def stage_bar_js():
     return 'function stageBar(s) { var h = ""; for (var i = 0; i < 7; i++) h += \'<i class="\' + (i < s ? "on" : i === s ? "now" : "") + \'"></i>\'; return \'<span class="stg-bar" title="\' + MIG.STAGES[s] + \'">\' + h + "</span>"; }'
 
-PAGES['projects'] = ('مشاريع قطر – صنع في قطر', 'projects', PCSS, '''
+PAGES['projects'] = ('مشاريع عُمان – صنع في عمان', 'projects', PCSS, '''
 %HERO%
 <main class="wrap pbody2" id="top">
   <div class="pstats" id="pstats"></div>
-  <div class="tools2"><input type="search" id="q" placeholder="ابحث باسم المشروع أو المدينة أو المادة المطلوبة…" aria-label="بحث"><select id="r" aria-label="البلدية"><option value="">كل البلديات</option></select><select id="s" aria-label="القطاع"><option value="">كل القطاعات</option></select><select id="st" aria-label="المرحلة"><option value="">كل المراحل</option></select><select id="o" aria-label="الترتيب"><option value="v">الأعلى قيمة</option><option value="p">الأقرب للاكتمال</option><option value="n">الأحدث بدءاً</option></select></div>
+  <div class="tools2"><input type="search" id="q" placeholder="ابحث باسم المشروع أو المدينة أو المادة المطلوبة…" aria-label="بحث"><select id="r" aria-label="المحافظة"><option value="">كل المحافظات</option></select><select id="s" aria-label="القطاع"><option value="">كل القطاعات</option></select><select id="st" aria-label="المرحلة"><option value="">كل المراحل</option></select><select id="o" aria-label="الترتيب"><option value="v">الأعلى قيمة</option><option value="p">الأقرب للاكتمال</option><option value="n">الأحدث بدءاً</option></select></div>
   <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><span id="cnt" class="muted"></span><span class="note2">مشاريع معلنة من مصادرها الرسمية (رابط المصدر في صفحة كل مشروع)؛ المرحلة كما أُعلنت، وحزم المواد تقديرية.</span></div>
   <div id="migWeb" data-kind="projects" hidden translate="no"></div><script src="data/webopps.js" defer></script>
   <div class="pgrid" id="grid"></div>
@@ -100,12 +100,12 @@ $("#r").innerHTML = MIGREG.opts(MIGREG.take());
 $("#s").innerHTML += MIG.SECTORS.map(function (x) { return "<option>" + x + "</option>"; }).join("");
 $("#st").innerHTML += MIG.STAGES.map(function (x, i) { return '<option value="' + i + '">' + x + "</option>"; }).join("");
 var tot = P.reduce(function (a, p) { return a + (p[6] || 0); }, 0), open = 0; P.forEach(function (p) { p[13].forEach(function (k) { if (k[3] === "مفتوح") open++; }); });
-/* members only (owner 2026-11-28): a visitor's data holds each project's teaser (name, municipality, city, sector, stage); the value, owner,
+/* members only (owner 2026-11-28): a visitor's data holds each project's teaser (name, governorate, city, sector, stage); the value, owner,
    contractor, consultant, material packages and source are a member's (data/opps.js); a click opens the registration page */
 var FULL = !!(window.MIGOPP && MIGOPP.full("projects"));
-if (FULL) $("#pstats").innerHTML = '<a href="#top"><b class="num">' + P.length + '</b><span>مشروع قيد المتابعة</span></a><a href="#top"><b>' + MIG.fmtVal(tot) + '</b><span>ريال قطري قيمة المشاريع</span></a><a href="leads.html"><b class="num">' + open + '</b><span>حزمة مواد مفتوحة للتوريد</span></a><a href="leads.html"><b class="num">' + MIG.LEADS.length + '</b><span>طلب مواد من مقاولين واستشاريين</span></a>';
+if (FULL) $("#pstats").innerHTML = '<a href="#top"><b class="num">' + P.length + '</b><span>مشروع قيد المتابعة</span></a><a href="#top"><b>' + MIG.fmtVal(tot) + '</b><span>ريال عماني قيمة المشاريع</span></a><a href="leads.html"><b class="num">' + open + '</b><span>حزمة مواد مفتوحة للتوريد</span></a><a href="leads.html"><b class="num">' + MIG.LEADS.length + '</b><span>طلب مواد من مقاولين واستشاريين</span></a>';
 else { var nS = {}, nR = {}; P.forEach(function (p) { nS[p[4]] = 1; nR[MIGREG.of(p[2]) || p[2]] = 1; });
-  $("#pstats").innerHTML = '<a href="#top"><b class="num">' + P.length + '</b><span>مشروع قيد المتابعة</span></a><a href="#top"><b class="num">' + Object.keys(nS).length + '</b><span>قطاعاً للمشاريع</span></a><a href="#top"><b class="num">' + Object.keys(nR).length + '</b><span>بلدية فيها مشاريع</span></a><a href="' + MIGOPP.href("projects") + '"><b>🔒</b><span>القيمة والمالك وحزم المواد للأعضاء</span></a>';
+  $("#pstats").innerHTML = '<a href="#top"><b class="num">' + P.length + '</b><span>مشروع قيد المتابعة</span></a><a href="#top"><b class="num">' + Object.keys(nS).length + '</b><span>قطاعاً للمشاريع</span></a><a href="#top"><b class="num">' + Object.keys(nR).length + '</b><span>محافظة فيها مشاريع</span></a><a href="' + MIGOPP.href("projects") + '"><b>🔒</b><span>القيمة والمالك وحزم المواد للأعضاء</span></a>';
   $("#o").value = "n"; }
 var h = (location.hash || "").slice(1); if (h.indexOf("sector-") === 0) { var si = +h.slice(7); if (MIG.SECTORS[si]) $("#s").value = MIG.SECTORS[si]; }
 try { var q0 = sessionStorage.getItem("mig-pq"); if (q0) { $("#q").value = q0; sessionStorage.removeItem("mig-pq"); } } catch (x) {}
@@ -121,14 +121,14 @@ $("#q").addEventListener("input", render); ["#r", "#s", "#st", "#o"].forEach(fun
 render();
 ''')
 
-PAGES['project'] = ('تفاصيل المشروع – صنع في قطر', 'projects', PCSS, '''
+PAGES['project'] = ('تفاصيل المشروع – صنع في عمان', 'projects', PCSS, '''
 <div id="phero"></div>
 <main class="wrap pbody2" id="top"><div class="pdet" id="pdet"></div></main>
 ''', LEAD_MODAL_JS + '''
 function show() {
   var id = (location.hash || "").slice(1), p = MIG.proj(id);
   if (!p) { location.replace("projects.html"); return; }
-  $("#phero").innerHTML = HERO(p[16] ? p[16].replace(/^img\//, "") : ["m1.jpg", "m3.jpg", "m4.jpg", "e0.jpg"][MIG.PROJECTS.indexOf(p) % 4], '<a href="projects.html">مشاريع قطر</a> › ' + p[4], p[1], '📍 ' + p[3] + ' · ' + p[2] + ' · <span>القيمة التقديرية</span> <span>' + MIG.money(p[6]) + '</span>', '<a class="btn btn-gold" href="#packages">حزم المواد المطلوبة</a>');
+  $("#phero").innerHTML = HERO(p[16] ? p[16].replace(/^img\//, "") : ["m1.jpg", "m3.jpg", "m4.jpg", "e0.jpg"][MIG.PROJECTS.indexOf(p) % 4], '<a href="projects.html">مشاريع عُمان</a> › ' + p[4], p[1], '📍 ' + p[3] + ' · ' + p[2] + ' · <span>القيمة التقديرية</span> <span>' + MIG.money(p[6]) + '</span>', '<a class="btn btn-gold" href="#packages">حزم المواد المطلوبة</a>');
   var leads = MIG.LEADS.filter(function (l) { return l[3] === p[0]; });
   var C = 2 * Math.PI * 52, off = C * (1 - (p[5] + 1) / MIG.STAGES.length);
   $("#pdet").innerHTML = '<div style="display:flex;flex-direction:column;gap:18px;min-width:0">' +
@@ -146,11 +146,11 @@ document.addEventListener("click", function (e) { var k = e.target.closest("[dat
 show(); window.addEventListener("hashchange", show);
 ''')
 
-PAGES['leads'] = ('طلبات المواد من المقاولين – صنع في قطر', 'projects', PCSS, '''
+PAGES['leads'] = ('طلبات المواد من المقاولين – صنع في عمان', 'projects', PCSS, '''
 %HERO%
 <main class="wrap pbody2" id="top">
   <div class="seg2" id="tp"><button class="on" data-k="">الكل</button><button data-k="contractor">🏗️ مقاولون</button><button data-k="consultant">📐 استشاريون</button></div>
-  <div class="tools2"><input type="search" id="q" placeholder="ابحث بالمادة: خرسانة، حديد، زجاج، كابلات…" aria-label="بحث"><select id="r" aria-label="البلدية"><option value="">كل البلديات</option></select><select id="o" aria-label="الترتيب"><option value="d">الأقرب إغلاقاً</option><option value="n">الأحدث</option></select></div>
+  <div class="tools2"><input type="search" id="q" placeholder="ابحث بالمادة: خرسانة، حديد، زجاج، كابلات…" aria-label="بحث"><select id="r" aria-label="المحافظة"><option value="">كل المحافظات</option></select><select id="o" aria-label="الترتيب"><option value="d">الأقرب إغلاقاً</option><option value="n">الأحدث</option></select></div>
   <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><span id="cnt" class="muted"></span><span class="note2">بنود توريد متوقعة مستخلصة من مراحل المشاريع المعلنة، وليست طلبات صادرة رسمياً عن الجهات المذكورة. بيانات التواصل لا تُعرض للعامة.</span></div>
   <div id="list" style="display:flex;flex-direction:column;gap:10px"></div>
   <div class="card2" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between"><div><h2>أنت مقاول أو استشاري؟</h2><p class="muted">انشر احتياجك من المواد، وتصلك عروض المصانع الوطنية المطابقة.</p></div><a class="btn btn-green" href="contact.html#rfq-form">انشر طلب مواد</a></div>
@@ -173,5 +173,5 @@ window.addEventListener("hashchange", function () { var h = (location.hash || ""
 render();
 ''')
 
-HEROS['projects'] = ('m1.jpg', '<a href="projects.html">المشاريع</a>', 'مشاريع قطر', 'تابع المشاريع الحكومية والخاصة المعلنة في البلديات الثماني: مرحلتها، وقيمتها، والجهات المنفّذة، والمواد التي تحتاجها، لتصل إليها قبل منافسيك.', '<a class="btn btn-gold" href="leads.html">طلبات المواد من المقاولين</a><a class="btn" style="background:rgba(255,255,255,.14);color:#fff" href="#grid">تصفح المشاريع</a>')
+HEROS['projects'] = ('m1.jpg', '<a href="projects.html">المشاريع</a>', 'مشاريع عُمان', 'تابع المشاريع الحكومية والخاصة المعلنة في المحافظات الإحدى عشرة: مرحلتها، وقيمتها، والجهات المنفّذة، والمواد التي تحتاجها، لتصل إليها قبل منافسيك.', '<a class="btn btn-gold" href="leads.html">طلبات المواد من المقاولين</a><a class="btn" style="background:rgba(255,255,255,.14);color:#fff" href="#grid">تصفح المشاريع</a>')
 HEROS['leads'] = ('m3.jpg', '<a href="projects.html">المشاريع</a> › طلبات المواد', 'مقاولون واستشاريون يطلبون مواد', 'طلبات توريد مواد البناء والمعدات من المقاولين والاستشاريين في مشاريع الدولة. اطلب التواصل، وترسل المنصة ملف مصنعك للطرف الطالب.', '<a class="btn btn-gold" href="projects.html">كل المشاريع</a>')

@@ -1,5 +1,5 @@
 /* «للأعضاء فقط» — the members-only opportunities (owner decision 2026-11-28). Tenders, RFQs, project news, procurement news and
-   contract awards: a visitor sees the lists with the teaser of each item (title, sector, municipality / country, dates, status); a click
+   contract awards: a visitor sees the lists with the teaser of each item (title, sector, governorate / country, dates, status); a click
    on an item opens the registration page with the plan that includes it. The public data files hold ONLY that teaser
    (tools/opps_split.mjs at build time); the details are served by /api/opps (functions/_lib/opps.js) to a signed-in member whose
    plan includes them, and kept in his own browser (localStorage "mig-opps", removed at sign-out / when the plan no longer

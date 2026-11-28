@@ -1,13 +1,13 @@
-/* «كروت الهولوجرام على فيديو المكالمة» — the data/call-holo.js from Made in Egypt Gate, for @@ASSISTANT_EN@@'s call (data/maryam-call.js).
+/* «كروت الهولوجرام على فيديو المكالمة» — the data/call-holo.js from Made in Egypt Gate, for @@ASSISTANT_EN@@'s call (data/reem-call.js).
    While @@ASSISTANT_EN@@ SEARCHES, what she searches for and what the search found float as small glass cards ON THE VIDEO, around her face, so
    the visitor sees her and the results together without scrolling (on phones the shared screen is under the video). Loaded lazily by
-   data/maryam-call.js when a call opens (window.MIGVER_CH, else its ?v=). ES5, no libraries, nothing from other origins.
-   1) What starts a card: only a REAL tool call of the call (data/maryam-call.js re-dispatches the SDK's TOOL_CALL_STARTED /
+   data/reem-call.js when a call opens (window.MIGVER_CH, else its ?v=). ES5, no libraries, nothing from other origins.
+   1) What starts a card: only a REAL tool call of the call (data/reem-call.js re-dispatches the SDK's TOOL_CALL_STARTED /
       TOOL_CALL_COMPLETED / TOOL_CALL_FAILED as anam-agent:* events on .jnl-sdk; this file listens on the document, capture phase) —
-      never her words: a «لحظة أشوف لك» with no tool call behind it shows nothing. Tools: maryam_lookup (server: the platform's data,
-      its JSON answer) and maryam_search (client: the shared screen; no data of its own). Webhook arguments may arrive nested
+      never her words: a «لحظة أشوف لك» with no tool call behind it shows nothing. Tools: reem_lookup (server: the platform's data,
+      its JSON answer) and reem_search (client: the shared screen; no data of its own). Webhook arguments may arrive nested
       ({bodyParams:{…}}): unwrapped here.
-   2) One step = one group: starts within JOIN_MS join one card group, a later one replaces it. maryam_lookup + maryam_search with the
+   2) One step = one group: starts within JOIN_MS join one card group, a later one replaces it. reem_lookup + reem_search with the
       same section and words are ONE row. Completions pair by toolCallId. The searching card shows at once («أدوّر على» + the words + the
       sections, a scanning line), the results when every data row answered (or 1.5 s after the first): a header with the count of each
       section and up to 3 result cards (title · entity / company · ONE key fact the result really has: deadline, place, quantity).
@@ -15,14 +15,14 @@
       made-up result. A result's `text` and `note` are instructions to the LLM and are never shown; e-mail addresses, phone numbers and
       links are stripped from every shown string (privacy: no factory contacts). «✓ موثّق» is never shown: the data does not say it.
    3) Where: the free wall around her face, derived from the stage size, the stream's real size (videoWidth / videoHeight) and its
-      object-fit: cover / object-position — her head box (hijab and normal motion included, window.MARYAM_CALL_FACE overrides it),
+      object-fit: cover / object-position — her head box (hijab and normal motion included, window.REEM_CALL_FACE overrides it),
       never over the face, the AI label (.jv-ai), the control bar, the chips above it (noise / 🌐), the status line, the hologram's panels
-      (data/holo.js) or any button. ?holodebug=1 (or window.MARYAM_CALL_HOLO_DEBUG = 1) draws the head box and the free zones.
-   4) Behaviour: the cards stay while she talks about them (MARYAM_CALL.speaking(), 75 s at most), fade 30 s after the results without a
-      new search, at the end of the call or with ✕. A tap on a result = its page on the shared screen (MARYAM_CALL.showCard: this site's
+      (data/holo.js) or any button. ?holodebug=1 (or window.REEM_CALL_HOLO_DEBUG = 1) draws the head box and the free zones.
+   4) Behaviour: the cards stay while she talks about them (REEM_CALL.speaking(), 75 s at most), fade 30 s after the results without a
+      new search, at the end of the call or with ✕. A tap on a result = its page on the shared screen (REEM_CALL.showCard: this site's
       pages only; a screen with a form being filled is never replaced: a new tab instead); the call is never left.
    5) data/holo.js asks owns(tool, args) and leaves these tools to the cards (no second scene of the same search over her face).
-      Off: window.MARYAM_CALL_HOLO = 0.
+      Off: window.REEM_CALL_HOLO = 0.
    API: window.MIG_CALL_HOLO = {owns(tool, args), on(), state(), clear(), layout(), _t (the pure functions)} */
 (function () {
   "use strict";
@@ -45,7 +45,7 @@
       .replace(/[\u200e\u200f]/g, "").replace(/\s+/g, " ").replace(/^[\s\-–—·|:،,]+|[\s\-–—·|:،,]+$/g, "");
     return n && s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s;
   }
-  /* the same normalisation as data/maryam-call.js norm (a leading «ال» aside) */
+  /* the same normalisation as data/reem-call.js norm (a leading «ال» aside) */
   function norm(s) { return String(s || "").replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/^ال/, "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "").toLowerCase(); }
   /* the tool's arguments: an object, its JSON text, or the webhook's nested {bodyParams:{…}} (never a field called body: an e-mail has one) */
   function argsOf(a) {
@@ -70,7 +70,7 @@
     return null;
   }
   function fmtN(n) { n = +n; if (!isFinite(n)) return ""; try { return Math.round(n).toLocaleString("en-US"); } catch (e) { return String(Math.round(n)); } }
-  function fmtDay(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || "")); if (!m) return ""; try { return new Intl.DateTimeFormat(EN ? "en-GB" : "ar-QA-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric" }).format(new Date(+m[1], +m[2] - 1, +m[3])); } catch (e) { return m[0]; } }
+  function fmtDay(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || "")); if (!m) return ""; try { return new Intl.DateTimeFormat(EN ? "en-GB" : "ar-OM-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric" }).format(new Date(+m[1], +m[2] - 1, +m[3])); } catch (e) { return m[0]; } }
   /* «لقيت …»: Arabic counting (as data/holo.js arN), English plural */
   function nRes(n) {
     n = Math.max(0, Math.round(+n || 0));
@@ -90,26 +90,26 @@
   };
   var LIST_SEC = { factories: "factories", companies: "factories", suppliers: "suppliers", products: "products", market: "products", tenders: "tenders", tender: "tenders", rfqs: "rfqs", rfq: "rfqs", zones: "cities", zone: "cities", cities: "cities", projects: "projects", project: "projects", news: "news" };
   function S(sec) { return SECS[sec] || SECS.factories; }
-  /* markets: maryam_lookup's tender markets (never a raw code on the card) */
-  var MKN = { local: ["قطر", "Qatar"], eg: ["مصر", "Egypt"], gulf: ["الخليج", "the Gulf"], gcc: ["الخليج", "the Gulf"], arab: ["الدول العربية", "Arab markets"], africa: ["أفريقيا", "Africa"], asia: ["آسيا", "Asia"],
-    europe: ["أوروبا", "Europe"], eu: ["أوروبا", "Europe"], intl: ["خارج قطر", "abroad"], all: ["قطر والخارج", "Qatar & abroad"],
-    sa: ["السعودية", "Saudi Arabia"], ae: ["الإمارات", "UAE"], qa: ["قطر", "Qatar"], kw: ["الكويت", "Kuwait"], om: ["عُمان", "Oman"], bh: ["البحرين", "Bahrain"], jo: ["الأردن", "Jordan"], iq: ["العراق", "Iraq"],
+  /* markets: reem_lookup's tender markets (never a raw code on the card) */
+  var MKN = { local: ["عُمان", "Oman"], eg: ["مصر", "Egypt"], gulf: ["الخليج", "the Gulf"], gcc: ["الخليج", "the Gulf"], arab: ["الدول العربية", "Arab markets"], africa: ["أفريقيا", "Africa"], asia: ["آسيا", "Asia"],
+    europe: ["أوروبا", "Europe"], eu: ["أوروبا", "Europe"], intl: ["خارج عُمان", "abroad"], all: ["عُمان والخارج", "Oman & abroad"],
+    sa: ["السعودية", "Saudi Arabia"], ae: ["الإمارات", "UAE"], om: ["عُمان", "Oman"], kw: ["الكويت", "Kuwait"], qa: ["قطر", "Qatar"], bh: ["البحرين", "Bahrain"], jo: ["الأردن", "Jordan"], iq: ["العراق", "Iraq"],
     ma: ["المغرب", "Morocco"], tn: ["تونس", "Tunisia"], dz: ["الجزائر", "Algeria"], ly: ["ليبيا", "Libya"], lb: ["لبنان", "Lebanon"], sd: ["السودان", "Sudan"],
     "africa:ke": ["كينيا", "Kenya"], "africa:ng": ["نيجيريا", "Nigeria"], "africa:et": ["إثيوبيا", "Ethiopia"], "africa:gh": ["غانا", "Ghana"], "africa:tz": ["تنزانيا", "Tanzania"], "africa:ug": ["أوغندا", "Uganda"],
     "africa:za": ["جنوب أفريقيا", "South Africa"], "africa:mz": ["موزمبيق", "Mozambique"], "africa:sn": ["السنغال", "Senegal"], "africa:ci": ["كوت ديفوار", "Côte d'Ivoire"], "africa:cm": ["الكاميرون", "Cameroon"],
     "asia:cn": ["الصين", "China"], "asia:in": ["الهند", "India"], "asia:tr": ["تركيا", "Türkiye"], "asia:pk": ["باكستان", "Pakistan"], "asia:id": ["إندونيسيا", "Indonesia"], "asia:vn": ["فيتنام", "Vietnam"] };
   var MKW = { "مصر": "eg", egypt: "eg", "الخليج": "gcc", "الخليج العربي": "gcc", "دول الخليج": "gcc", "الدول العربية": "arab", "أفريقيا": "africa", "افريقيا": "africa", "آسيا": "asia", "اسيا": "asia",
-    "أوروبا": "eu", "اوروبا": "eu", international: "intl", "دولي": "intl", "عالمي": "intl", saudi: "sa", "السعودية": "sa", qatar: "qa", "قطر": "qa", local: "qa", uae: "ae", "الامارات": "ae", china: "asia:cn", "الصين": "asia:cn" };
+    "أوروبا": "eu", "اوروبا": "eu", international: "intl", "دولي": "intl", "عالمي": "intl", saudi: "sa", "السعودية": "sa", oman: "om", "عُمان": "om", local: "om", uae: "ae", "الامارات": "ae", china: "asia:cn", "الصين": "asia:cn" };
   function mkCode(v) {
     var s = String(isArr(v) ? v[0] : v == null ? "" : v).split(/\s*[,،;|]\s*/)[0].replace(/^\s+|\s+$/g, "").toLowerCase();
     if (!s) return ""; if (own(MKN, s)) return s; if (own(MKW, s)) return MKW[s];
     return "";
   }
   function mkName(c) { return own(MKN, c) ? T(MKN[c][0], MKN[c][1]) : ""; }
-  /* «مناقصات خارج قطر», «مناقصات في الخليج», "Tenders abroad", "Tenders in Europe" */
+  /* «مناقصات خارج عُمان», «مناقصات في الخليج», "Tenders abroad", "Tenders in Europe" */
   function mkWhere(c) { var n = mkName(c); return !n ? "" : c === "intl" ? n : T("في ", "in ") + n; }
-  /* English for a few data values the Arabic data carries (municipalities, statuses, zone types), then the site's dictionary */
-  var GOV = ["الدوحة", "Doha", "الريان", "Al Rayyan", "الوكرة", "Al Wakrah", "الخور والذخيرة", "Al Khor and Al Thakhira", "الخور", "Al Khor", "الشمال", "Al Shamal", "أم صلال", "Umm Salal", "الضعاين", "Al Daayen", "الشحانية", "Al Shahaniya", "مسيعيد", "Mesaieed", "رأس لفان", "Ras Laffan", "دخان", "Dukhan"];
+  /* English for a few data values the Arabic data carries (governorates, statuses, zone types), then the site's dictionary */
+  var GOV = ["مسقط", "Muscat", "ظفار", "Dhofar", "مسندم", "Musandam", "البريمي", "Al Buraimi", "الداخلية", "Ad Dakhiliyah", "شمال الباطنة", "North Al Batinah", "جنوب الباطنة", "South Al Batinah", "جنوب الشرقية", "South Ash Sharqiyah", "شمال الشرقية", "North Ash Sharqiyah", "الظاهرة", "Ad Dhahirah", "الوسطى", "Al Wusta", "صحار", "Sohar", "صلالة", "Salalah", "نزوى", "Nizwa", "صور", "Sur", "الدقم", "Duqm", "الرسيل", "Al Rusayl"];
   var GOVN = {}; (function () { for (var i = 0; i < GOV.length; i += 2) GOVN[norm(GOV[i])] = GOV[i + 1]; })();
   var STATUS_EN = { "مفتوحة": "Open", "قربت تقفل": "Closing soon", "مقفولة": "Closed", "الموعد غير منشور": "No published deadline", "سارية": "Open", "تنتهي قريباً": "Closing soon", "منتهية": "Closed" };
   function stMark(st) { st = String(st || ""); return /^(مفتوحة|سارية|Open)/.test(st) ? "🟢 " : /^(قربت|تنتهي|Closing)/.test(st) ? "🟠 " : /^(مقفولة|منتهية|Closed)/.test(st) ? "⚪ " : "⏳ "; }
@@ -123,7 +123,7 @@
   /* a place worth showing («غير محددة» = none) */
   function place(v) { v = clean(v, 44); return !v || /^غير محدد/.test(v) ? "" : trEn(v); }
   /* an item's page on this site as a path ("" for any other site): the screen opens only this site's pages */
-  var HOST_RX = /^https?:\/\/(?:(?:www\.)?madeinqatar\.qa|madeinqatargate\.pages\.dev)(?=[\/?#]|$)/i;
+  var HOST_RX = /^https?:\/\/(?:(?:www\.)?madeinomangate\.com|madeinomangate\.pages\.dev)(?=[\/?#]|$)/i;
   function pathOf(u) {
     u = String(u == null ? "" : u).replace(/^\s+|\s+$/g, ""); if (!u) return "";
     if (HOST_RX.test(u)) u = u.replace(HOST_RX, "") || "/";
@@ -142,17 +142,17 @@
   function words(v, n) { return clean(v, n || 60); }
   function specOf(name, a) {
     a = argsOf(a); var s, q;
-    if ((name === "maryam_lookup" || name === "jassim_lookup") || name === "maryam_search") {
-      s = LIST_SEC[String(a.section || "").toLowerCase()] || (name === "maryam_search" ? "factories" : ""); q = words(a.query);
+    if ((name === "reem_lookup" || name === "salem_lookup") || name === "reem_search") {
+      s = LIST_SEC[String(a.section || "").toLowerCase()] || (name === "reem_search" ? "factories" : ""); q = words(a.query);
       if (!s || !q) return null;
-      return { kind: "list", tool: name, sec: s, q: q, gov: words(a.municipality || a.governorate, 40), mk: s === "tenders" ? mkCode(a.market) : "", data: (name === "maryam_lookup" || name === "jassim_lookup"), key: s + "|" + norm(q) };
+      return { kind: "list", tool: name, sec: s, q: q, gov: words(a.governorate || a.governorate, 40), mk: s === "tenders" ? mkCode(a.market) : "", data: (name === "reem_lookup" || name === "salem_lookup"), key: s + "|" + norm(q) };
     }
     return null;
   }
   /* the section words of a row: «مناقصات في الخليج», «مصانع في الشارقة» */
   function rowLabel(r) {
     var l = T(S(r.sec).pl[0], S(r.sec).pl[1]), m = "";
-    if (r.sec === "tenders" && r.mk && r.mk !== "local" && r.mk !== "qa") m = mkWhere(r.mk);
+    if (r.sec === "tenders" && r.mk && r.mk !== "local" && r.mk !== "om") m = mkWhere(r.mk);
     if (m) l += " " + m;
     if (r.gov) l += T(" في ", " in ") + place(r.gov);
     return l;
@@ -193,10 +193,10 @@
      previews, 1152×768: OpenCV face boxes at 2 fps + landmarks); eye / cheek / chin lines; the neck (turtleneck / collar) columns */
   /* @@ASSISTANT_EN@@: seated at her desk (her Lab avatar «Fatima», 1152×768 preview, hijab included): head 0.30–0.62 wide, 0.04–0.64 high */
   /* @@ADVISOR_EN@@ (advisor.html): seated at his desk, measured on his avatar's Anam preview (1152×768, ghutra included): head 0.37–0.66 wide, 0.13–0.62 high */
-  var FACES = { maryam: { head: [0.30, 0.04, 0.62, 0.64], eye: 0.35, cheek: 0.45, chin: 0.61, neck: [0.37, 0.6] },
-    jassim: { head: [0.37, 0.13, 0.66, 0.62], eye: 0.4, cheek: 0.49, chin: 0.6, neck: [0.42, 0.6] } };
+  var FACES = { reem: { head: [0.30, 0.04, 0.62, 0.64], eye: 0.35, cheek: 0.45, chin: 0.61, neck: [0.37, 0.6] },
+    salem: { head: [0.37, 0.13, 0.66, 0.62], eye: 0.4, cheek: 0.49, chin: 0.6, neck: [0.42, 0.6] } };
   function faceOf(p, ov) {
-    p = FACES[p] ? p : "maryam";
+    p = FACES[p] ? p : "reem";
     var f = FACES[p], o = ov && (isArr(ov) ? ov : ov[p]), k, out = {};
     for (k in f) if (own(f, k)) out[k] = f[k];
     if (o && isArr(o) && o.length === 4) out.head = o;
@@ -367,14 +367,14 @@
   var JOIN_MS = 1500, HOLD_MS = 30000, MAX_MS = 75000, NONE_MS = 6000, WAIT_MS = 6000, LOST_MS = 20000, TICK_MS = 700, SETTLE_MS = 1500;
   function now() { return new Date().getTime(); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function JL() { return W.MARYAM_CALL || null; }
-  function persona() { var c = JL(), p = ""; try { p = c && c.persona ? c.persona() : ""; } catch (e) { p = ""; } return p === "jassim" ? "jassim" : "maryam"; }
-  function V(m, f) { return persona() === "jassim" ? m : f; } /* @@ASSISTANT_EN@@ speaks as a woman, @@ADVISOR_EN@@ as a man */
-  function enabled() { return !(W.MARYAM_CALL_HOLO === 0 || W.MARYAM_CALL_HOLO === false || W.MARYAM_CALL_HOLO === "0"); }
+  function JL() { return W.REEM_CALL || null; }
+  function persona() { var c = JL(), p = ""; try { p = c && c.persona ? c.persona() : ""; } catch (e) { p = ""; } return p === "salem" ? "salem" : "reem"; }
+  function V(m, f) { return persona() === "salem" ? m : f; } /* @@ASSISTANT_EN@@ speaks as a woman, @@ADVISOR_EN@@ as a man */
+  function enabled() { return !(W.REEM_CALL_HOLO === 0 || W.REEM_CALL_HOLO === false || W.REEM_CALL_HOLO === "0"); }
   /* the call's stage in this tab */
   function box() { var o = D.querySelector('.jnl[data-mode="sdk"]'); if (!o || o.hidden) return null; return o.querySelector(".jnl-sdk"); }
   function fromCall(e, bx) { var t = e && e.target; if (!bx) return false; if (!t || t === D || t === W) return true; return t === bx || !!(bx.contains && bx.contains(t)); }
-  function debugOn() { try { return W.MARYAM_CALL_HOLO_DEBUG === 1 || /[?&#]holodebug=1\b/.test(String(W.location && (W.location.search + W.location.hash))); } catch (e) { return false; } }
+  function debugOn() { try { return W.REEM_CALL_HOLO_DEBUG === 1 || /[?&#]holodebug=1\b/.test(String(W.location && (W.location.search + W.location.hash))); } catch (e) { return false; } }
 
   var G = null, SEEN = {}, SEEN_N = 0, LAYER = null, TICK = 0, LAST_OWN = {}, CSS_ON = false, FOLD_T = 0, TAP_T = 0;
   /* does the cards' layer show this tool now (data/holo.js asks before its own scene of it)? Without arguments: was this tool's last
@@ -383,9 +383,9 @@
     tool = String(tool || ""); if (!enabled() || !box()) return false;
     if (a === undefined) return !!(LAST_OWN[tool] && now() - LAST_OWN[tool] < 20000);
     /* while the cards are up no page scene of data/holo.js goes over them (on phones it sits on the shelf under the chin, where the results
-       are): a page she only TALKS about moves the shared screen 25 s after her search (data/maryam-call.js holoTopic) while she is still
+       are): a page she only TALKS about moves the shared screen 25 s after her search (data/reem-call.js holoTopic) while she is still
        explaining the results — the screen still moves, the hologram leaves the wall to the cards */
-    if (tool === "maryam_navigate") return !!(G && !G.hidden && LAYER && LAYER.parentNode);
+    if (tool === "reem_navigate") return !!(G && !G.hidden && LAYER && LAYER.parentNode);
     return !!specOf(tool, a);
   }
   function newGroup(t) {
@@ -405,7 +405,7 @@
       if (!r.q && sp.q) r.q = sp.q;
       return r;
     }
-    var row = { key: sp.key, kind: sp.kind, sec: sp.sec, q: sp.q, gov: sp.gov || "", mk: sp.mk || "", mkr: "", brief: !!sp.brief, ik: sp.ik || null, search: !!sp.search, data: !!sp.data, wait: sp.tool === "maryam_search" ? 4000 : 12500,
+    var row = { key: sp.key, kind: sp.kind, sec: sp.sec, q: sp.q, gov: sp.gov || "", mk: sp.mk || "", mkr: "", brief: !!sp.brief, ik: sp.ik || null, search: !!sp.search, data: !!sp.data, wait: sp.tool === "reem_search" ? 4000 : 12500,
       pend: 0, done: false, failed: false, lost: false, screen: false, count: null, items: [], more: false, wide: false, item: null, none: false, t: now() };
     G.rows.push(row); return row;
   }
@@ -437,10 +437,10 @@
     var d = (e && e.detail) || {}, name = String(d.toolName || d.name || ""), c = callOf(name, String(d.toolCallId || "")); if (!c) return;
     var r = c.row, x = resOf(d.result), list, i;
     if (x && !x.error && !(x.ok === false && !isArr(x.results)) && (c.data || r.lost)) { r.failed = false; r.lost = false; } /* an answer after «مفيش رد» (20 s) still counts */
-    if ((name === "maryam_lookup" || name === "jassim_lookup")) {
+    if ((name === "reem_lookup" || name === "salem_lookup")) {
       if (!x || x.error || (x.ok === false && !isArr(x.results))) r.failed = true;
       else { r.count = +(x.total != null ? x.total : x.count) || 0; list = isArr(x.results) ? x.results : []; r.items = []; for (i = 0; i < list.length && r.items.length < 6; i++) { var cd = cardOf(r.sec, list[i]); if (cd.title) r.items.push(cd); } r.more = !!x.has_more || r.count > r.items.length; }
-    } else if (name === "maryam_search") {
+    } else if (name === "reem_search") {
       if (!r.data && !r.items.length) r.screen = true; /* fire-and-forget: the results are on the shared screen (no data of its own) */
     }
     settle(c); if (c.data && !G.firstData) G.firstData = now();
@@ -541,7 +541,7 @@
     var t = e && e.target, x = t && closest(t, ".jvh-x", LAYER);
     if (x) { if (e.preventDefault) e.preventDefault(); hideAll(true); return; }
     var a = t && closest(t, "a.jvh-c", LAYER); if (!a) return;
-    if (e.defaultPrevented || e.button > 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; /* a new tab: data/maryam-call.js topClick, as for any link */
+    if (e.defaultPrevented || e.button > 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; /* a new tab: data/reem-call.js topClick, as for any link */
     var p = String(a.getAttribute("data-p") || a.getAttribute("href") || "");
     if (e.preventDefault) e.preventDefault();
     TAP_T = now(); /* his choice (MIG_CALL_HOLO.tapped) */
@@ -574,7 +574,7 @@
   function geomNow(bx) {
     var v = bx.querySelector("video"), W0 = bx.clientWidth || 0, H0 = bx.clientHeight || 0, pos = "50% 30%";
     try { pos = (W.getComputedStyle(v).objectPosition) || pos; } catch (e) {}
-    return stageGeom(W0, H0, v && v.videoWidth, v && v.videoHeight, posOf(pos), faceOf(persona(), W.MARYAM_CALL_FACE));
+    return stageGeom(W0, H0, v && v.videoWidth, v && v.videoHeight, posOf(pos), faceOf(persona(), W.REEM_CALL_FACE));
   }
 
   /* ---------- rendering ---------- */

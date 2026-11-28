@@ -1,4 +1,4 @@
-/* data/guard.js — «حماية الموقع» on Made in Qatar Gate, the same protection as Made in Egypt Gate (owner 2026-11-26: «محدش يقدر يعمل نسخ
+/* data/guard.js — «حماية الموقع» on Made in Oman Gate, the same protection as Made in Egypt Gate (owner 2026-11-26: «محدش يقدر يعمل نسخ
    لأي حاجة في المنصة ولا يطلع على الكود»). Loaded on every page (site.py), ES5, no dependencies.
    The honest limit: what a browser shows it has downloaded, so nothing here can make copying impossible — it makes it harder and
    reports the attempts. The secret parts (the server code, the keys, @@ASSISTANT_EN@@'s and @@ADVISOR_EN@@'s instructions on Anam, member data) never
@@ -25,7 +25,7 @@
   var path = function () { try { return String(W.location.pathname || "/"); } catch (e) { return "/"; } };
   var top = (function () { try { return W.top === W; } catch (e) { return false; } })();
   var REPORT = (function () {
-    try { return top && !BOT.test(UA) && !STAFF.test(path()) && W.location.protocol === "https:" && /(^|\.)(madeinqatar\.qa|madeinqatargate\.pages\.dev)$/i.test(W.location.hostname); } catch (e) { return false; }
+    try { return top && !BOT.test(UA) && !STAFF.test(path()) && W.location.protocol === "https:" && /(^|\.)(madeinomangate\.com|madeinomangate\.pages\.dev)$/i.test(W.location.hostname); } catch (e) { return false; }
   })();
   W.MIGGUARD = { state: function () { return { on: ON, why: WHY, reported: SENT, report: REPORT }; } };
   if (SC && SC.getAttribute("data-guard") === "off") { WHY = "build_off"; return; }
@@ -85,7 +85,7 @@
   }
 
   /* ---------- pictures, videos and the personas ---------- */
-  /* the figures of @@ASSISTANT_EN@@ (data/maryam-live.js), the live call of @@ASSISTANT_EN@@ and @@ADVISOR_EN@@ (maryam-call.js: jnl-*, jv-*), the call's hologram
+  /* the figures of @@ASSISTANT_EN@@ (data/reem-live.js), the live call of @@ASSISTANT_EN@@ and @@ADVISOR_EN@@ (reem-call.js: jnl-*, jv-*), the call's hologram
      cards (call-holo.js: jvh-*), the holo screens (holo.js: mgh*) and @@ADVISOR_EN@@'s picture on advisor.html — not their chat text */
   var FIG = /(^|\s)(shk-fig|shk-dot|jnl-sdk|jnl-me|jv-[\w-]+|jvh-[\w-]+|mgh[\w-]*|pic)(\s|$)/;
   var MEDIA = { IMG: 1, VIDEO: 1, CANVAS: 1, PICTURE: 1, SVG: 1 };

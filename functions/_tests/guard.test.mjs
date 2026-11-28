@@ -42,7 +42,7 @@ test("the gate: a browser gets the page with the security headers; exploit probe
 });
 
 test("the gate never touches /api/ (Anam's tool calls, the forms): no copier rule, no method rule", async () => {
-  const env = envOf(), r = req("/api/maryam/lookup", { method: "POST", headers: { "User-Agent": "python-requests/2.31" }, body: {} });
+  const env = envOf(), r = req("/api/reem/lookup", { method: "POST", headers: { "User-Agent": "python-requests/2.31" }, body: {} });
   const res = await gate({ request: r, env, next: async () => new Response("{}", { status: 200 }) });
   assert.equal(res.status, 200); assert.equal(res.headers.get("X-Frame-Options"), null);
 });
@@ -50,7 +50,7 @@ test("the gate never touches /api/ (Anam's tool calls, the forms): no copier rul
 test("reports: POST /api/ev/guard counts the kind and the page (no query, no IP); unknown kinds refused; one owner e-mail an hour", async () => {
   const env = envOf({ RESEND_API_KEY: "re_test_not_real", TEAM_EMAIL: "owner@example.com" }), rs = mockResend();
   try {
-    const post = async (body, extra = {}) => { const waits = [], r = req("/api/ev/guard", { method: "POST", body, headers: { "User-Agent": CHROME, Origin: "https://madeinqatargate.pages.dev", ...extra } });
+    const post = async (body, extra = {}) => { const waits = [], r = req("/api/ev/guard", { method: "POST", body, headers: { "User-Agent": CHROME, Origin: "https://madeinomangate.pages.dev", ...extra } });
       const res = await api({ request: r, env, waitUntil: p => waits.push(p) }); await Promise.all(waits); return { status: res.status, data: await res.json() }; };
     assert.equal((await post({ t: "bogus", p: "/" })).status, 400);
     assert.equal((await post({ t: "copier", p: "/" })).status, 400, "only the server records copiers and probes");

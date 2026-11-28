@@ -1,6 +1,6 @@
 // E-mails after a request reaches the platform (POST /api/inquiries → 201):
 //   - to the sender: signup → the invoice, the amounts and the invoice page's link (how to pay, the bank account, the receipt upload: bank.js bankLines); rfq / contact → the reference and what happens next;
-//   - to the platform's team (TEAM_EMAIL, default info@madeinqatar.qa): the request itself, so it is followed up.
+//   - to the platform's team (TEAM_EMAIL, default info@madeinomangate.com): the request itself, so it is followed up.
 // Sent in the background (waitUntil) after the answer; a send that fails never changes the request. Without RESEND_API_KEY nothing is
 // sent (mail.js answers mail_off). Only what the request already holds is used: never card data, never other members' data.
 import { sendMail, bilingual, mailOn } from "./mail.js";
@@ -8,8 +8,8 @@ import { validate, fromMinor, PLANS } from "./inquiries.js";
 import { bankLines } from "./bank.js";
 const pname = (inv, l) => (PLANS[inv.plan] || {})[l] || "";
 
-const FOOT_AR = "منصة صنع في قطر · info@madeinqatar.qa", FOOT_EN = "Made in Qatar Gate · info@madeinqatar.qa";
-const money = m => fromMinor(Math.round(m)).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " QAR";
+const FOOT_AR = "منصة صنع في عمان · info@madeinomangate.com", FOOT_EN = "Made in Oman Gate · info@madeinomangate.com";
+const money = m => fromMinor(Math.round(m)).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " OMR";
 const KIND = { signup: ["طلب تسجيل", "Registration request"], rfq: ["طلب عرض سعر", "Request for quotation"], contact: ["رسالة", "Message"] };
 
 export function messagesFor(origin, v, answer) {
@@ -18,24 +18,24 @@ export function messagesFor(origin, v, answer) {
     if (v.kind === "signup" && inv) {
       const link = origin + inv.pay_url;
       const vatAr = inv.vat ? `\nضريبة القيمة المضافة: ${money(inv.vat * 100)}` : "", vatEn = inv.vat ? `\nVAT: ${money(inv.vat * 100)}` : "";
-      /* Qatar (owner 2026-11-28): no VAT; the bank details are shown only on the invoice page and the invoice itself, so the e-mail links there (bank.js bankLines) */
-      const ar = `مرحباً ${v.name || ""}،\n\nاستلمنا طلب تسجيل ${v.company || "شركتكم"} في منصة صنع في قطر (رقم الطلب ${ref}).\n\nالفاتورة ${inv.no} — ${pname(inv, "ar")}\nالرسوم: ${money(inv.net * 100)}${vatAr}\nالإجمالي: ${money(inv.total * 100)}\n\n${bankLines("ar")}\nاكتبوا رقم الفاتورة ${inv.no} مرجعاً للدفع. يتفعّل حسابكم بعد تأكيد الدفع.\n\nصفحة الفاتورة:\n${link}`;
-      const en = `Hello ${v.name || ""},\n\nWe received the registration request of ${v.company || "your company"} on Made in Qatar Gate (reference ${ref}).\n\nInvoice ${inv.no} — ${pname(inv, "en")}\nFee: ${money(inv.net * 100)}${vatEn}\nTotal: ${money(inv.total * 100)}\n\n${bankLines("en")}\nPlease quote the invoice number ${inv.no} as the payment reference. Your account is activated once the payment is confirmed.\n\nInvoice page:\n${link}`;
-      out.push({ to: v.email, id: "inq-" + ref + "-payer", subject: lang === "en" ? `Your invoice ${inv.no} — Made in Qatar Gate` : `فاتورتكم ${inv.no} — منصة صنع في قطر`, ...bilingual({ lang, ar, en, footAr: FOOT_AR, footEn: FOOT_EN, button: { url: link, ar: "صفحة الفاتورة", en: "The invoice page" } }) });
+      /* Oman (owner 2026-11-28): no VAT; the bank details are shown only on the invoice page and the invoice itself, so the e-mail links there (bank.js bankLines) */
+      const ar = `مرحباً ${v.name || ""}،\n\nاستلمنا طلب تسجيل ${v.company || "شركتكم"} في منصة صنع في عمان (رقم الطلب ${ref}).\n\nالفاتورة ${inv.no} — ${pname(inv, "ar")}\nالرسوم: ${money(inv.net * 100)}${vatAr}\nالإجمالي: ${money(inv.total * 100)}\n\n${bankLines("ar")}\nاكتبوا رقم الفاتورة ${inv.no} مرجعاً للدفع. يتفعّل حسابكم بعد تأكيد الدفع.\n\nصفحة الفاتورة:\n${link}`;
+      const en = `Hello ${v.name || ""},\n\nWe received the registration request of ${v.company || "your company"} on Made in Oman Gate (reference ${ref}).\n\nInvoice ${inv.no} — ${pname(inv, "en")}\nFee: ${money(inv.net * 100)}${vatEn}\nTotal: ${money(inv.total * 100)}\n\n${bankLines("en")}\nPlease quote the invoice number ${inv.no} as the payment reference. Your account is activated once the payment is confirmed.\n\nInvoice page:\n${link}`;
+      out.push({ to: v.email, id: "inq-" + ref + "-payer", subject: lang === "en" ? `Your invoice ${inv.no} — Made in Oman Gate` : `فاتورتكم ${inv.no} — منصة صنع في عمان`, ...bilingual({ lang, ar, en, footAr: FOOT_AR, footEn: FOOT_EN, button: { url: link, ar: "صفحة الفاتورة", en: "The invoice page" } }) });
     } else if (v.kind !== "signup") {
       const k = KIND[v.kind] || KIND.contact;
       const ar = `مرحباً ${v.name || ""}،\n\nوصلنا ${k[0]} منكم، ورقمه ${ref}. فريق المنصة يتابعه ويرد عليكم على هذا البريد.`;
       const en = `Hello ${v.name || ""},\n\nWe received your ${k[1].toLowerCase()}, reference ${ref}. The platform's team follows it up and replies to this e-mail.`;
-      out.push({ to: v.email, id: "inq-" + ref + "-sender", subject: lang === "en" ? `${k[1]} ${ref} received — Made in Qatar Gate` : `وصلنا ${k[0]} ${ref} — منصة صنع في قطر`, ...bilingual({ lang, ar, en, footAr: FOOT_AR, footEn: FOOT_EN }) });
+      out.push({ to: v.email, id: "inq-" + ref + "-sender", subject: lang === "en" ? `${k[1]} ${ref} received — Made in Oman Gate` : `وصلنا ${k[0]} ${ref} — منصة صنع في عمان`, ...bilingual({ lang, ar, en, footAr: FOOT_AR, footEn: FOOT_EN }) });
     }
   }
   return out;
 }
 
 export function teamMessage(env, v, answer) {
-  const to = String((env && env.TEAM_EMAIL) || "info@madeinqatar.qa").trim();
+  const to = String((env && env.TEAM_EMAIL) || "info@madeinomangate.com").trim();
   const k = KIND[v.kind] || KIND.contact, inv = answer.invoice;
-  const lines = [`${k[0]} / ${k[1]}: ${answer.ref}`, `الاسم / Name: ${v.name || "-"}`, `الشركة / Company: ${v.company || "-"}`, `البريد / E-mail: ${v.email || "-"}`, `الهاتف / Phone: ${v.phone || "-"}`, `البلدية / Municipality: ${v.municipality || "-"}`];
+  const lines = [`${k[0]} / ${k[1]}: ${answer.ref}`, `الاسم / Name: ${v.name || "-"}`, `الشركة / Company: ${v.company || "-"}`, `البريد / E-mail: ${v.email || "-"}`, `الهاتف / Phone: ${v.phone || "-"}`, `المحافظة / Governorate: ${v.governorate || "-"}`];
   if (inv) lines.push(`الباقة / Plan: ${pname(inv, "ar")} / ${pname(inv, "en")}`, `الفاتورة / Invoice: ${inv.no} — ${money(inv.total * 100)}`);
   if (v.subject) lines.push(`الموضوع / Subject: ${v.subject}`);
   if (v.message) lines.push("", v.message);

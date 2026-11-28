@@ -5,16 +5,16 @@ OUT = os.environ.get('MIG_OUT') or (B + 'site/')
 if not OUT.endswith('/'): OUT += '/'
 os.makedirs(OUT, exist_ok=True)
 for _d in ('data', 'img', 'media'):
-    if os.path.isdir(B + _d) and not os.path.exists(OUT + _d): os.symlink(B + _d, OUT + _d)  # Qatar has no media/ folder yet: no dangling link
-# Qatar: the old sample-factory logo placeholder is retired; any leftover placeholder in a part file gets this neutral factory icon
+    if os.path.isdir(B + _d) and not os.path.exists(OUT + _d): os.symlink(B + _d, OUT + _d)  # Oman has no media/ folder yet: no dangling link
+# Oman: the old sample-factory logo placeholder is retired; any leftover placeholder in a part file gets this neutral factory icon
 FAC_ICON = "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2710%27 fill=%27%23E6F2EB%27/%3E%3Cpath d=%27M8 38V22l9 6v-6l9 6v-6l9 6V12h5v26z%27 fill=%27%23005A2B%27/%3E%3C/svg%3E"  # quote-free: it is injected inside JS string literals and HTML attributes
-pass  # Qatar: logo-site.png is the Made in Qatar Gate logo (kept as is)
+pass  # Oman: logo-site.png is the Made in Oman Gate logo (kept as is)
 exec(open(B + 'pages.part.py', encoding='utf-8').read())
 exec(open(B + 'projects.part.py', encoding='utf-8').read())
 exec(open(B + 'leads2.part.py', encoding='utf-8').read())
 exec(open(B + 'register.part.py', encoding='utf-8').read())
 exec(open(B + 'pay.part.py', encoding='utf-8').read())  # pay.html: invoice payment by bank transfer + receipt upload; pay-admin.html: the owner's review (functions/api/pay)
-exec(open(B + 'advisor.part.py', encoding='utf-8').read())  # advisor.html: @@ADVISOR_EN@@, the partner members' advisor (functions/api/jassim)
+exec(open(B + 'advisor.part.py', encoding='utf-8').read())  # advisor.html: @@ADVISOR_EN@@, the partner members' advisor (functions/api/salem)
 exec(open(B + 'exportmarket.part.py', encoding='utf-8').read())
 exec(open(B + 'registry.part.py', encoding='utf-8').read())
 exec(open(B + 'bourse.part.py', encoding='utf-8').read())
@@ -25,13 +25,13 @@ exec(open(B + 'radar.part.py', encoding='utf-8').read())
 exec(open(B + 'map.part.py', encoding='utf-8').read())
 exec(open(B + 'offers.part.py', encoding='utf-8').read())
 exec(open(B + 'media2.part.py', encoding='utf-8').read())
-# Qatar: no admin dashboard in this version (will be added later by the owner)
+# Oman: no admin dashboard in this version (will be added later by the owner)
 # (admin.part.py, an illustrative admin page of the template, was removed: never part of the site)
 exec(open(B + 'legal.part.py', encoding='utf-8').read())
 exec(open(B + 'oldlists.part.py', encoding='utf-8').read())
 exec(open(B + 'company.part.py', encoding='utf-8').read())
 exec(open(B + 'sellers.part.py', encoding='utf-8').read())
-exec(open(B + 'assistants.part.py', encoding='utf-8').read())  # maryam.html, jassim.html: the assistants' public information pages
+exec(open(B + 'assistants.part.py', encoding='utf-8').read())  # reem.html, salem.html: the assistants' public information pages
 exec(open(B + 'seo.part.py', encoding='utf-8').read())
 exec(open(B + 'profiles.part.py', encoding='utf-8').read())  # company-<slug>.html: one static page per directory company (build_profiles below)
 
@@ -40,14 +40,14 @@ BASE_CSS = re.search(r'<style>(.*?)</style>', prof, re.S).group(1)
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap">'
 
 SHARED_CSS = '''
-.util { background: var(--green-deep); color: #F3E6EA; font-size: .8rem; }
+.util { background: var(--green-deep); color: #E6F0EA; font-size: .8rem; }
 .util .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 18px; padding-block: 6px; }
 .util .g { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
-.util a { color: #F3E6EA; }
+.util a { color: #E6F0EA; }
 .dd .menu.wide { display: grid; grid-template-columns: repeat(2, minmax(150px, 1fr)); column-gap: 4px; min-width: 340px; }
 .dd .menu.wide a:first-child, .dd .menu.wide a:last-child { grid-column: 1 / -1; font-weight: 800; }
 .util .lng span { display: inline-flex; align-items: center; gap: 6px; } .util .lng span[hidden] { display: none; }
-.util .lng { display: inline-flex; align-items: center; gap: 6px; padding: 1px 10px 1px 8px; background: #fff; color: #5E0F27; border-color: #fff; font-weight: 700; }
+.util .lng { display: inline-flex; align-items: center; gap: 6px; padding: 1px 10px 1px 8px; background: #fff; color: #005A2B; border-color: #fff; font-weight: 700; }
 .util .lng .flg { width: 20px; height: 13px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); flex: none; }
 .btn-intl { background: var(--surface); color: var(--green); border-color: var(--green); }
 .btn-intl:hover { background: var(--green-soft); }
@@ -86,25 +86,25 @@ main#top { scroll-margin-top: 400px; }
 .aff2 a { background: #fff; border-radius: 12px; padding: 6px 10px; display: inline-flex; }
 .aff2 img { height: 46px; width: auto; }
 .aff2 span { opacity: .9; font-size: .85rem; line-height: 1.5; }
-.site-ftr a { color: #F3E6EA; }
+.site-ftr a { color: #E6F0EA; }
 .site-ftr a:hover { color: var(--gold); }
 .scroll-prog { position: fixed; top: env(safe-area-inset-top, 0px); inset-inline: 0; height: 3px; z-index: 50; background: linear-gradient(90deg, var(--gold), var(--green)); transform-origin: right; transform: scaleX(0); }
 .totop { position: fixed; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); inset-inline-start: calc(18px + env(safe-area-inset-left, 0px)); width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--green); color: #fff; font-size: 1.2rem; cursor: pointer; z-index: 45; box-shadow: 0 10px 24px -8px rgba(0,0,0,.4); transform: translateY(90px); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
 .totop.show { transform: none; }
 
-.sbn { position: relative; background: linear-gradient(180deg, #2A0A14, #3F0A1A); padding-block: 26px 22px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); border-block: 1px solid rgba(156,111,36,.35); }
+.sbn { position: relative; background: linear-gradient(180deg, #0B2A1A, #003D1D); padding-block: 26px 22px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); border-block: 1px solid rgba(210,23,42,.35); }
 .sbn-in { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
 .sbn-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.sbn-badge { background: var(--gold); color: #fff; font-weight: 800; font-size: .8rem; padding: 3px 14px; border-radius: 99px; box-shadow: 0 0 0 4px rgba(156,111,36,.15); }
+.sbn-badge { background: var(--gold); color: #fff; font-weight: 800; font-size: .8rem; padding: 3px 14px; border-radius: 99px; box-shadow: 0 0 0 4px rgba(210,23,42,.15); }
 .sbn-dots { display: flex; gap: 5px; }
 .sbn-dots button { width: 8px; height: 8px; border-radius: 99px; border: 0; padding: 0; background: rgba(255,255,255,.35); cursor: pointer; transition: width .3s ease, background .3s ease; }
 .sbn-dots button.on { width: 22px; background: var(--gold); }
-.sbn-stage { position: relative; aspect-ratio: 5.6 / 1; width: 100%; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid rgba(156,111,36,.6); box-shadow: 0 0 0 4px rgba(156,111,36,.1), 0 14px 30px -18px rgba(0,0,0,.6); }
+.sbn-stage { position: relative; aspect-ratio: 5.6 / 1; width: 100%; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid rgba(210,23,42,.6); box-shadow: 0 0 0 4px rgba(210,23,42,.1), 0 14px 30px -18px rgba(0,0,0,.6); }
 .sbn-s { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transform: scale(1.03); transition: opacity .8s ease, transform 1.2s ease; pointer-events: none; overflow: hidden; }
 .sbn-s.on { opacity: 1; transform: none; pointer-events: auto; }
 .sbn-s .bg { position: absolute; inset: -20px; width: calc(100% + 40px); height: calc(100% + 40px); object-fit: cover; filter: blur(18px) saturate(1.1); opacity: .55; }
 .sbn-s .fg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
-.sbn-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(63,10,26,.75); color: #fff; font-size: 1.15rem; cursor: pointer; opacity: 0; transition: opacity .2s ease; }
+.sbn-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(6,46,25,.75); color: #fff; font-size: 1.15rem; cursor: pointer; opacity: 0; transition: opacity .2s ease; }
 .sbn-stage:hover .sbn-nav, .sbn-nav:focus-visible { opacity: 1; }
 .sbn-nav.p { inset-inline-start: 8px; } .sbn-nav.n { inset-inline-end: 8px; }
 .sbn-bar { position: absolute; bottom: 0; inset-inline: 0; height: 3px; background: rgba(0,0,0,.08); z-index: 2; }
@@ -112,23 +112,23 @@ main#top { scroll-margin-top: 400px; }
 .sbn-cta { align-self: flex-end; color: var(--gold); font-size: .78rem; font-weight: 700; }
 @media (max-width: 600px) { .sbn { padding-block: 18px 16px; } .sbn-nav { opacity: 1; width: 26px; height: 26px; font-size: 1rem; } }
 .sbn.core { background: var(--green-soft); border-block-color: var(--line); }
-.sbn.core .sbn-badge { background: var(--green); color: #fff; box-shadow: 0 0 0 4px rgba(138,21,56,.12); }
-.sbn.core .sbn-stage { border-color: rgba(138,21,56,.35); box-shadow: 0 0 0 4px rgba(138,21,56,.08), 0 14px 30px -20px rgba(94,15,39,.5); }
-.sbn.core .sbn-dots button { background: rgba(138,21,56,.25); } .sbn.core .sbn-dots button.on { background: var(--green); }
+.sbn.core .sbn-badge { background: var(--green); color: #fff; box-shadow: 0 0 0 4px rgba(0,132,61,.12); }
+.sbn.core .sbn-stage { border-color: rgba(0,132,61,.35); box-shadow: 0 0 0 4px rgba(0,132,61,.08), 0 14px 30px -20px rgba(11,77,43,.5); }
+.sbn.core .sbn-dots button { background: rgba(0,132,61,.25); } .sbn.core .sbn-dots button.on { background: var(--green); }
 .sbn.core .sbn-bar i { background: var(--green); } .sbn.core .sbn-cta { color: var(--green); }
 .sbn-empty { display: grid; place-items: center; background: repeating-linear-gradient(135deg, var(--sunken) 0 12px, var(--surface) 12px 24px); color: var(--muted); font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .sbn-s { transition: none; } }
 
-.stratb { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); background: linear-gradient(90deg, #3F0A1A, #5E0F27, #3F0A1A); color: #fff; font-size: .84rem; border-bottom: 1px solid rgba(156,111,36,.4); }
+.stratb { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); background: linear-gradient(90deg, #003D1D, #005A2B, #003D1D); color: #fff; font-size: .84rem; border-bottom: 1px solid rgba(210,23,42,.4); }
 .stratb span:first-child { color: var(--gold); font-weight: 800; } .stratb .go { background: var(--gold); color: #fff; border-radius: 99px; padding: 1px 12px; font-weight: 800; }
 .wa-float { position: fixed; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); inset-inline-start: calc(18px + env(safe-area-inset-left, 0px)); width: 46px; height: 46px; border-radius: 50%; background: #25D366; color: #fff; display: grid; place-items: center; z-index: 45; box-shadow: 0 10px 24px -8px rgba(0,0,0,.4); font-size: 1.3rem; }
 .ftr-refs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 22px; }
 .ftr-refs a { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 14px; padding: 12px 16px; color: #fff; transition: background .2s ease, transform .2s ease; }
 .ftr-refs a:hover { background: rgba(255,255,255,.16); transform: translateY(-2px); }
 .ftr-refs a > span:first-child { font-size: 1.5rem; } .ftr-refs b { display: block; } .ftr-refs small { opacity: .8; font-size: .8rem; } .ftr-refs em { margin-inline-start: auto; font-style: normal; font-weight: 900; }
-.ftr-refs .fr1 { background: var(--gold, #9C6F24); color: #fff; border-color: transparent; } .ftr-refs .fr1:hover { background: #B8862F; }
+.ftr-refs .fr1 { background: var(--gold, #D2172A); color: #fff; border-color: transparent; } .ftr-refs .fr1:hover { background: #E23A4B; }
 .soc-ic { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
-.soc-ic b { color: var(--gold, #9C6F24); font-size: .9rem; }
+.soc-ic b { color: var(--gold, #D2172A); font-size: .9rem; }
 .soc-ic div { display: flex; flex-wrap: wrap; gap: 8px; }
 .soc-ic a { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); color: #fff; transition: background .2s ease, transform .2s ease, color .2s ease; }
 .soc-ic a:hover, .soc-ic a:focus-visible { background: #fff; color: var(--bc); transform: translateY(-3px); }
@@ -140,18 +140,18 @@ main#top { scroll-margin-top: 400px; }
 '''
 
 NAV = [
- ('home', 'الرئيسية', 'home.html', [('الصفحة الرئيسية', 'home.html'), ('من نحن', 'about.html'), ('@@ASSISTANT_AR@@: مساعدة المنصة', 'maryam.html'), ('@@ADVISOR_AR@@: مستشار الشركاء', 'jassim.html'), ('الرؤية والرسالة', 'about.html#vision'), ('الباقات والتسجيل', 'register.html#plans'), ('المنصات الدولية', 'intl.html'), ('البورصة الصناعية', 'bourse.html'), ('المركز القانوني', 'legal.html'), ('المراجع الرسمية ومواقع تهمك', 'useful-links.html')]),
+ ('home', 'الرئيسية', 'home.html', [('الصفحة الرئيسية', 'home.html'), ('من نحن', 'about.html'), ('@@ASSISTANT_AR@@: مساعدة المنصة', 'reem.html'), ('@@ADVISOR_AR@@: مستشار الشركاء', 'salem.html'), ('الرؤية والرسالة', 'about.html#vision'), ('الباقات والتسجيل', 'register.html#plans'), ('المنصات الدولية', 'intl.html'), ('البورصة الصناعية', 'bourse.html'), ('المركز القانوني', 'legal.html'), ('المراجع الرسمية ومواقع تهمك', 'useful-links.html')]),
  ('market', 'المنتجات', 'market.html', []),
  ('rfq', 'طلبات الأسعار', 'dashboard.html#rfq', [('سوق طلبات الأسعار (RFQs)', 'rfqs.html'), ('المناقصات الحكومية', 'tenders.html'), ('الشركات الفائزة', 'winners.html'), ('الجهات الحكومية', 'agencies.html'), ('كل الفرص المفتوحة', 'opportunity.html'), ('دليل التمويل والشحن والتأمين', 'deal.html#finance'), ('تتبع حالة الطلب', 'track.html')]),
- ('projects', 'المشاريع', 'projects.html', [('مشاريع قطر', 'projects.html'), ('طلبات المواد من المقاولين', 'contractor-leads.html'), ('طلبات الاستشاريين', 'consultant-leads.html'), ('دليل المقاولين والموردين', 'contractors.html'), ('أخبار المشاريع', 'project-news.html')]),
+ ('projects', 'المشاريع', 'projects.html', [('مشاريع عُمان', 'projects.html'), ('طلبات المواد من المقاولين', 'contractor-leads.html'), ('طلبات الاستشاريين', 'consultant-leads.html'), ('دليل المقاولين والموردين', 'contractors.html'), ('أخبار المشاريع', 'project-news.html')]),
  ('factories', 'المصانع', 'factories.html', []),
- ('cities', 'البلديات والمدن', 'region.html', [('🗺️ البلديات الثماني', 'region.html'), ('📍 خريطة الفرص في المدن', 'map.html')] + [(n, 'region.html#' + c) for c, n in [('DOH', 'الدوحة'), ('RAY', 'الريان'), ('WAK', 'الوكرة'), ('KHO', 'الخور والذخيرة'), ('SHA', 'الشمال'), ('USL', 'أم صلال'), ('DAA', 'الضعاين'), ('SHH', 'الشحانية')]] + [('🏭 المناطق الصناعية والحرة', 'cities.html')]),
+ ('cities', 'المحافظات والمدن', 'region.html', [('🗺️ المحافظات الإحدى عشرة', 'region.html'), ('📍 خريطة الفرص في المدن', 'map.html')] + [(n, 'region.html#' + c) for c, n in [('MCT', 'مسقط'), ('DHO', 'ظفار'), ('MUS', 'مسندم'), ('BUR', 'البريمي'), ('DAK', 'الداخلية'), ('BTN', 'شمال الباطنة'), ('BTS', 'جنوب الباطنة'), ('SHS', 'جنوب الشرقية'), ('SHN', 'شمال الشرقية'), ('DHA', 'الظاهرة'), ('WUS', 'الوسطى')]] + [('🏭 المناطق الصناعية والحرة', 'cities.html')]),
  ('media', 'المركز الإعلامي', 'media-center.html', [('المركز الإعلامي', 'media-center.html'), ('البوابة الإخبارية', 'news.html'), ('المرئيات واللقاءات الصناعية', 'videos.html'), ('رزنامة المعارض والفعاليات', 'events.html')]),
  ('contact', 'اتصل بنا', 'contact.html', []),
 ]
 
 FLAG_US = '<svg class="flg" viewBox="0 0 38 20" aria-hidden="true"><rect width="38" height="20" fill="#B22234"/><rect y="1.538" width="38" height="1.54" fill="#fff"/><rect y="4.614" width="38" height="1.54" fill="#fff"/><rect y="7.690" width="38" height="1.54" fill="#fff"/><rect y="10.766" width="38" height="1.54" fill="#fff"/><rect y="13.842" width="38" height="1.54" fill="#fff"/><rect y="16.918" width="38" height="1.54" fill="#fff"/><rect width="15.2" height="10.77" fill="#3C3B6E"/><circle cx="1.6" cy="1.3" r=".55" fill="#fff"/><circle cx="4.0" cy="1.3" r=".55" fill="#fff"/><circle cx="6.4" cy="1.3" r=".55" fill="#fff"/><circle cx="8.8" cy="1.3" r=".55" fill="#fff"/><circle cx="11.2" cy="1.3" r=".55" fill="#fff"/><circle cx="13.6" cy="1.3" r=".55" fill="#fff"/><circle cx="2.8" cy="3.3" r=".55" fill="#fff"/><circle cx="5.2" cy="3.3" r=".55" fill="#fff"/><circle cx="7.6" cy="3.3" r=".55" fill="#fff"/><circle cx="10.0" cy="3.3" r=".55" fill="#fff"/><circle cx="12.4" cy="3.3" r=".55" fill="#fff"/><circle cx="1.6" cy="5.3" r=".55" fill="#fff"/><circle cx="4.0" cy="5.3" r=".55" fill="#fff"/><circle cx="6.4" cy="5.3" r=".55" fill="#fff"/><circle cx="8.8" cy="5.3" r=".55" fill="#fff"/><circle cx="11.2" cy="5.3" r=".55" fill="#fff"/><circle cx="13.6" cy="5.3" r=".55" fill="#fff"/><circle cx="2.8" cy="7.3" r=".55" fill="#fff"/><circle cx="5.2" cy="7.3" r=".55" fill="#fff"/><circle cx="7.6" cy="7.3" r=".55" fill="#fff"/><circle cx="10.0" cy="7.3" r=".55" fill="#fff"/><circle cx="12.4" cy="7.3" r=".55" fill="#fff"/><circle cx="1.6" cy="9.3" r=".55" fill="#fff"/><circle cx="4.0" cy="9.3" r=".55" fill="#fff"/><circle cx="6.4" cy="9.3" r=".55" fill="#fff"/><circle cx="8.8" cy="9.3" r=".55" fill="#fff"/><circle cx="11.2" cy="9.3" r=".55" fill="#fff"/><circle cx="13.6" cy="9.3" r=".55" fill="#fff"/></svg>'
-FLAG_QA = '<svg class="flg" viewBox="0 0 28 11" aria-hidden="true"><rect width="28" height="11" fill="#8A1538"/><polygon points="0,0 8,0 10.4,0.611 8,1.222 10.4,1.833 8,2.444 10.4,3.056 8,3.667 10.4,4.278 8,4.889 10.4,5.500 8,6.111 10.4,6.722 8,7.333 10.4,7.944 8,8.556 10.4,9.167 8,9.778 10.4,10.389 8,11.000 0,11" fill="#fff"/></svg>'
+FLAG_OM = '<svg class="flg" viewBox="0 0 28 14" aria-hidden="true"><rect width="28" height="14" fill="#DB161B"/><rect x="7.5" width="20.5" height="4.67" fill="#fff"/><rect x="7.5" y="9.33" width="20.5" height="4.67" fill="#008000"/></svg>'
 
 def header(active):
     items = ''
@@ -161,21 +161,22 @@ def header(active):
             items += ('<div class="dd"><a href="%s"%s>%s</a><div class="menu' + (' wide' if len(sub) > 9 else '') + '">%s</div></div>') % (href, cls, name, ''.join('<a href="%s">%s</a>' % (h, n) for n, h in sub))
         else:
             items += '<a href="%s"%s>%s</a>' % (href, cls, name)
-    util = ('<div class="util"><div class="wrap"><div class="g"><a href="contact.html">✉ info@madeinqatar.qa</a><a href="contact.html" dir="ltr">+974 4402 3000</a><a href="suppliers.html">🏭 الموردون</a><a href="outlets.html">🏬 منافذ البيع</a><a href="contact.html#rfq-form">📝 إرسال طلب عرض</a></div>'
-            '<div class="g"><span id="hijri"></span><span id="greg" class="num"></span><span id="clk" class="num"></span><button type="button" id="fsUp" aria-label="تكبير الخط">A+</button><button type="button" id="fsDn" aria-label="تصغير الخط">A−</button><button type="button" id="thm" aria-label="الوضع الليلي">◐</button><button type="button" id="lng" class="lng"><span class="l-en" lang="en" dir="ltr">' + FLAG_US + 'English</span><span class="l-ar" hidden translate="no">' + FLAG_QA + 'العربية</span></button></div></div></div>')
-    return (util + '<header class="site-hdr"><div class="wrap"><a class="brand" href="home.html" aria-label="منصة صنع في قطر"><img src="img/logo-site.png" alt="منصة صنع في قطر"></a>'
+    util = ('<div class="util"><div class="wrap"><div class="g"><a href="contact.html">✉ info@madeinomangate.com</a><a href="contact.html" dir="ltr">+968 9740 0082</a><a href="suppliers.html">🏭 الموردون</a><a href="outlets.html">🏬 منافذ البيع</a><a href="contact.html#rfq-form">📝 إرسال طلب عرض</a></div>'
+            '<div class="g"><span id="hijri"></span><span id="greg" class="num"></span><span id="clk" class="num"></span><button type="button" id="fsUp" aria-label="تكبير الخط">A+</button><button type="button" id="fsDn" aria-label="تصغير الخط">A−</button><button type="button" id="thm" aria-label="الوضع الليلي">◐</button><button type="button" id="lng" class="lng"><span class="l-en" lang="en" dir="ltr">' + FLAG_US + 'English</span><span class="l-ar" hidden translate="no">' + FLAG_OM + 'العربية</span></button></div></div></div>')
+    return (util + '<header class="site-hdr"><div class="wrap"><a class="brand" href="home.html" aria-label="منصة صنع في عمان"><img src="img/logo-site.png" alt="منصة صنع في عمان"></a>'
             '<button class="menu-btn2" id="menuBtn2" type="button" aria-label="القائمة" aria-expanded="false">☰</button>'
             '<nav class="site-nav" id="siteNav" aria-label="القائمة الرئيسية">' + items + '</nav>'
             '<div class="hdr-acts"><a class="btn btn-sm btn-gold" href="register.html">✍️ التسجيل</a><a class="btn btn-sm btn-green hide-sm" href="dashboard.html">دخول المصانع</a><a class="btn btn-sm btn-intl hide-sm" href="intl.html">🌐 المنصات الدولية</a></div></div></header>')
 
-# Footer: no social icons and no WhatsApp button until the owner gives the platform's own Qatar accounts (docs/OWNER-TODO.md).
+# Footer: the platform's WhatsApp is its main number (owner 2026-11-28); no social icons until the owner gives the platform's own
+# Oman accounts (docs/OWNER-TODO.md).
 FOOTER = '''<footer class="site-ftr"><div class="wrap"><div class="cols">
-<div><h4>منصة صنع في قطر</h4><p style="opacity:.85">منصة صنع في قطر هي منظومة رقمية متكاملة للصناعة والتوريدات والمشتريات والتصدير، تعمل تحت مظلة اتحاد الصناعات لدول مجلس التعاون الخليجي، أُطلقت في عام 2020، وتُعد المنصة الأولى التي تساعد المصانع القطرية في التوسع محلياً وخليجياً وعالمياً، ووصول المنتجات القطرية إلى حصة سوقية متطورة.</p>
+<div><h4>منصة صنع في عمان</h4><p style="opacity:.85">منصة صنع في عمان هي منظومة رقمية متكاملة للصناعة والتوريدات والمشتريات والتصدير، تعمل تحت مظلة اتحاد الصناعات لدول مجلس التعاون الخليجي، أُطلقت في عام 2020، وتُعد المنصة الأولى التي تساعد المصانع العمانية في التوسع محلياً وخليجياً وعالمياً، ووصول المنتجات العمانية إلى حصة سوقية متطورة.</p>
 <div class="aff2"><a href="https://fgccci.org" aria-label="اتحاد الصناعات لدول مجلس التعاون الخليجي"><img src="img/fgcci.svg" alt="اتحاد الصناعات لدول مجلس التعاون الخليجي – Federation of GCC Industries"></a><span>منصة تابعة لاتحاد الصناعات لدول مجلس التعاون الخليجي<br><span dir="ltr">Federation of GCC Industries</span></span></div></div>
-<div><h4>المنصة</h4><ul><li><a href="about.html">عن المنصة</a></li><li><a href="market.html">السوق الإلكتروني</a></li><li><a href="factories.html">دليل المصانع</a></li><li><a href="dashboard.html#tenders">المناقصات</a></li><li><a href="cities.html">المناطق الصناعية والحرة</a></li><li><a href="intl.html">المنصات الدولية</a></li><li><a href="maryam.html">@@ASSISTANT_AR@@: مساعدة المنصة</a></li><li><a href="jassim.html">@@ADVISOR_AR@@: مستشار الشركاء</a></li></ul></div>
+<div><h4>المنصة</h4><ul><li><a href="about.html">عن المنصة</a></li><li><a href="market.html">السوق الإلكتروني</a></li><li><a href="factories.html">دليل المصانع</a></li><li><a href="dashboard.html#tenders">المناقصات</a></li><li><a href="cities.html">المناطق الصناعية والحرة</a></li><li><a href="intl.html">المنصات الدولية</a></li><li><a href="reem.html">@@ASSISTANT_AR@@: مساعدة المنصة</a></li><li><a href="salem.html">@@ADVISOR_AR@@: مستشار الشركاء</a></li></ul></div>
 <div><h4>القطاعات الصناعية</h4><ul><li><a href="market.html#cat-metal">الألمنيوم والحديد والصناعات المعدنية</a></li><li><a href="market.html#cat-petro">البتروكيماويات والبلاستيك</a></li><li><a href="market.html#cat-build">مواد البناء والأسمنت</a></li><li><a href="market.html#cat-food">الأغذية والمشروبات</a></li><li><a href="market.html#cat-med">الأدوية والمستلزمات الطبية</a></li><li><a href="market.html#cat-elec">الكهرباء والتكييف والكابلات</a></li></ul></div>
-<div><h4>تواصل معنا</h4><ul><li><a href="contact.html">جلوبل بيزنس سنتر، قرية الهتمي، مبنى 36، الدور الرابع، شارع 230، منطقة 27، طريق الكورنيش، الدوحة، قطر</a></li><li>🕗 من الأحد للخميس، من 8 صباحاً حتى 4 عصراً؛ الجمعة والسبت إجازة</li><li><a href="contact.html">info@madeinqatar.qa</a></li><li dir="ltr" style="text-align:right"><a href="tel:+97444023000">+974 4402 3000</a></li><li><a href="legal.html">⚖️ المركز القانوني</a></li><li><a href="useful-links.html">📚 المراجع الرسمية ومواقع تهمك</a></li></ul></div>
-</div><div class="ftr-refs"><a href="useful-links.html" class="fr1"><span>📚</span><span><b>المراجع الرسمية ومواقع تهمك</b><small>الجهات الصناعية في قطر والخليج وأهميتها لمصنعك</small></span><em>←</em></a><a href="legal.html"><span>⚖️</span><span><b>المركز القانوني</b><small>الشروط والخصوصية والعضوية والاسترداد والشكاوى</small></span><em>←</em></a></div><div class="bottom"><span>جميع الحقوق محفوظة © 2026 لمنصة صنع في قطر</span><span><a href="legal.html#privacy">سياسة الخصوصية</a> · <a href="legal.html#terms">الشروط والأحكام</a> · <a href="legal.html">المركز القانوني</a> · <a href="dashboard.html">لوحة المصنع</a></span></div></div></footer>
+<div><h4>تواصل معنا</h4><ul><li><a href="contact.html">مبنى هايبر ماركت دبي العالمية، الدور الثاني، مكتب 24، الحيل الجنوبية، مسقط، سلطنة عُمان</a></li><li>🕗 من الأحد للخميس، من 8 صباحاً حتى 4 عصراً؛ الجمعة والسبت إجازة</li><li><a href="contact.html">info@madeinomangate.com</a></li><li dir="ltr" style="text-align:right"><a href="tel:+96897400082">+968 9740 0082</a></li><li dir="ltr" style="text-align:right"><a href="tel:+96822700399">+968 22 700 399</a></li><li><a href="https://wa.me/96897400082" rel="noopener" target="_blank">💬 واتساب <span dir="ltr">+968 9740 0082</span></a></li><li><a href="legal.html">⚖️ المركز القانوني</a></li><li><a href="useful-links.html">📚 المراجع الرسمية ومواقع تهمك</a></li></ul></div>
+</div><div class="ftr-refs"><a href="useful-links.html" class="fr1"><span>📚</span><span><b>المراجع الرسمية ومواقع تهمك</b><small>الجهات الصناعية في عُمان والخليج وأهميتها لمصنعك</small></span><em>←</em></a><a href="legal.html"><span>⚖️</span><span><b>المركز القانوني</b><small>الشروط والخصوصية والعضوية والاسترداد والشكاوى</small></span><em>←</em></a></div><div class="bottom"><span>جميع الحقوق محفوظة © 2026 لمنصة صنع في عمان</span><span><a href="legal.html#privacy">سياسة الخصوصية</a> · <a href="legal.html#terms">الشروط والأحكام</a> · <a href="legal.html">المركز القانوني</a> · <a href="dashboard.html">لوحة المصنع</a></span></div></div></footer>
 <div class="toast" id="toast" hidden></div>'''
 
 SHARED_JS = '''<script>
@@ -183,14 +184,14 @@ SHARED_JS = '''<script>
   try { if (sessionStorage.getItem("mig-bye")) { sessionStorage.removeItem("mig-bye"); document.addEventListener("DOMContentLoaded", function () { var t = document.getElementById("toast"); if (t) { t.textContent = "تم تسجيل الخروج بنجاح 👋"; t.hidden = false; setTimeout(function () { t.hidden = true; }, 3000); } }); } } catch (e) {}
   /* SEO for detail pages: keep title/description/canonical/social tags in sync with the item shown (hash routes) */
   window.MIGSEO = function (t, d, extra) { try { if (t) document.title = t; function m(sel, v) { var e = document.querySelector(sel); if (e && v) e.setAttribute("content", v); } m('meta[property="og:title"]', document.title); m('meta[name="twitter:title"]', document.title); if (d) { m('meta[name="description"]', d); m('meta[property="og:description"]', d); m('meta[name="twitter:description"]', d); } var c = document.querySelector('link[rel="canonical"]'); if (c && location.hash.length > 1) { var u = c.getAttribute("href").split("#")[0] + location.hash; c.setAttribute("href", u); m('meta[property="og:url"]', u); } if (extra) { var j = document.createElement("script"); j.type = "application/ld+json"; j.textContent = JSON.stringify(extra); document.head.appendChild(j); } } catch (e) {} };
-  setTimeout(function () { if (location.hash.length > 1 && !window.__seoDone) { var h = document.querySelector("main h1, .phero h1, h1"); var ht = h ? h.textContent.trim() : ""; MIGSEO(ht ? ht + " – منصة صنع في قطر" : document.title, ht ? ht + " – منصة صنع في قطر" : ""); } }, 900);
+  setTimeout(function () { if (location.hash.length > 1 && !window.__seoDone) { var h = document.querySelector("main h1, .phero h1, h1"); var ht = h ? h.textContent.trim() : ""; MIGSEO(ht ? ht + " – منصة صنع في عمان" : document.title, ht ? ht + " – منصة صنع في عمان" : ""); } }, 900);
   var $ = function (s) { return document.querySelector(s); };
   window.toast = typeof window.toast === "function" ? window.toast : function (m) { var t = $("#toast"); if (!t) return; t.textContent = m; t.hidden = false; clearTimeout(window.__tt); window.__tt = setTimeout(function () { t.hidden = true; }, 2600); };
   document.addEventListener("click", function (e) { var b = e.target.closest("[data-toast]"); if (b && !window.__pageToast) toast(b.getAttribute("data-toast")); });
   var now = new Date();
-  try { $("#hijri").textContent = new Intl.DateTimeFormat("ar-QA-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Qatar" }).format(now); } catch (e) {}
-  $("#greg").textContent = new Intl.DateTimeFormat("ar-QA-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Qatar" }).format(now);
-  function clk() { $("#clk").textContent = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Asia/Qatar" }).format(new Date()); }
+  try { $("#hijri").textContent = new Intl.DateTimeFormat("ar-OM-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Muscat" }).format(now); } catch (e) {}
+  $("#greg").textContent = new Intl.DateTimeFormat("ar-OM-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Muscat" }).format(now);
+  function clk() { $("#clk").textContent = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Asia/Muscat" }).format(new Date()); }
   clk(); setInterval(clk, 1000);
   var fs = 15; try { fs = +localStorage.getItem("mig-fs") || 15; } catch (e) {}
   function setFs(v) { fs = Math.max(13, Math.min(19, v)); document.body.style.fontSize = fs + "px"; try { localStorage.setItem("mig-fs", fs); } catch (e) {} }
@@ -227,7 +228,7 @@ def sbn(cls, label, badge, slides, cta_href, cta_text):
             '<div class="sbn-stage">%s<button class="sbn-nav p" type="button" aria-label="السابق">›</button><button class="sbn-nav n" type="button" aria-label="التالي">‹</button><span class="sbn-bar"><i></i></span></div>'
             '<a class="sbn-cta" href="%s">%s</a></div></section>') % (cls, label, badge, stage, cta_href, cta_text)
 
-# Partner banners: no Qatar partner yet (owner 2026-11-28: nothing of the old site is imported) — the reserved advertising space shows
+# Partner banners: no Oman partner yet (owner 2026-11-28: nothing of the old site is imported) — the reserved advertising space shows
 STRAT = sbn('strat', 'الشركاء الاستراتيجيين', '🏆 الشركاء الاستراتيجيون', [], 'register.html#strategic', 'مساحتك هنا؟ احجز باقة الشريك الاستراتيجي ←')
 PARTNER = sbn('core', 'الشركاء الأساسيين', '🤝 الشركاء الأساسيون', [], 'register.html#partner', 'انضم إلى الشركاء الأساسيين ←')
 
@@ -248,11 +249,11 @@ PAGE_GATES = {
  'leads': ('leads', 'طلبات المقاولين والاستشاريين', 'Contractor and consultant requests'),
  'lead': ('leads', 'تفاصيل الطلب', 'Request details'),
  'contractor-leads': ('leads', 'طلبات المواد من المقاولين', 'Contractor material requests'),
- 'consultant-leads': ('leads', 'طلبات الاستشاريين', 'Conjassimt requests'),
+ 'consultant-leads': ('leads', 'طلبات الاستشاريين', 'Consalemt requests'),
  'radar': ('radar', 'تقرير رادار الفرص القطاعي', 'The sector opportunity radar'),
 }
 # @@ASSISTANT_EN@@ on every page (the live call ported from Made in Egypt Gate): the captions, the holographic workspace, the call itself and
-# her standing figure — in this order (data/maryam-call.js must run before data/maryam-live.js: inside the call's shared screen it marks
+# her standing figure — in this order (data/reem-call.js must run before data/reem-live.js: inside the call's shared screen it marks
 # the page as embedded). data/call-holo.js is loaded by the call when it opens: its version is given here (bust.py versions src= only).
 import hashlib as _hl
 _CH_V = _hl.md5(open(B + 'data/call-holo.js', 'rb').read()).hexdigest()[:8] if os.path.exists(B + 'data/call-holo.js') else ''
@@ -260,26 +261,25 @@ _CH_V = _hl.md5(open(B + 'data/call-holo.js', 'rb').read()).hexdigest()[:8] if o
 _I18N_V = _hl.md5(open(B + 'data/i18n.js', 'rb').read()).hexdigest()[:8]
 _I18N_EN_V = _hl.md5(open(B + 'data/i18n-en.js', 'rb').read()).hexdigest()[:8]
 I18N_TAG = '<script>window.I18N_V="?v=%s";</script><script src="data/i18n.js?v=%s"></script>' % (_I18N_EN_V, _I18N_V)
-MARYAM_JS = ('<script>window.MIGVER_CH="?v=%s";</script>' % _CH_V if _CH_V else '') + '<script src="data/captions.js" charset="utf-8" defer></script><script src="data/holo.js" defer></script><script src="data/maryam-call.js" charset="utf-8" defer></script><script src="data/maryam-live.js" defer></script>'
+REEM_JS = ('<script>window.MIGVER_CH="?v=%s";</script>' % _CH_V if _CH_V else '') + '<script src="data/captions.js" charset="utf-8" defer></script><script src="data/holo.js" defer></script><script src="data/reem-call.js" charset="utf-8" defer></script><script src="data/reem-live.js" defer></script>'
 # Shared helpers every page script may use (ES5):
-#  MIGTODAY()  = today's date in Qatar (Asia/Qatar = UTC+3 all year, no daylight saving) as YYYY-MM-DD: deadlines and offer
-#                validity are compared with Qatar date, never with the visitor's own time zone;
+#  MIGTODAY()  = today's date in Oman (Asia/Muscat = UTC+4 all year, no daylight saving) as YYYY-MM-DD: deadlines and offer
+#                validity are compared with Oman date, never with the visitor's own time zone;
 #  MIGOPPID(i) = the URL-safe, unique id of the local tender REAL.tenders[i] for opportunity.html#<id> (lower case; letters, digits,
 #                "_" and "-"; a repeated reference gets "-2", "-3" …); MIGOPPKEY(s) turns any hash (old "#ETabc/12", percent-encoded)
 #                into the same form, so old links keep working;
 #  MIGOFFOK(o) = a retail offer (data/offers.js) is still valid today: no end date (the store's standing online price) or valid_to
-#                not before today's Qatar date. Ended offers are never listed as current.
-#  MIGOWN(u)   = true for a link to the OLD site's pages on this domain (madeinqatar.qa/factories/…, /products/…, /tenders/…, old
-#                news posts): those pages do not exist here (deploy/old_urls.py sends them on with a 301), so pages never show them
-#                as a source or as «the page on the platform's site».
-EARLY_JS = ('<script>window.MIGTODAY=function(){return new Date(Date.now()+108e5).toISOString().slice(0,10)};'
-            'window.MIGOWN=function(u){return /^https?:\\/\\/(www\\.)?madeinqatar\\.qa\\//i.test(String(u||""))};'
+#                not before today's Oman date. Ended offers are never listed as current.
+#  MIGOWN(u)   = true for a link to this platform's own domain (www.madeinomangate.com): such a link is never shown as an item's
+#                outside source (there is no old Oman site).
+EARLY_JS = ('<script>window.MIGTODAY=function(){return new Date(Date.now()+144e5).toISOString().slice(0,10)};'
+            'window.MIGOWN=function(u){return /^https?:\\/\\/(www\\.)?madeinomangate\\.com\\//i.test(String(u||""))};'
             'window.MIGOFFOK=function(o){return !!o&&(!o.valid_to||String(o.valid_to)>=MIGTODAY())};'
             'window.MIGOPPKEY=function(s){s=String(s==null?"":s);try{s=decodeURIComponent(s)}catch(e){}return s.toLowerCase().replace(/[^a-z0-9_-]+/g,"-").replace(/^-+|-+$/g,"")};'
             'window.MIGOPPID=function(i){var R=window.REAL&&REAL.tenders||[];if(!MIGOPPID.m||MIGOPPID.n!==R.length){var seen={};MIGOPPID.n=R.length;MIGOPPID.m=R.map(function(t,k){var b=t.ref?MIGOPPKEY("et"+t.ref):"";if(!b||b==="et")b="md"+(k+1);var id=b,n=2;while(seen[id])id=b+"-"+n++;seen[id]=1;return id})}return MIGOPPID.m[i]||"md"+(i+1)};</script>')
 def page(title, active, css, body, js, main=False, key=''):
     head = '<title>%s</title>\n%s%s\n<style>%s%s%s</style>\n' % (title, seo_head(key, title) if main else '', FONTS, BASE_CSS, SHARED_CSS, css)
-    html = I18N_TAG + EARLY_JS + head + '<script src="data/plan.js"></script><script src="data/guard.js" defer></script><script src="data/mig-api.js"></script><script src="data/opps.js"></script><script src="data/mig-inquiry.js"></script><script src="data/regions.js"></script><script src="data/real.js"></script><script src="data/factories.js"></script><script src="fac-paths.js"></script>' + '<div dir="rtl" lang="ar">' + header(active) + body.replace('<!--STRAT-->', STRAT).replace('<!--PARTNER-->', PARTNER) + FOOTER + '</div>' + SHARED_JS + SBN_JS + js + MARYAM_JS + '<script src="data/seo.js"></script>'
+    html = I18N_TAG + EARLY_JS + head + '<script src="data/plan.js"></script><script src="data/guard.js" defer></script><script src="data/mig-api.js"></script><script src="data/opps.js"></script><script src="data/mig-inquiry.js"></script><script src="data/regions.js"></script><script src="data/real.js"></script><script src="data/factories.js"></script><script src="fac-paths.js"></script>' + '<div dir="rtl" lang="ar">' + header(active) + body.replace('<!--STRAT-->', STRAT).replace('<!--PARTNER-->', PARTNER) + FOOTER + '</div>' + SHARED_JS + SBN_JS + js + REEM_JS + '<script src="data/seo.js"></script>'
     html = html.replace('{{LOGO_OGC}}', FAC_ICON)
     html = html.replace('@media (prefers-color-scheme: dark)', '@media not all').replace('matchMedia("(prefers-color-scheme: dark)").matches', '(document.documentElement.getAttribute("data-theme") === "dark")')
     if main:
@@ -321,7 +321,7 @@ print('directory: %s companies, %s sectors' % (N_DIR, N_SEC))
 # scripts, meta) and stops the build on a placeholder it does not know. deploy/check.py reads _counts.json and refuses a page whose
 # number next to a directory / tender / RFQ / award / project / product / news word is not one of these (or an approved figure).
 import json as _json
-COUNT_TZ = 3  # Qatar date (UTC+3): «open now» as of the build day, as the pages count it
+COUNT_TZ = 4  # Oman date (UTC+4): «open now» as of the build day, as the pages count it
 def _data(fn, var):
     for ln in open(B + 'data/' + fn, encoding='utf-8'):
         if ln.startswith(var + '='):
@@ -347,6 +347,10 @@ COUNTS = {'N_DIR': int(N_DIR), 'N_SEC': int(N_SEC), 'N_FAC': len([x for x in _da
           'N_AWARDS': len(_R.get('awards', [])), 'N_NEWS': len(_R.get('news', [])), 'N_EVENTS': len(_R.get('events', [])),
           'N_PROJ': len(_json.loads(_pj[0][len('MIG.PROJECTS_REAL = '):].strip().rstrip(';'))) if _pj else 0,
           'N_ZONES': len(_data('zones.js', 'window.MIGZONES')), 'N_VIDEOS': len(_data('videos.js', 'window.MIGVIDS'))}
+# the products of the public-source directory companies (data/factories.js main_products_ar, shown in the market with their company's
+# profile, labelled «من مصادر عامة»): N_XPROD; the market's whole catalogue (members' products + these): N_MPROD
+COUNTS['N_XPROD'] = sum(len(x.get('main_products_ar') or []) for x in _data('factories.js', 'window.MIGFAC') if x and x.get('slug'))
+COUNTS['N_MPROD'] = COUNTS['N_PROD'] + COUNTS['N_XPROD']
 for _k in ('N_DIR', 'N_PROD', 'N_TEND', 'N_RFQ'):
     COUNTS[_k + '_FLOOR'] = _floor(COUNTS[_k])
 def _fmt(n):
@@ -374,13 +378,13 @@ def _count(fn, var):
     except Exception:
         return '0'
 body = body.replace('{{N_PROD}}', _count('oldprod.js', 'window.MIGOLDP')).replace('{{N_RFQ}}', _count('oldrfq.js', 'window.MIGRFQ')).replace('{{N_DIR}}', N_DIR).replace('{{N_FAC}}', _count('factories.js', 'window.MIGFAC'))
-pages['home'] = ('منصة صنع في قطر', 'home', css, fix(body), js.replace('{{DASH}}', 'dashboard.html').replace('{{PROFILE}}', 'factories.html'))
+pages['home'] = ('منصة صنع في عمان', 'home', css, fix(body), js.replace('{{DASH}}', 'dashboard.html').replace('{{PROFILE}}', 'factories.html'))
 # market
 css, body, js = split_part(B + 'market.part.html')
-pages['market'] = ('سوق صنع في قطر', 'market', css + '\n.spr { display: block; width: 100%; aspect-ratio: 1; background-size: 1000% 1000%; background-repeat: no-repeat; }\n.th { width: 100%; min-width: 0; } .th > .spr { width: 100%; height: 100%; min-width: 64px; min-height: 64px; }', body, '<script src="data/oldprod.js"></script><script src="data/oldfac.js"></script>' + js)
+pages['market'] = ('سوق صنع في عمان', 'market', css + '\n.spr { display: block; width: 100%; aspect-ratio: 1; background-size: 1000% 1000%; background-repeat: no-repeat; }\n.th { width: 100%; min-width: 0; } .th > .spr { width: 100%; height: 100%; min-width: 64px; min-height: 64px; }', body, '<script src="data/oldprod.js"></script><script src="data/oldfac.js"></script>' + js)
 # dashboard
 css, body, js = split_part(B + 'dash.part.html')
-pages['dashboard'] = ('لوحة المصنع – صنع في قطر', 'rfq', css, body, '<script src="data/oldrfq.js"></script><script src="data/projects.js"></script>' + js)
+pages['dashboard'] = ('لوحة المصنع – صنع في عمان', 'rfq', css, body, '<script src="data/oldrfq.js"></script><script src="data/projects.js"></script>' + js)
 # factory profile
 pm = prof[prof.index('<main class="wrap" id="top">'):prof.index('<footer class="site-ftr">')]
 pj = '<script>' + re.findall(r'<script>(.*?)</script>', prof, re.S)[-1] + '</script>'
@@ -401,20 +405,20 @@ pj = pj.replace('<button class="btn btn-sm btn-line" data-toast="يفتح صفح
 _h1 = re.search(r'<h1[^>]*>(.*?)(?:<small|</h1>)', pm, re.S)
 FAC_NAME = re.sub(r'<[^>]+>', '', _h1.group(1)).strip() if _h1 else ''
 # PDET: generic product-details modal for the sample factory profile — reads the product card it was opened from
-PDET = """<style>.pdov{position:fixed;inset:0;z-index:90;background:rgba(4,25,14,.6);display:grid;place-items:center;padding:16px}.pdov .box{background:var(--surface);color:var(--fg);border-radius:18px;max-width:760px;width:100%;max-height:90vh;overflow:auto;display:grid;grid-template-columns:300px minmax(0,1fr)}.pdov .im{background:#EEF6F2 url(img/p0.jpg) center/cover;min-height:280px;border-radius:18px 0 0 18px;position:relative}.pdov .im b{position:absolute;bottom:12px;inset-inline-start:12px;background:rgba(63,10,26,.85);color:#fff;border-radius:8px;padding:2px 10px}.pdov .bd{padding:20px;display:flex;flex-direction:column;gap:10px}.pdov h2{font-size:1.25rem;font-weight:900}.pdov dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:.88rem}.pdov dt{color:var(--muted)}.pdov dd{margin:0;font-weight:700}.pdov .x{position:absolute;top:10px;inset-inline-end:10px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:1rem}.pdov .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}@media(max-width:640px){.pdov .box{grid-template-columns:1fr}.pdov .im{border-radius:18px 18px 0 0;min-height:180px}}</style><script>(function(){
+PDET = """<style>.pdov{position:fixed;inset:0;z-index:90;background:rgba(4,25,14,.6);display:grid;place-items:center;padding:16px}.pdov .box{background:var(--surface);color:var(--fg);border-radius:18px;max-width:760px;width:100%;max-height:90vh;overflow:auto;display:grid;grid-template-columns:300px minmax(0,1fr)}.pdov .im{background:#EEF6F2 url(img/p0.jpg) center/cover;min-height:280px;border-radius:18px 0 0 18px;position:relative}.pdov .im b{position:absolute;bottom:12px;inset-inline-start:12px;background:rgba(6,46,25,.85);color:#fff;border-radius:8px;padding:2px 10px}.pdov .bd{padding:20px;display:flex;flex-direction:column;gap:10px}.pdov h2{font-size:1.25rem;font-weight:900}.pdov dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:.88rem}.pdov dt{color:var(--muted)}.pdov dd{margin:0;font-weight:700}.pdov .x{position:absolute;top:10px;inset-inline-end:10px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:1rem}.pdov .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}@media(max-width:640px){.pdov .box{grid-template-columns:1fr}.pdov .im{border-radius:18px 18px 0 0;min-height:180px}}</style><script>(function(){
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-pdet]");if(!b)return;var v=b.getAttribute("data-pdet"),card=b.closest(".prod,article"),h=document.querySelector("main h1"),fac="";
 if(h){fac=(h.childNodes[0]&&h.childNodes[0].nodeType===3?h.childNodes[0].textContent:h.textContent).trim();}
 var t=card&&card.querySelector("h3")?card.querySelector("h3").textContent.trim():"منتج";var badge=card&&card.querySelector(".mm")?card.querySelector(".mm").textContent.trim():"";
 var bg="",th=card&&card.querySelector(".thumb");if(th){var cs=getComputedStyle(th).backgroundImage;if(cs&&cs!=="none")bg=cs;var im=th.querySelector("img");if(!bg&&im)bg='url("'+im.currentSrc+'")';}
 var rows="";if(card)[].forEach.call(card.querySelectorAll(".row"),function(r){var c=r.children;if(c.length>1)rows+="<dt>"+esc(c[0].textContent)+"</dt><dd"+(c[1].classList.contains("num")?' class="num" dir="ltr" style="text-align:right"':"")+">"+esc(c[1].textContent)+"</dd>";});
-var o=document.createElement("div");o.className="pdov";o.innerHTML='<div class="box" role="dialog" aria-modal="true" aria-label="'+esc(t)+'" style="position:relative"><button class="x" type="button" aria-label="إغلاق">✕</button><div class="im"'+(bg?' style="background-image:'+esc(bg)+'"':"")+'>'+(badge?'<b class="num">'+esc(badge)+'</b>':"")+'</div><div class="bd"><span class="chip chip-green" style="align-self:flex-start">✓ صنع في قطر</span><h2>'+esc(t)+'</h2><dl>'+(fac?'<dt>المصنع</dt><dd>'+esc(fac)+'</dd>':"")+rows+'<dt>الحد الأدنى للطلب</dt><dd>حسب الاتفاق مع المصنع</dd><dt>الأسواق</dt><dd>السوق المحلي ودول الخليج والتصدير</dd></dl><div class="acts"><a class="btn btn-green" href="#rfq" data-prod="'+esc(v)+'" data-close="1">طلب سعر لهذا المنتج</a><a class="btn btn-line" href="market.html">منتجات القسم في السوق</a></div><span class="ph-note">المواصفات التفصيلية والشهادات تُرفع من لوحة المصنع.</span></div></div>';
+var o=document.createElement("div");o.className="pdov";o.innerHTML='<div class="box" role="dialog" aria-modal="true" aria-label="'+esc(t)+'" style="position:relative"><button class="x" type="button" aria-label="إغلاق">✕</button><div class="im"'+(bg?' style="background-image:'+esc(bg)+'"':"")+'>'+(badge?'<b class="num">'+esc(badge)+'</b>':"")+'</div><div class="bd"><span class="chip chip-green" style="align-self:flex-start">✓ صنع في عمان</span><h2>'+esc(t)+'</h2><dl>'+(fac?'<dt>المصنع</dt><dd>'+esc(fac)+'</dd>':"")+rows+'<dt>الحد الأدنى للطلب</dt><dd>حسب الاتفاق مع المصنع</dd><dt>الأسواق</dt><dd>السوق المحلي ودول الخليج والتصدير</dd></dl><div class="acts"><a class="btn btn-green" href="#rfq" data-prod="'+esc(v)+'" data-close="1">طلب سعر لهذا المنتج</a><a class="btn btn-line" href="market.html">منتجات القسم في السوق</a></div><span class="ph-note">المواصفات التفصيلية والشهادات تُرفع من لوحة المصنع.</span></div></div>';
 document.body.appendChild(o);o.addEventListener("click",function(ev){if(ev.target===o||ev.target.closest(".x")||ev.target.closest("[data-close]")){o.remove();}});});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){var o=document.querySelector(".pdov");if(o)o.remove();}});
 })();</script>"""
 # factory.html was a sample factory profile (illustrative products, markets, photos and a request form that sent nothing): retired.
 # The URL stays as a pointer to the directory, where every member's real profile is (company.html#N).
-pages['factory'] = ('دليل المصانع – صنع في قطر', 'factories', '', '<main class="wrap" id="top" style="padding:48px 16px;min-height:40vh"><h1 style="font-size:1.3rem">ملفات المصانع في دليل المصانع</h1><p>ملف كل مصنع عضو في المنصة في <a href="factories.html">دليل المصانع</a>.</p></main>', '<script>location.replace("factories.html");</script>')
+pages['factory'] = ('دليل المصانع – صنع في عمان', 'factories', '', '<main class="wrap" id="top" style="padding:48px 16px;min-height:40vh"><h1 style="font-size:1.3rem">ملفات المصانع في دليل المصانع</h1><p>ملف كل مصنع عضو في المنصة في <a href="factories.html">دليل المصانع</a>.</p></main>', '<script>location.replace("factories.html");</script>')
 pj_fix = pj.replace('data-toast="يفتح صفحة المنتج في السوق"', '')
 # new pages
 for key, (title, active, css2, body2, js2) in PAGES.items():
@@ -465,10 +469,10 @@ for key, (title, active, css, body, js) in pages.items():
 _404 = ('<main class="wrap" id="top" style="padding:56px 16px 72px;min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center">'
         '<b class="num" style="font-size:clamp(3.4rem,9vw,5.5rem);line-height:1;color:var(--green);font-weight:800">404</b>'
         '<h1 style="font-size:clamp(1.3rem,3.2vw,1.8rem);font-weight:800">الصفحة غير موجودة</h1>'
-        '<p class="muted" style="max-width:34em">الرابط الذي فتحته غير موجود في منصة صنع في قطر، أو نُقل إلى عنوان جديد.</p>'
+        '<p class="muted" style="max-width:34em">الرابط الذي فتحته غير موجود في منصة صنع في عمان، أو نُقل إلى عنوان جديد.</p>'
         '<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px">'
         '<a class="btn btn-green" href="home.html">🏠 الصفحة الرئيسية</a><a class="btn btn-line" href="factories.html">🏭 دليل المصانع</a><a class="btn btn-line" href="market.html">🛒 المنتجات</a><a class="btn btn-line" href="contact.html">✉ اتصل بنا</a></div></main>')
-_html = page('الصفحة غير موجودة – صنع في قطر', '', '', _404, '', main=False, key='404')
+_html = page('الصفحة غير موجودة – صنع في عمان', '', '', _404, '', main=False, key='404')
 open(OUT + '404.html', 'w').write(_html.replace('<head>', '<head><base href="/">', 1))
 build_profiles(OUT)
 seo_files(OUT, [k for k in pages.keys() if k != 'factory'])

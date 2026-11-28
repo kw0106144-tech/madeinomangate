@@ -16,12 +16,10 @@ cp -RL "$TMP/site" "$OUT"
 rm -f "$OUT"/data/*.py "$OUT"/data/*.md 2>/dev/null || true
 # the translation sources of the import scripts (tools/gen_*): no page loads them
 rm -f "$OUT"/data/i18n-old.json "$OUT"/data/i18n-real.json "$OUT"/data/i18n-news.json
-# the old site's URLs: one 301 each (_redirects + data/legacy-urls.json for functions/_middleware.js)
-python3 "$ROOT/deploy/old_urls.py" "$OUT"
-mv "$OUT/_legacy.json" "$OUT/data/legacy-urls.json"
+# there is no old Oman site: no old URL is redirected (no _redirects, no legacy map)
 
 # Headers. The temporary *.pages.dev address must never be indexed by search engines
-# (until the owner points madeinqatar.qa at the project the old site stays live there); the security headers apply everywhere.
+# (until the owner points www.madeinomangate.com at the project); the security headers apply everywhere.
 cat > "$OUT/_headers" <<'H'
 https://:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
@@ -71,12 +69,12 @@ PY
 
 # Members only (owner decision 2026-11-28): the public data files keep each tender's, RFQ's, award's, project's and procurement news
 # item's teaser only; the details go to functions/_gen/opps.js (bundled into the Functions, never a file on the site), served by
-# /api/opps to a member whose plan includes them (functions/_lib/opps.js). Maryam's search index holds the details too, so it is
+# /api/opps to a member whose plan includes them (functions/_lib/opps.js). Reem's search index holds the details too, so it is
 # written there as well, never under data/ (functions/_lib/lookup.js gives a visitor the teaser only). Both read the repository's
 # full data/*.js (tools/daily_media/merge.py writes them as before).
 node "$ROOT/tools/opps_split.mjs" "$OUT" "$ROOT/functions/_gen"
-node "$ROOT/tools/build_index.mjs" "$ROOT/functions/_gen/maryam-index.js"
-rm -f "$OUT/data/maryam-index.json"
+node "$ROOT/tools/build_index.mjs" "$ROOT/functions/_gen/reem-index.js"
+rm -f "$OUT/data/reem-index.json"
 
 # the assistants' names (config/assistants.mjs) into the pages, the data files and the Functions' generated data
 python3 "$ROOT/deploy/names.py" "$OUT" "$ROOT/functions/_gen"
@@ -84,6 +82,6 @@ python3 "$ROOT/deploy/names.py" "$OUT" "$ROOT/functions/_gen"
 # a changed script or stylesheet reaches visitors at once
 python3 "$ROOT/deploy/bust.py" "$OUT"
 
-python3 "$ROOT/deploy/check.py" "$OUT"
+python3 "$ROOT/deploy/check.py" "$OUT" "$ROOT/functions/_gen"
 # the computed counts were for the check only
 rm -f "$OUT/_counts.json"

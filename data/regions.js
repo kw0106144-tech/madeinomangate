@@ -1,16 +1,20 @@
-/* The 8 municipalities of Qatar (since 2014/2015: Doha, Al Rayyan, Al Wakrah, Al Khor and Al Thakhira, Al Shamal, Umm Salal, Al Daayen,
-   Al Shahaniya), shared by every page for the geographic split. code, name, short profile, places in it (used to map any city text to
-   its municipality; the places were checked on OpenStreetMap, 2026-11-28). */
+/* The 11 governorates of the Sultanate of Oman (Muscat, Dhofar, Musandam, Al Buraimi, Ad Dakhiliyah, North and South Al Batinah,
+   South and North Ash Sharqiyah, Ad Dhahirah, Al Wusta; seats and wilayats: fm.gov.om «Oman by region»), shared by every page for
+   the geographic split. code, name, short profile, places in it (wilayats and industrial cities, used to map any city text to its
+   governorate; checked on OpenStreetMap, 2026-11-28). */
 (function () {
   var L = [
-    ["DOH", "الدوحة", "العاصمة ومركز الأعمال والخدمات، وفيها المقار الرئيسية للشركات والجهات الحكومية ومطار حمد الدولي.", ["الدوحة", "الدوحه", "Doha", "الخليج الغربي", "West Bay", "مشيرب", "Msheireb", "السد", "Al Sadd", "مطار حمد", "Hamad International Airport", "Industrial Area", "المنطقة الصناعية بالدوحة"]],
-    ["RAY", "الريان", "ثانية البلديات من حيث عدد السكان غرب الدوحة، وتضم المدينة التعليمية وواحة العلوم والتكنولوجيا والمنطقة الصناعية الجديدة.", ["الريان", "Rayyan", "المدينة التعليمية", "Education City", "واحة العلوم", "QSTP", "معيذر", "Muaither", "المنطقة الصناعية الجديدة", "New Industrial Area"]],
-    ["WAK", "الوكرة", "قاعدة الصناعات الثقيلة والموانئ جنوب الدوحة: مدينة مسيعيد الصناعية وميناء حمد والمنطقتان الحرتان رأس بوفنطاس وأم الحول ومناطق «مناطق» اللوجستية.", ["الوكرة", "الوكره", "Wakrah", "Wakra", "مسيعيد", "Mesaieed", "ميناء حمد", "Hamad Port", "أم الحول", "Umm Alhoul", "رأس بوفنطاس", "Ras Bufontas", "الوكير", "Wukair", "بركة العوامر", "Birkat Al Awamer", "بوصلبة", "Bu Sulba", "أبا الصليل", "Aba Saleel"]],
-    ["KHO", "الخور والذخيرة", "الساحل الشمالي الشرقي، وفيها مدينة رأس لفان الصناعية، مركز إنتاج الغاز الطبيعي المسال وتصديره.", ["الخور", "Al Khor", "الذخيرة", "Thakhira", "رأس لفان", "راس لفان", "Ras Laffan"]],
-    ["SHA", "الشمال", "أقصى شمال البلاد، ومركزها مدينة الشمال.", ["الشمال", "Al Shamal", "Madinat ash Shamal", "مدينة الشمال", "الرويس", "Al Ruwais"]],
-    ["USL", "أم صلال", "شمال الدوحة، وتضم المناطق اللوجستية في جري السمر وأم شهرين وبو فسيلة.", ["أم صلال", "ام صلال", "Umm Salal", "جري السمر", "Jery Al Samur", "أم شهرين", "Umm Shaharaine", "بو فسيلة", "Bu Fesseela"]],
-    ["DAA", "الضعاين", "شمال الدوحة على الساحل الشرقي، وتضم مدينة لوسيل.", ["الضعاين", "Daayen", "لوسيل", "Lusail", "أم قرن", "Umm Qarn", "سميسمة", "Simaisma"]],
-    ["SHH", "الشحانية", "أكبر البلديات مساحة غرب البلاد، وتضم منطقة امتياز دخان وأم باب.", ["الشحانية", "Shahaniya", "دخان", "Dukhan", "أم باب", "Umm Bab"]]
+    ["MCT", "مسقط", "العاصمة ومركز الأعمال والخدمات، وفيها مدينة الرسيل الصناعية وواحة المعرفة مسقط ومطار مسقط الدولي.", ["مسقط", "Muscat", "مطرح", "Muttrah", "Mutrah", "بوشر", "Bawshar", "Bausher", "السيب", "Seeb", "العامرات", "Amerat", "قريات", "Quriyat", "الرسيل", "Rusayl", "Rusail", "الوادي الكبير", "Wadi Al Kabir", "Wadi Kabir", "روي", "Ruwi", "غلا", "Ghala", "الخوير", "Khuwair", "الحيل", "Al Hail", "الموالح", "Mawaleh", "المعبيلة", "Mabela", "Maabela", "القرم", "Qurum", "الغبرة", "Ghubrah", "واحة المعرفة", "Knowledge Oasis"]],
+    ["DHO", "ظفار", "أقصى جنوب السلطنة ومركزها صلالة، وفيها ميناء صلالة والمنطقة الحرة بصلالة ومدينة ريسوت الصناعية والمنطقة الحرة بالمزيونة.", ["ظفار", "Dhofar", "صلالة", "Salalah", "طاقة", "Taqah", "مرباط", "Mirbat", "Murbat", "رخيوت", "Rakhyut", "ثمريت", "Thumrait", "ضلكوت", "Dhalkut", "المزيونة", "Mazunah", "Mazyunah", "Mazyona", "مقشن", "Muqshin", "شليم", "Shalim", "Shaleem", "سدح", "Sadah", "ريسوت", "Raysut", "Raysoot"]],
+    ["MUS", "مسندم", "شبه جزيرة مطلة على مضيق هرمز تفصلها أراضي دولة الإمارات عن بقية السلطنة، ومركزها خصب.", ["مسندم", "Musandam", "خصب", "Khasab", "دبا", "Dibba", "Diba", "بخا", "Bukha", "مدحاء", "Madha", "محاس", "Mahas"]],
+    ["BUR", "البريمي", "على الحدود مع دولة الإمارات، وفيها مدينة البريمي الصناعية.", ["البريمي", "Buraimi", "Buraymi", "محضة", "Mahdah", "Mahda", "السنينة", "Sunaynah"]],
+    ["DAK", "الداخلية", "قلب عُمان الداخلي ومركزها نزوى، وفيها مدينتا نزوى وسمائل الصناعيتان.", ["الداخلية", "Dakhiliyah", "Dakhiliya", "Dakhliya", "نزوى", "Nizwa", "بهلاء", "Bahla", "الحمراء", "Al Hamra", "إزكي", "ازكي", "Izki", "سمائل", "Samail", "Sumail", "Semail", "بدبد", "Bidbid", "الجبل الأخضر", "Jabal Akhdar"]],
+    ["BTN", "شمال الباطنة", "مركزها صحار، وفيها ميناء صحار والمنطقة الحرة بصحار ومدينتا صحار والسويق الصناعيتان.", ["شمال الباطنة", "North Batinah", "Batinah North", "صحار", "Sohar", "Suhar", "شناص", "Shinas", "لوى", "Liwa", "صحم", "Saham", "الخابورة", "Khaburah", "Khabourah", "السويق", "Suwaiq", "Suwayq"]],
+    ["BTS", "جنوب الباطنة", "مركزها الرستاق، وفيها مدينة خزائن الاقتصادية في ولاية بركاء.", ["جنوب الباطنة", "South Batinah", "Batinah South", "الرستاق", "Rustaq", "Rustaq", "العوابي", "Awabi", "نخل", "Nakhal", "وادي المعاول", "Wadi Al Maawil", "بركاء", "Barka", "Barkaa", "المصنعة", "Musannah", "Al Musanaa", "خزائن", "Khazaen"]],
+    ["SHS", "جنوب الشرقية", "مركزها صور، وفيها مدينة صور الصناعية ومصانع الغاز الطبيعي المسال والأسمدة.", ["جنوب الشرقية", "South Sharqiyah", "Sharqiyah South", "صور", "Sur Industrial", "Sur,", "الكامل والوافي", "Al Kamil", "جعلان بني بو حسن", "جعلان بني بو علي", "Jaalan", "Jalan Bani", "مصيرة", "Masirah"]],
+    ["SHN", "شمال الشرقية", "مركزها إبراء، وفيها مدينة المضيبي الصناعية.", ["شمال الشرقية", "North Sharqiyah", "Sharqiyah North", "إبراء", "ابراء", "Ibra", "المضيبي", "Mudhaibi", "Mudaybi", "بدية", "Bidiyah", "Bidiya", "القابل", "Al Qabil", "وادي بني خالد", "Wadi Bani Khalid", "دماء والطائيين", "Dima"]],
+    ["DHA", "الظاهرة", "مركزها عبري، وفيها مدينة عبري الصناعية قرب حقول النفط والغاز.", ["الظاهرة", "Dhahirah", "Dhahira", "Dhahirah", "عبري", "Ibri", "ينقل", "Yanqul", "ضنك", "Dhank"]],
+    ["WUS", "الوسطى", "مركزها هيماء، وفيها المنطقة الاقتصادية الخاصة بالدقم وميناء الدقم.", ["الوسطى", "Wusta", "هيماء", "Haima", "Haimaa", "محوت", "Mahout", "الدقم", "Duqm", "الجازر", "Al Jazir"]]
   ];
   var BY = {}; L.forEach(function (r) { BY[r[0]] = r; });
   function of(t) {
@@ -20,12 +24,12 @@
     for (i = 0; i < L.length; i++) { for (var j = 0; j < L[i][3].length; j++) if (t.indexOf(L[i][3][j]) > -1) return L[i][0]; }
     return "";
   }
-  /* the municipality of a seller from its address (or its name, e.g. «… – الوكرة»); unknown stays unknown ("") — never guessed */
+  /* the governorate of a seller from its address (or its name, e.g. «… – صحار»); unknown stays unknown ("") — never guessed */
   function seller(name, city) {
     return of(city) || of(name) || "";
   }
-  function opts(sel, all) { return '<option value="">' + (all || "كل البلديات") + '</option>' + L.map(function (r) { return '<option value="' + r[0] + '"' + (r[0] === sel ? " selected" : "") + '>' + r[1] + '</option>'; }).join(""); }
-  var IMG = {"DOH": ["img/rg-DOH.jpg", ""], "RAY": ["img/rg-RAY.jpg", ""], "WAK": ["img/rg-WAK.jpg", ""], "KHO": ["img/rg-KHO.jpg", ""], "SHA": ["img/rg-SHA.jpg", ""], "USL": ["img/rg-USL.jpg", ""], "DAA": ["img/rg-DAA.jpg", ""], "SHH": ["img/rg-SHH.jpg", ""]};
+  function opts(sel, all) { return '<option value="">' + (all || "كل المحافظات") + '</option>' + L.map(function (r) { return '<option value="' + r[0] + '"' + (r[0] === sel ? " selected" : "") + '>' + r[1] + '</option>'; }).join(""); }
+  var IMG = {"MCT": ["img/rg-MCT.jpg", ""], "DHO": ["img/rg-DHO.jpg", ""], "MUS": ["img/rg-MUS.jpg", ""], "BUR": ["img/rg-BUR.jpg", ""], "DAK": ["img/rg-DAK.jpg", ""], "BTN": ["img/rg-BTN.jpg", ""], "BTS": ["img/rg-BTS.jpg", ""], "SHS": ["img/rg-SHS.jpg", ""], "SHN": ["img/rg-SHN.jpg", ""], "DHA": ["img/rg-DHA.jpg", ""], "WUS": ["img/rg-WUS.jpg", ""]};
   window.MIGREG = {
     list: L, by: BY, of: of, seller: seller, opts: opts,
     img: function (c) { return (IMG[c] || ["img/hero.jpg", ""])[0]; }, credit: function (c) { return (IMG[c] || ["", ""])[1]; },

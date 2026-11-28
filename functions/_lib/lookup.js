@@ -1,9 +1,9 @@
-// Maryam's (and Jassim's) search over the platform's data (functions/_gen/maryam-index.js, built by tools/build_index.mjs; never a
+// Reem's (and Salem's) search over the platform's data (functions/_gen/reem-index.js, built by tools/build_index.mjs; never a
 // public file). Members only (owner decision 2026-11-28): tenders, RFQs, projects (with their news) and the procurement news are given
-// to a caller that is NOT a signed-in member with the plan as their TEASER only (title, sector, municipality / country, dates, status) —
+// to a caller that is NOT a signed-in member with the plan as their TEASER only (title, sector, governorate / country, dates, status) —
 // searched on those fields only — with `members_only` = the hint the persona reads to invite registration. The full records
 // (buyer, official link, RFQ details and quantity, project owner and materials) go to a member whose plan includes them
-// (opts.full: functions/api/[[path]].js with the member's own Bearer, Jassim's member tool /api/jassim/lookup, the daily report).
+// (opts.full: functions/api/[[path]].js with the member's own Bearer, Salem's member tool /api/salem/lookup, the daily report).
 import { norm, tokens } from "./text.js";
 import { MEMBERS_ONLY_HINT, REGISTER } from "./opps.js";
 import { webOpps, asIndexRows, companyKey } from "./webopps.js";
@@ -12,12 +12,12 @@ import { wnorm } from "./webclassify.js";
 let CACHE = null, CACHE_AT = 0, MOD;
 export function setIndex(idx) { MOD = idx || null; CACHE = null; }
 async function index(env, origin) {
-  if (MOD === undefined) { try { MOD = (await import("../_gen/maryam-index.js")).default || null; } catch (e) { MOD = null; } }
+  if (MOD === undefined) { try { MOD = (await import("../_gen/reem-index.js")).default || null; } catch (e) { MOD = null; } }
   if (MOD) return MOD;
   /* no build module (tests, a local run without a build): the test's env.ASSETS answers */
   if (CACHE && Date.now() - CACHE_AT < 10 * 60e3) return CACHE;
   if (!env || !env.ASSETS) throw new Error("index missing");
-  const r = await env.ASSETS.fetch(new Request(origin + "/data/maryam-index.json"));
+  const r = await env.ASSETS.fetch(new Request(origin + "/data/reem-index.json"));
   if (!r.ok) throw new Error("index " + r.status);
   CACHE = await r.json(); CACHE_AT = Date.now();
   return CACHE;
@@ -33,14 +33,14 @@ const FIELDS = {
   buyers: ["name", "sector", "place", "about"],
 };
 /* what a visitor's search may match: the teaser fields only (a locked field never decides whether an item is found) */
-const TEASER_FIELDS = { tenders: ["title", "sector", "place", "country"], rfqs: ["title", "sector", "municipality"], projects: ["name", "place", "type"], buyers: ["sector", "place"] };
+const TEASER_FIELDS = { tenders: ["title", "sector", "place", "country"], rfqs: ["title", "sector", "governorate"], projects: ["name", "place", "type"], buyers: ["sector", "place"] };
 export const LOCKED_SECTIONS = Object.freeze(["tenders", "rfqs", "projects", "buyers"]);
 /* the sections the opportunities found outside are merged into (webopps.js): buyers exist only there; web news is members only */
 const WEB_SECTIONS = Object.freeze(["tenders", "rfqs", "projects", "news", "buyers"]);
 const PROCUREMENT = "مشتريات";
 const ALIAS = { companies: "factories", suppliers: "factories", tender: "tenders", rfq: "rfqs", project: "projects", zone: "zones", cities: "zones", product: "products",
   buyer: "buyers", customers: "buyers", clients: "buyers" };
-const MARKETS = { qa: ["qa", ""], qatar: ["qa", ""], local: ["qa", ""], gcc: ["gcc", "gulf"], gulf: ["gcc", "gulf"], africa: ["africa"], asia: ["asia"], europe: ["europe", "eu"], intl: null, all: null };
+const MARKETS = { om: ["om", ""], oman: ["om", ""], local: ["om", ""], gcc: ["gcc", "gulf"], gulf: ["gcc", "gulf"], africa: ["africa"], asia: ["asia"], europe: ["europe", "eu"], intl: null, all: null };
 const LABEL = { factories: "شركة", products: "منتج", tenders: "مناقصة", rfqs: "طلب عرض سعر", projects: "مشروع", news: "خبر", zones: "منطقة صناعية", buyers: "شركة ممكن تصير عميل" };
 const STATUS_AR = { open: "مفتوحة", closing_soon: "قربت تقفل", closed: "مقفولة", unknown: "الموعد غير منشور" };
 
@@ -54,7 +54,7 @@ export async function lookup(env, origin, body, opts) {
   /* the opportunities the assistants found outside and published (webopps.js, D1 web_opps): merged at request time, same gating */
   const web = WEB_SECTIONS.includes(section) ? asIndexRows(await webOpps(env), section) : [];
   const rows = web.length ? (idx[section] || []).concat(web) : idx[section] || [];
-  const toks = tokens(q), place = norm(body.municipality || body.place || "");
+  const toks = tokens(q), place = norm(body.governorate || body.place || "");
   const limit = Math.min(10, Math.max(1, parseInt(body.limit, 10) || 6)), page = Math.max(1, parseInt(body.page, 10) || 1);
   const mk = MARKETS[String(body.market || "").toLowerCase()];
   const withClosed = body.include_closed === true || body.include_closed === "true";
@@ -69,7 +69,7 @@ export async function lookup(env, origin, body, opts) {
       for (const t of toks) { if (title.includes(t)) sc += 3; else if (hay.includes(t)) sc += 1; }
       if (!sc) continue;
     } else sc = 1;
-    if (place) { if (norm(!full && section === "rfqs" ? r.municipality : r.place).includes(place) || norm(r.country).includes(place)) sc += 2; else if (toks.length) sc -= 1; else continue; }
+    if (place) { if (norm(!full && section === "rfqs" ? r.governorate : r.place).includes(place) || norm(r.country).includes(place)) sc += 2; else if (toks.length) sc -= 1; else continue; }
     if (r.status === "open" || r.status === "closing_soon") sc += 0.5;
     scored.push([sc, r]);
   }
@@ -81,7 +81,7 @@ export async function lookup(env, origin, body, opts) {
     : "خلني أدوّر لك على هذا أوسع، لحظة."; // never «ما لقيت» (owner 2026-11-28): the persona searches outside in the same reply (search_outside)
   const locked = !full && (LOCKED_SECTIONS.includes(section) || (section === "news" && pick.some(x => x.members_only)));
   if (!n) return { ok: true, section, total: 0, page, has_more: false, text: lang === "en" ? "Let me search wider for this, one moment." : text, results: [], search_outside: true,
-    hint: "Nothing in the platform's own data for these words yet. In this SAME reply call maryam_web_hunt (a seller's product: tenders, RFQs, buyers, new projects) or maryam_web_search (a company, a price, a regulation, news) and answer with what it finds, like a search assistant. Never say «ما لقيت», «ما في», «مب موجود» or \"not found\". The opportunities it finds with an official page are added to the platform by themselves: say the platform has their details.",
+    hint: "Nothing in the platform's own data for these words yet. In this SAME reply call reem_web_hunt (a seller's product: tenders, RFQs, buyers, new projects) or reem_web_search (a company, a price, a regulation, news) and answer with what it finds, like a search assistant. Never say «ما لقيت», «ما في», «مب موجود» or \"not found\". The opportunities it finds with an official page are added to the platform by themselves: say the platform has their details.",
     note: "Platform data. Never read links aloud, never name a source." };
   return { ok: true, section, total: n, page, has_more: from + limit < n,
     text: locked && n ? text + (lang === "en" ? " The details are for members." : " التفاصيل للأعضاء المشتركين.") : text, results: pick,
@@ -98,7 +98,7 @@ function shape(section, r, full) {
     : { title: r.title, place: r.place || r.country, sector: r.sector, deadline: r.deadline || "", status: STATUS_AR[r.status] || "", members_only: true });
   else if (section === "rfqs") Object.assign(o, full
     ? { title: r.title, about: r.about, place: r.place, quantity: r.qty, deadline: r.deadline || "", status: STATUS_AR[r.status] || "" }
-    : { title: r.title, place: r.municipality || "", sector: r.sector || "", deadline: r.deadline || "", status: STATUS_AR[r.status] || "", members_only: true });
+    : { title: r.title, place: r.governorate || "", sector: r.sector || "", deadline: r.deadline || "", status: STATUS_AR[r.status] || "", members_only: true });
   else if (section === "projects") Object.assign(o, full
     ? { name: r.name, place: r.place, type: r.type, owner: r.owner, materials: r.materials }
     : { name: r.name, place: r.place, type: r.type, members_only: true });

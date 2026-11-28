@@ -4,7 +4,7 @@ PLANS_CSS = '''
 .plan { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px 18px; display: flex; flex-direction: column; gap: 10px; transition: transform .25s ease, box-shadow .25s ease; }
 .plan:hover { transform: translateY(-6px); box-shadow: 0 22px 40px -24px rgba(0,0,0,.45); }
 .plan.pop { border: 2px solid var(--gold); }
-.plan.top { background: linear-gradient(180deg, #5E0F27, #3F0A1A); color: #fff; border-color: var(--gold); }
+.plan.top { background: linear-gradient(180deg, #005A2B, #003D1D); color: #fff; border-color: var(--gold); }
 .plan.top .muted, .plan.top .for { color: rgba(255,255,255,.75) !important; }
 .plan .no { font-size: .8rem; font-weight: 800; color: var(--gold-deep); }
 .plan.top .no { color: var(--gold); }
@@ -45,13 +45,13 @@ _PCFG = _pj.load(open(_po.path.join(B, 'config', 'plans.json'), encoding='utf-8'
 _PLANS_JSON = _pj.dumps([[p['key'], p['ar'], '{:,}'.format(p['fee']), p['for_ar'], p['scope_ar'], p['products_ar'], p['inherits_ar'], p['features_ar'], p['not_ar'], ''] for p in _PCFG['plans'] if p['key'] != 'profile'], ensure_ascii=False)
 PLANS_JS = r'''
 var PLANS = ''' + _PLANS_JSON + r''';
-var PROFILE_ONLY = ["profile", "تسجيل بيانات الشركة فقط", "4,000"];
+var PROFILE_ONLY = ["profile", "تسجيل بيانات الشركة فقط", "400"];
 function plansHTML(pick) {
-  return PLANS.map(function (p, i) { var top = p[0] === "strategic", pop = p[0] === "partner"; return '<div class="plan cin' + (pop ? " pop" : "") + (top ? " top" : "") + '" style="animation-delay:' + i * 90 + 'ms">' + (pop ? '<span class="badge2">الأكثر طلباً للشركات الكبرى</span>' : top ? '<span class="badge2">شريك الاتحاد</span>' : '') + '<span class="no">0' + (i + 1) + '</span><h3>' + p[1] + '</h3><span class="for">' + p[3] + '</span><div class="pr"><b class="num">' + p[2] + '</b><span>ريال قطري سنوياً</span></div><div class="scope">' + p[4].map(function (s) { return "<span>" + s + "</span>"; }).join("") + '<span>📦 ' + p[5] + '</span></div><ul>' + (p[6] ? '<li class="inh">' + p[6] + '</li>' : '') + p[7].map(function (f) { return "<li>" + f + "</li>"; }).join("") + p[8].map(function (f) { return '<li class="x">' + f + "</li>"; }).join("") + '</ul>' + (p[9] ? '<span class="val">💡 ' + p[9] + '</span>' : '') + (pick ? '<button type="button" class="btn ' + (pop || top ? "btn-gold" : "btn-green") + '" data-plan="' + p[0] + '">✍️ سجّل الآن</button>' : '<a class="btn ' + (pop || top ? "btn-gold" : "btn-green") + '" href="register.html#' + p[0] + '">✍️ سجّل الآن</a>') + '</div>'; }).join("");
+  return PLANS.map(function (p, i) { var top = p[0] === "strategic", pop = p[0] === "partner"; return '<div class="plan cin' + (pop ? " pop" : "") + (top ? " top" : "") + '" style="animation-delay:' + i * 90 + 'ms">' + (pop ? '<span class="badge2">الأكثر طلباً للشركات الكبرى</span>' : top ? '<span class="badge2">شريك الاتحاد</span>' : '') + '<span class="no">0' + (i + 1) + '</span><h3>' + p[1] + '</h3><span class="for">' + p[3] + '</span><div class="pr"><b class="num">' + p[2] + '</b><span>ريال عماني سنوياً</span></div><div class="scope">' + p[4].map(function (s) { return "<span>" + s + "</span>"; }).join("") + '<span>📦 ' + p[5] + '</span></div><ul>' + (p[6] ? '<li class="inh">' + p[6] + '</li>' : '') + p[7].map(function (f) { return "<li>" + f + "</li>"; }).join("") + p[8].map(function (f) { return '<li class="x">' + f + "</li>"; }).join("") + '</ul>' + (p[9] ? '<span class="val">💡 ' + p[9] + '</span>' : '') + (pick ? '<button type="button" class="btn ' + (pop || top ? "btn-gold" : "btn-green") + '" data-plan="' + p[0] + '">✍️ سجّل الآن</button>' : '<a class="btn ' + (pop || top ? "btn-gold" : "btn-green") + '" href="register.html#' + p[0] + '">✍️ سجّل الآن</a>') + '</div>'; }).join("");
 }
 '''
 
-PAGES['register'] = ('التسجيل والباقات – صنع في قطر', 'register', COMMON_CSS + PLANS_CSS + '''
+PAGES['register'] = ('التسجيل والباقات – صنع في عمان', 'register', COMMON_CSS + PLANS_CSS + '''
 .wiz { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px; align-items: start; }
 .steps3 { list-style: none; margin: 0; padding: 14px; display: flex; flex-direction: column; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 84px); }
 .steps3 li { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 10px; color: var(--muted); font-weight: 700; font-size: .88rem; }
@@ -105,7 +105,7 @@ PAGES['register'] = ('التسجيل والباقات – صنع في قطر', '
   <section id="plans" style="scroll-margin-top:90px">
     <div class="sh" style="margin-bottom:20px;display:flex;flex-direction:column;gap:6px"><span style="color:var(--gold-deep);font-weight:700;font-size:.85rem">باقات التسجيل السنوي</span><h2 style="font-size:clamp(1.5rem,3vw,2rem);font-weight:800">اختر الباقة المناسبة لحجم منشأتك وأسواقك</h2><p class="muted">مدة التسجيل عام واحد من تاريخ التفعيل. المناقصات وطلبات الأسعار والشركات الفائزة والمشاريع من الباقة الأساسية، وفرص أفريقيا وآسيا وأوروبا من الباقة المميزة، ومستشار الأعمال «@@ADVISOR_AR@@» في باقتي الشريك الأساسي والشريك الاستراتيجي.</p></div>
     <div class="plans" id="plansGrid"></div>
-    <div class="profileonly"><div><span class="no" style="color:var(--gold-deep);font-weight:800;font-size:.8rem">05</span><h3 style="font-size:1.1rem;font-weight:800">تسجيل بيانات الشركة فقط · Company Profile Only</h3><p class="muted" style="font-size:.88rem">بروفايل للشركة فقط: ظهور الشركة في الدليل وفي نتائج البحث (الاسم والشعار ونبذة تعريفية وبيانات التواصل الرسمية)، بدون منتجات أو مناقصات.</p></div><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><b class="p num">4,000 <small style="font-size:.85rem" class="muted">ريال قطري سنوياً</small></b><button class="btn btn-line" type="button" data-plan="profile">✍️ سجّل الآن</button></div></div>
+    <div class="profileonly"><div><span class="no" style="color:var(--gold-deep);font-weight:800;font-size:.8rem">05</span><h3 style="font-size:1.1rem;font-weight:800">تسجيل بيانات الشركة فقط · Company Profile Only</h3><p class="muted" style="font-size:.88rem">بروفايل للشركة فقط: ظهور الشركة في الدليل وفي نتائج البحث (الاسم والشعار ونبذة تعريفية وبيانات التواصل الرسمية)، بدون منتجات أو مناقصات.</p></div><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><b class="p num">400 <small style="font-size:.85rem" class="muted">ريال عماني سنوياً</small></b><button class="btn btn-line" type="button" data-plan="profile">✍️ سجّل الآن</button></div></div>
   </section>
 
   <section class="wiz" id="form" style="scroll-margin-top:90px">
@@ -119,14 +119,14 @@ PAGES['register'] = ('التسجيل والباقات – صنع في قطر', '
       <div class="stp" data-s="1"><div class="fgrid2">
         <label class="f2">اسم الشركة · Company Name *<input id="r-name" required></label>
         <label class="f2">اسم المدير · Manager Name *<input id="r-mgr" required></label>
-        <label class="f2">رقم الهاتف · Tel No. *<input id="r-tel" required dir="ltr" inputmode="tel" placeholder="+974 4XXX XXXX"></label>
+        <label class="f2">رقم الهاتف · Tel No. *<input id="r-tel" required dir="ltr" inputmode="tel" placeholder="+968 4XXX XXXX"></label>
         <label class="f2">ص.ب · P.O.Box<input id="r-pob" dir="ltr" inputmode="numeric"></label>
-        <label class="f2">البلدية · Municipality *<select id="r-emi" required><option value="">اختر البلدية</option><option value="DOH">الدوحة · Doha</option><option value="RAY">الريان · Al Rayyan</option><option value="WAK">الوكرة · Al Wakrah</option><option value="KHO">الخور والذخيرة · Al Khor and Al Thakhira</option><option value="SHA">الشمال · Al Shamal</option><option value="USL">أم صلال · Umm Salal</option><option value="DAA">الضعاين · Al Daayen</option><option value="SHH">الشحانية · Al Shahaniya</option></select></label>
+        <label class="f2">المحافظة · Governorate *<select id="r-emi" required><option value="">اختر المحافظة</option><option value="MCT">مسقط · Muscat</option><option value="DHO">ظفار · Dhofar</option><option value="MUS">مسندم · Musandam</option><option value="BUR">البريمي · Al Buraimi</option><option value="DAK">الداخلية · Ad Dakhiliyah</option><option value="BTN">شمال الباطنة · North Al Batinah</option><option value="BTS">جنوب الباطنة · South Al Batinah</option><option value="SHS">جنوب الشرقية · South Ash Sharqiyah</option><option value="SHN">شمال الشرقية · North Ash Sharqiyah</option><option value="DHA">الظاهرة · Ad Dhahirah</option><option value="WUS">الوسطى · Al Wusta</option></select></label>
         <label class="f2">العنوان · Address *<input id="r-addr" required placeholder="المنطقة الصناعية / الحرة، الشارع، المبنى"></label>
         <label class="f2">رقم السجل التجاري · CR No. *<input id="r-cr" required></label>
         <label class="f2">الرخصة الصناعية · Industrial Licence<input id="r-lic"></label>
         <label class="f2">الرقم الضريبي (إن وجد) · Tax ID<input id="r-vat" inputmode="numeric"></label>
-        <label class="f2">الموقع الإلكتروني · Website<input id="r-web" dir="ltr" placeholder="www.company.qa"></label>
+        <label class="f2">الموقع الإلكتروني · Website<input id="r-web" dir="ltr" placeholder="www.company.om"></label>
         <label class="f2 full">البريد الإلكتروني · E-mail * <small class="muted">(تصله الفاتورة وبيانات الحساب)</small><input id="r-mail" type="email" required dir="ltr" placeholder="info@company.qa"></label>
       </div></div>
 
@@ -147,7 +147,7 @@ PAGES['register'] = ('التسجيل والباقات – صنع في قطر', '
 
       <div class="stp" data-s="4"><div class="fgrid2">
         <label class="f2">مسؤول التسجيل – الاسم · Reg Officer Name *<input id="o-name" required></label>
-        <label class="f2">متحرك · Mobile No *<input id="o-mob" required dir="ltr" inputmode="tel" placeholder="+974 XXXX XXXX"></label>
+        <label class="f2">متحرك · Mobile No *<input id="o-mob" required dir="ltr" inputmode="tel" placeholder="+968 XXXX XXXX"></label>
         <label class="f2 full">الإيميل · E-mail *<input id="o-mail" type="email" required dir="ltr"></label>
         <div class="f2 full"><span>التوقيع · Signature * <button type="button" class="btn btn-sm btn-line" id="sigClr" style="margin-inline-start:8px">مسح</button></span><canvas class="sig" id="sig" aria-label="مساحة التوقيع"></canvas></div>
         <label class="f2 full">ختم الشركة على الاستمارة · Company Stamp *<input id="o-stamp" type="file" accept="image/*,.pdf"></label>
@@ -169,18 +169,18 @@ PAGES['register'] = ('التسجيل والباقات – صنع في قطر', '
 ''', PLANS_JS + r'''
 $("#plansGrid").innerHTML = plansHTML(true);
 try { var gt = sessionStorage.getItem("mig-gate"); if (gt) { sessionStorage.removeItem("mig-gate"); $("#plans").insertAdjacentHTML("afterbegin", '<div class="warn2" style="background:var(--gold-soft);border:1px dashed var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-weight:700">🔒 ' + (window.MIGLANG === "en" ? "" : "لعرض ") + '<span>' + gt.replace(/[<>&"]/g, "").replace(": ", "</span>: <span>") + '</span> ' + (window.MIGLANG === "en" ? "is for subscribers only: register your company and choose the plan that fits it." : "سجّل منشأتك واختر الباقة المناسبة؛ هذا القسم متاح للمشتركين فقط.") + '</div>'); } } catch (x) {}
-var ALL = PLANS.map(function (p) { return [p[0], p[1], p[2], p[5]]; }).concat([["profile", "تسجيل بيانات فقط", "4,000", "بدون منتجات"]]);
+var ALL = PLANS.map(function (p) { return [p[0], p[1], p[2], p[5]]; }).concat([["profile", "تسجيل بيانات فقط", "400", "بدون منتجات"]]);
 var LIM = { profile: 0, basic: 20, premium: 80, partner: 200, strategic: Infinity };
 var plan = "partner";
-function drawPick() { var p = P(); $("#chosen").innerHTML = '<span>📦 الباقة المختارة: <b>' + p[1] + '</b> · <b class="num">' + p[2] + '</b> ريال قطري سنوياً · ' + p[3] + '</span><a href="#plans">تغيير الباقة ↑</a>'; }
+function drawPick() { var p = P(); $("#chosen").innerHTML = '<span>📦 الباقة المختارة: <b>' + p[1] + '</b> · <b class="num">' + p[2] + '</b> ريال عماني سنوياً · ' + p[3] + '</span><a href="#plans">تغيير الباقة ↑</a>'; }
 drawPick();
 $("#cats").innerHTML = [["steel", "حديد · Steel"], ["wood", "أخشاب · Wood"], ["plastic", "بلاستيك · Plastic"], ["food", "أغذية · Food"], ["paper", "ورق · Paper"], ["chem", "كيماويات · Chemicals"], ["oil", "نفط وغاز · Oil & Gas"], ["other", "أخرى · Others"]].map(function (c) { return '<label><input type="checkbox" name="cat" value="' + c[0] + '"> ' + c[1] + '</label>'; }).join("");
-$("#today").textContent = "التاريخ: " + new Intl.DateTimeFormat("ar-QA-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
+$("#today").textContent = "التاريخ: " + new Intl.DateTimeFormat("ar-OM-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
 function prodHint() { var l = LIM[plan]; $("#prodHint").textContent = l === 0 ? "باقة تسجيل البيانات فقط لا تشمل إدراج منتجات." : l === Infinity ? "منتجات غير محدودة في باقتك." : "يمكنك إدراج حتى " + l + " منتجاً في باقتك."; }
 prodHint();
 /* signature pad */
 var sig = $("#sig"), sx, signed = false;
-function sigInit() { var r = sig.getBoundingClientRect(), d = window.devicePixelRatio || 1; sig.width = r.width * d; sig.height = r.height * d; sx = sig.getContext("2d"); sx.scale(d, d); sx.lineWidth = 2.2; sx.lineCap = "round"; sx.strokeStyle = "#5E0F27"; }
+function sigInit() { var r = sig.getBoundingClientRect(), d = window.devicePixelRatio || 1; sig.width = r.width * d; sig.height = r.height * d; sx = sig.getContext("2d"); sx.scale(d, d); sx.lineWidth = 2.2; sx.lineCap = "round"; sx.strokeStyle = "#005A2B"; }
 var drawing = false;
 sig.addEventListener("pointerdown", function (e) { if (!sx) sigInit(); drawing = true; var r = sig.getBoundingClientRect(); sx.beginPath(); sx.moveTo(e.clientX - r.left, e.clientY - r.top); sig.setPointerCapture(e.pointerId); });
 sig.addEventListener("pointermove", function (e) { if (!drawing) return; var r = sig.getBoundingClientRect(); sx.lineTo(e.clientX - r.left, e.clientY - r.top); sx.stroke(); signed = true; });
@@ -188,11 +188,11 @@ sig.addEventListener("pointerup", function () { drawing = false; });
 $("#sigClr").onclick = function () { sigInit(); signed = false; };
 /* payment: by bank transfer after the invoice is issued (owner decision 2026-11-26) — no card field on this page */
 var EN = window.MIGLANG === "en", T = function (a, e) { return EN ? e : a; };
-/* Qatar (owner 2026-11-28): no VAT today (VAT_RATE 0, kept for a later rate); the payment instructions come with the invoice from the
+/* Oman (owner 2026-11-28): no VAT on the platform (owner decision 2026-11-28; VAT_RATE 0, kept for a later rate); the payment instructions come with the invoice from the
    platform team until the payment account / gateway is set (docs/OWNER-TODO.md) */
 var VAT_RATE = 0;
-$("#payGw").innerHTML = '<b>🧾 ' + T("الفاتورة وتعليمات الدفع", "Invoice and payment instructions") + '</b><span class="muted" style="font-size:.86rem;line-height:1.8">' + T("بعد إرسال الطلب تصدر فاتورتك فوراً برسوم الباقة بالريال القطري، ويرسل لك فريق المنصة تعليمات الدفع على بريدك؛ يتفعّل حسابك بعد تأكيد الدفع.", "After you send the request your invoice is issued at once with the plan fee in Qatari riyals, and the platform team e-mails you the payment instructions; your account is activated once the payment is confirmed.") + '</span>';
-var EMI = { DOH: "الدوحة", RAY: "الريان", WAK: "الوكرة", KHO: "الخور والذخيرة", SHA: "الشمال", USL: "أم صلال", DAA: "الضعاين", SHH: "الشحانية" };
+$("#payGw").innerHTML = '<b>🧾 ' + T("الفاتورة وتعليمات الدفع", "Invoice and payment instructions") + '</b><span class="muted" style="font-size:.86rem;line-height:1.8">' + T("بعد إرسال الطلب تصدر فاتورتك فوراً برسوم الباقة بالريال العماني، ويرسل لك فريق المنصة تعليمات الدفع على بريدك؛ يتفعّل حسابك بعد تأكيد الدفع.", "After you send the request your invoice is issued at once with the plan fee in Omani riyals, and the platform team e-mails you the payment instructions; your account is activated once the payment is confirmed.") + '</span>';
+var EMI = { MCT: "مسقط", DHO: "ظفار", MUS: "مسندم", BUR: "البريمي", DAK: "الداخلية", BTN: "شمال الباطنة", BTS: "جنوب الباطنة", SHS: "جنوب الشرقية", SHN: "شمال الشرقية", DHA: "الظاهرة", WUS: "الوسطى" };
 var TITLES = ["اختر باقة التسجيل", "بيانات الشركة · Company Details", "النشاط والمنتجات والقطاعات", "المستندات المطلوبة", "مسؤول التسجيل والتوقيع والختم", "ملخص الطلب والدفع", T("تم استلام الطلب وإصدار الفاتورة", "Request received, invoice issued")];
 var st = 0;
 function P() { for (var i = 0; i < ALL.length; i++) if (ALL[i][0] === plan) return ALL[i]; }
@@ -205,7 +205,7 @@ function go(n) {
   $("#next").textContent = n === 5 ? T("إرسال الطلب وإصدار الفاتورة ←", "Submit and issue the invoice →") : "التالي ←";
   $("#nav3").style.display = n === 6 ? "none" : "flex"; $("#chosen").hidden = n === 6;
   if (n === 4 && !sx) setTimeout(sigInit, 50);
-  if (n === 5) { var f = fee(), v = f * VAT_RATE; $("#sum").innerHTML = '<dt>الباقة</dt><dd>' + P()[1] + '</dd><dt>الشركة</dt><dd>' + esc($("#r-name").value) + '</dd><dt>البلدية</dt><dd>' + (EMI[$("#r-emi").value] || "—") + '</dd><dt>مدة التسجيل</dt><dd>سنة واحدة</dd><dt>رسوم التسجيل</dt><dd>' + f.toLocaleString("en-US") + ' ريال قطري</dd>' + (v ? '<dt>ضريبة القيمة المضافة</dt><dd>' + v.toLocaleString("en-US") + ' ريال قطري</dd>' : '') + '<dt><b>الإجمالي</b></dt><dd style="font-size:1.15rem;color:var(--green)">' + (f + v).toLocaleString("en-US") + ' ريال قطري</dd>'; }
+  if (n === 5) { var f = fee(), v = f * VAT_RATE; $("#sum").innerHTML = '<dt>الباقة</dt><dd>' + P()[1] + '</dd><dt>الشركة</dt><dd>' + esc($("#r-name").value) + '</dd><dt>المحافظة</dt><dd>' + (EMI[$("#r-emi").value] || "—") + '</dd><dt>مدة التسجيل</dt><dd>سنة واحدة</dd><dt>رسوم التسجيل</dt><dd>' + f.toLocaleString("en-US") + ' ريال عماني</dd>' + (v ? '<dt>ضريبة القيمة المضافة</dt><dd>' + v.toLocaleString("en-US") + ' ريال عماني</dd>' : '') + '<dt><b>الإجمالي</b></dt><dd style="font-size:1.15rem;color:var(--green)">' + (f + v).toLocaleString("en-US") + ' ريال عماني</dd>'; }
   $("#form").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function esc(s) { return String(s).replace(/[<>&"]/g, ""); }
@@ -221,16 +221,16 @@ function valid(n) {
   return !bad.length;
 }
 /* the real registration: POST /api/inquiries (functions/api/inquiries) → the reference + the invoice issued by the server
-   (fee from the server's plan table, no VAT in Qatar today, QAR) → «ادفع الآن» on pay.html. Field ids and the wizard stay as they are (@@ASSISTANT_EN@@ fills
+   (fee from the server's plan table, no VAT, owner decision 2026-11-28, OMR) → «ادفع الآن» on pay.html. Field ids and the wizard stay as they are (@@ASSISTANT_EN@@ fills
    them and clicks #next). No card data and no files are sent. */
 var IDEM = (function () { var a = new Uint8Array(18), s = "", i; try { (window.crypto || window.msCrypto).getRandomValues(a); } catch (e) { for (i = 0; i < 18; i++) a[i] = Math.floor(Math.random() * 256); } for (i = 0; i < a.length; i++) s += "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_".charAt(a[i] % 64); return "r" + s; })();
-var FIELD_STEP = { company: 1, manager: 1, tel: 1, pob: 1, municipality: 1, address: 1, licence_no: 1, industrial_licence: 1, trn: 1, website: 1, email: 1, activity: 2, products: 2, categories: 2, officer_name: 4, officer_mobile: 4, officer_email: 4, terms: 4 };
+var FIELD_STEP = { company: 1, manager: 1, tel: 1, pob: 1, governorate: 1, address: 1, licence_no: 1, industrial_licence: 1, trn: 1, website: 1, email: 1, activity: 2, products: 2, categories: 2, officer_name: 4, officer_mobile: 4, officer_email: 4, terms: 4 };
 function fv(id) { return String($("#" + id).value || "").trim(); }
 function payload() {
   var docs = [];
   [["d-cr", "cr"], ["d-lic", "lic"], ["d-vat", "vat"], ["d-icv", "icv"], ["d-q", "quality"], ["d-logo", "logo"], ["d-prof", "prof"], ["o-stamp", "stamp"]].forEach(function (d) { var el = $("#" + d[0]); if (el && el.files && el.files.length) docs.push(d[1]); });
   return { kind: "signup", plan: plan, lang: EN ? "en" : "ar", source: "form", page: "register.html", idem: IDEM, fields: {
-    company: fv("r-name"), manager: fv("r-mgr"), tel: fv("r-tel"), pob: fv("r-pob"), municipality: fv("r-emi"), address: fv("r-addr"), licence_no: fv("r-cr"), industrial_licence: fv("r-lic"),
+    company: fv("r-name"), manager: fv("r-mgr"), tel: fv("r-tel"), pob: fv("r-pob"), governorate: fv("r-emi"), address: fv("r-addr"), licence_no: fv("r-cr"), industrial_licence: fv("r-lic"),
     trn: fv("r-vat"), website: fv("r-web"), email: fv("r-mail"), activity: fv("r-act"), products: String($("#r-prod").value || ""),
     categories: $$('input[name="cat"]:checked').map(function (c) { return c.value; }), officer_name: fv("o-name"), officer_mobile: fv("o-mob"), officer_email: fv("o-mail"),
     terms: !!$("#o-terms").checked, signed: !!signed, docs: docs } };
@@ -251,7 +251,7 @@ function send(body) {
     }).catch(function (e) { if (done) return; done = true; clearTimeout(tm); rej(e && e.code ? e : { code: "offline" }); });
   });
 }
-function aed(v) { var s = (+v || 0).toLocaleString("en-US", { maximumFractionDigits: 2 }); return EN ? "QAR " + s : s + " ريال قطري"; }
+function aed(v) { var s = (+v || 0).toLocaleString("en-US", { maximumFractionDigits: 2 }); return EN ? "OMR " + s : s + " ريال عماني"; }
 var PLAN_EN = { profile: "Company profile only", basic: "Basic package", premium: "Premium package", partner: "Core Partner package", strategic: "Strategic Partner package" };
 function finish(r) {
   var inv = r.invoice || {}, name = esc(fv("r-name")), pname = EN ? PLAN_EN[inv.plan || plan] || P()[1] : P()[1];
@@ -293,4 +293,4 @@ if (LIM.hasOwnProperty(h)) { plan = h; drawPick(); prodHint(); setTimeout(functi
 else if (h === "form") setTimeout(function () { $("#form").scrollIntoView({ block: "start" }); }, 200);
 go(1); window.scrollTo(0, 0); if (h) setTimeout(function () { var t = document.getElementById(h === "plans" ? "plans" : "form"); if (t) t.scrollIntoView({ block: "start" }); }, 250);
 ''')
-HEROS['register'] = ('hero-poster.jpg', 'التسجيل', 'سجّل منشأتك في منصة صنع في قطر', 'اختر باقتك، واملأ استمارة التسجيل، وارفع المستندات، وتصلك الفاتورة وتعليمات الدفع على بريدك، ويتفعّل حسابك بعد تأكيد الدفع.', '<a class="btn btn-gold" href="#form">ابدأ التسجيل</a><a class="btn" style="background:rgba(255,255,255,.14);color:#fff" href="#plans">الباقات</a>')
+HEROS['register'] = ('hero-poster.jpg', 'التسجيل', 'سجّل منشأتك في منصة صنع في عمان', 'اختر باقتك، واملأ استمارة التسجيل، وارفع المستندات، وتصلك الفاتورة وتعليمات الدفع على بريدك، ويتفعّل حسابك بعد تأكيد الدفع.', '<a class="btn btn-gold" href="#form">ابدأ التسجيل</a><a class="btn" style="background:rgba(255,255,255,.14);color:#fff" href="#plans">الباقات</a>')

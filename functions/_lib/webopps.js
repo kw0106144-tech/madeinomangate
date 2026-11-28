@@ -1,5 +1,5 @@
 /* «فرص من الإنترنت» — opportunities the assistants find outside the platform, published on the platform AUTOMATICALLY (owner decision
-   2026-11-28: «مفيش حاجة اسمها مش لاقي»: when the platform has nothing, Maryam / Jassim search outside, answer with what they found,
+   2026-11-28: «مفيش حاجة اسمها مش لاقي»: when the platform has nothing, Reem / Salem search outside, answer with what they found,
    and the opportunities they found are added to the platform).
 
    Published only when ALL of these hold (publishable):
@@ -21,24 +21,24 @@
    company's own site (its newsroom path) — never a newspaper, a news aggregator or a blog host; published within the platform's
    news window (NEWS_DAYS: the days the daily update takes news from, tools/daily_media/PLAYBOOK.md), its date written on the result;
    no contact; not a title the platform's news already has. Teaser: the title and the date; members: the source, link, summary.
-   At most 10 a hunt and DAILY_CAP a day (Qatar day). Nothing else is ever written; the hunt's spoken answer never carries the link.
+   At most 10 a hunt and DAILY_CAP a day (Oman day). Nothing else is ever written; the hunt's spoken answer never carries the link.
 
    Where it lands (members only, like every opportunity of the platform, owner decision 2026-11-28):
      - D1 table web_opps (schema/web-opps.sql, applied by the deploy workflow; without it publish() does nothing and the readers
        return nothing — fail soft);
-     - Maryam's / Jassim's search (lookup.js) merges the rows into tenders / rfqs / projects / news / buyers at request time: a visitor gets the teaser
-       (title, sector, place, closing date, status) + the members-only hint, Jassim and a member's own Bearer get the issuing body;
+     - Reem's / Salem's search (lookup.js) merges the rows into tenders / rfqs / projects / news / buyers at request time: a visitor gets the teaser
+       (title, sector, place, closing date, status) + the members-only hint, Salem and a member's own Bearer get the issuing body;
      - GET /api/opps/web (public, the teaser lists of tenders.html / rfqs.html (+ buyers) / projects.html / news.html: data/webopps.js) and the members' details
        in GET /api/opps (`web` kind: the issuing body, the official link, the summary) for a plan that includes its market.
    The static data files change only with the daily commit; these rows appear at once. */
 import { wnorm, canonUrl, bareHost, onHost, PORTALS, ENTITIES, AGGREGATORS, DIRECTORIES, MARKETS_B2B, NEWS, isAward, urlPII, personalLink } from "./webclassify.js";
-import { maskPII, MASK_EMAIL, MASK_PHONE, plain, qaDay, sha256 } from "./websearch.js";
+import { maskPII, MASK_EMAIL, MASK_PHONE, plain, omDay, sha256 } from "./websearch.js";
 
 export const WO_KINDS = Object.freeze({ tender: "tenders", rfq: "rfqs", project: "projects", award: "awards", buyer: "buyers", news: "news" });
 export const DAILY_CAP = 60, PER_HUNT = 10, MAX_AHEAD_DAYS = 400, PROJECT_DAYS = 180, AWARD_DAYS = 120, READ_TTL_MS = 60e3;
 /* news: published at most NEWS_DAYS before the hunt (the daily update's news window) and shown NEWS_SHOW_DAYS; buyers shown BUYER_DAYS */
 export const NEWS_DAYS = 3, NEWS_SHOW_DAYS = 30, BUYER_DAYS = 365;
-export const TODAY = qaDay;
+export const TODAY = omDay;
 const GOV_HOST = /(^|\.)(gov|gouv|gob|govt)(\.[a-z]{2,3})?$/;
 
 /* ---------- the closing date written on the page ---------- */
@@ -83,7 +83,7 @@ export function officialHost(host) {
   return onHost(h, PORTALS) || onHost(h, ENTITIES) || GOV_HOST.test(h);
 }
 /* official news agencies (national agencies and government media offices; *.gov hosts are official anyway) */
-export const NEWS_AGENCIES = Object.freeze(["qna.org.qa", "gco.gov.qa", "wam.ae", "spa.gov.sa", "kuna.net.kw", "bna.bh", "omannews.gov.om",
+export const NEWS_AGENCIES = Object.freeze(["omannews.gov.om", "wam.ae", "spa.gov.sa", "kuna.net.kw", "bna.bh", "qna.org.qa",
   "mena.org.eg", "petra.gov.jo", "ina.iq", "aps.dz", "mapexpress.ma", "tap.info.tn", "xinhuanet.com", "aa.com.tr"]);
 /* news aggregators, blog and free-site hosts, social media and encyclopedias: never a buyer's or a news item's own site */
 const NOT_OWN = Object.freeze(["news.google.com", "google.com", "msn.com", "yahoo.com", "bing.com", "newsnow.co.uk", "flipboard.com", "ground.news", "allafrica.com", "newsbreak.com",
@@ -92,7 +92,7 @@ const NOT_OWN = Object.freeze(["news.google.com", "google.com", "msn.com", "yaho
 export const notOwnSite = host => { const h = bareHost(host); return !h || onHost(h, NOT_OWN) || onHost(h, NEWS) || onHost(h, AGGREGATORS) || onHost(h, DIRECTORIES) || onHost(h, MARKETS_B2B); };
 const OWN_HOME = /^\/?(?:|ar|en|ar-ae|en-ae|ar-sa|en-sa|home|index\.(?:html?|php|aspx?)|(?:ar|en)\/(?:home|about[^/]*|about-us|who-we-are|company|our-company|profile|overview))?\/?$|^\/?(?:about[^/]*|about-us|who-we-are|company|company-profile|our-company|profile|overview|من-نحن)\/?$/i;
 const NEWSROOM = /^\/(?:(?:ar|en)(?:-[a-z]{2})?\/)?(?:news|newsroom|press|press-releases?|media|media-centre|media-center|media-room|latest-news|announcements?|المركز-الاعلامي|الأخبار|الاخبار|اخبار|أخبار)(?:\/|$)/i;
-const COMPANY_RX = /(?:^| )(?:شركه|مصنع|مصانع|مجموعه|للصناعات|للصناعه|ذ م م|هيئه|مؤسسه|دائره|وزاره|بلديه|company|co|ltd|limited|inc|group|mill|mills|plant|factory|industries|llc|fze|fzco|fzc|corp|corporation|holding|holdings|gmbh|plc|manufacturing|authority|municipality|ministry|council|establishment)(?= |$)/u;
+const COMPANY_RX = /(?:^| )(?:شركه|مصنع|مصانع|مجموعه|للصناعات|للصناعه|ذ م م|هيئه|مؤسسه|دائره|وزاره|بلديه|company|co|ltd|limited|inc|group|mill|mills|plant|factory|industries|llc|fze|fzco|fzc|corp|corporation|holding|holdings|gmbh|plc|manufacturing|authority|governorate|ministry|council|establishment)(?= |$)/u;
 const PERSON_T = /(?:^|[\s(«"|:–—-])(?:(?:ال)?(?:مهندس[ةه]?|دكتور[ةه]?|أستاذ[ةه]?|استاذ[ةه]?)|السيد[ةه]?|م\.|د\.)\s*[\u0621-\u064a]{2,}|\b(?:mr|mrs|ms|miss|dr|eng|prof)\.?\s+[a-z]{2,}|\b(?:ceo|founder|co-founder|managing director|chairman|my profile|resume|cv|portfolio)\b|السيرة الذاتية|سيرتي|الرئيس التنفيذي|المؤسس/iu;
 const GENERIC_SEG = /^(?:home|homepage|home page|welcome|about|about us|who we are|overview|company profile|official website|official site|the official website|الرئيسيه|الصفحه الرئيسيه|من نحن|نبذه عنا|عن الشركه|الموقع الرسمي|مرحبا بكم)$/;
 /* the company's name from its own page's title: the segments between | – — : without the generic ones («Home», «من نحن») */
@@ -117,7 +117,7 @@ export function ageOf(d, nowMs = Date.now()) {
 }
 const dayOf = (d, nowMs) => { const a = ageOf(d, nowMs); return Number.isFinite(a) && a >= 0 ? TODAY(Date.parse(TODAY(nowMs)) - Math.round(a) * 864e5 + 12 * 36e5) : ""; };
 
-/* r = a cleanResults() row {title, raw_title, url, snippet, date}; c = classify(); o = {nowMs, market: {code, ar, en}, municipality, product, industries, by} */
+/* r = a cleanResults() row {title, raw_title, url, snippet, date}; c = classify(); o = {nowMs, market: {code, ar, en}, governorate, product, industries, by} */
 export function publishable(r, c, o = {}) {
   if (!r || !c) return null;
   const nowMs = o.nowMs || Date.now();
@@ -130,7 +130,7 @@ export function publishable(r, c, o = {}) {
   const kind = WO_KINDS[type]; if (!kind) return null;
   if (c.aggregator || c.competitor) return null;
   if (personalLink(u) || urlPII(u) || hasPII(text) || hasPII(decodeURIComponentSafe(u.href))) return null;
-  const mk = o.market || null, place = o.municipality ? o.municipality.ar : mk ? mk.ar : "", market = mk ? mk.code : "";
+  const mk = o.market || null, place = o.governorate ? o.governorate.ar : mk ? mk.ar : "", market = mk ? mk.code : "";
   if (kind === "buyers") {
     const pub = officialHost(host), path = decodeURIComponentSafe(u.pathname || "/");
     if (!pub && (notOwnSite(host) || !OWN_HOME.test(path))) return null; // its own domain's home / about page, or a public body's page
@@ -139,7 +139,7 @@ export function publishable(r, c, o = {}) {
     if (!name || Array.from(name.replace(/\s/g, "")).length < 3 || (!pub && !COMPANY_RX.test(" " + wnorm(name) + " ") && !hostNames(host, name))) return null;
     const url = canonUrl(u.origin + u.pathname); if (!url) return null;
     return { kind, title: name, tkey: companyKey(name) || wnorm(name).slice(0, 120), deadline: "", published: "", url, host, about: plain(r.snippet, 400), place, market,
-      sector: plain(o.industries || o.product, 60), by: o.by || "maryam" };
+      sector: plain(o.industries || o.product, 60), by: o.by || "reem" };
   }
   if (kind === "news") {
     const off = officialHost(host) || onHost(host, NEWS_AGENCIES), path = decodeURIComponentSafe(u.pathname || "/");
@@ -150,7 +150,7 @@ export function publishable(r, c, o = {}) {
     if (Array.from(title.replace(/\s/g, "")).length < 8) return null;
     const url = canonUrl(u.href); if (!url) return null;
     return { kind, title, tkey: wnorm(title).slice(0, 120), deadline: "", published: dayOf(r.date, nowMs), url, host, about: plain(r.snippet, 400), place, market,
-      sector: plain(o.product, 60), by: o.by || "maryam" };
+      sector: plain(o.product, 60), by: o.by || "reem" };
   }
   if (!officialHost(host)) return null; // a portal, a public body / development bank or a government host only
   const title = plain(r.raw_title || r.title, 200).replace(/\s*[|–—]\s*[^|–—]{0,40}$/, "").trim();
@@ -159,10 +159,10 @@ export function publishable(r, c, o = {}) {
   if ((kind === "tenders" || kind === "rfqs") && !deadline) return null; // no future closing date written on the page: never published
   const url = canonUrl(u.href); if (!url) return null;
   return { kind, title, tkey: wnorm(title).slice(0, 120), deadline, published: /^\d{4}-\d{2}-\d{2}$/.test(String(r.date || "")) ? r.date : "",
-    url, host, about: plain(r.snippet, 400), place, market, sector: plain(o.product, 60), by: o.by || "maryam" };
+    url, host, about: plain(r.snippet, 400), place, market, sector: plain(o.product, 60), by: o.by || "reem" };
 }
 function decodeURIComponentSafe(s) { try { return decodeURIComponent(s); } catch (e) { return String(s || ""); } }
-/* the site's own name in the company's name ("municipalitiessteel.com" ↔ "Municipalities Steel"): a Latin word of 4+ letters of the name in the host's label */
+/* the site's own name in the company's name ("governoratessteel.com" ↔ "Governorates Steel"): a Latin word of 4+ letters of the name in the host's label */
 function hostNames(host, name) {
   const label = bareHost(host).split(".")[0].replace(/[^a-z0-9]/g, "");
   return wnorm(name).split(" ").some(w => /^[a-z0-9]{4,}$/.test(w) && label.includes(w));
@@ -230,11 +230,11 @@ export function entityOf(host) {
   const h = bareHost(host); return h || "";
 }
 /* the market group of a row for the plan rules (opps.js PLAN_MARKETS) */
-const GULF = new Set(["sa", "kw", "ae", "om", "bh", "gulf", "gcc"]), ARAB = new Set(["eg", "jo", "iq", "ly", "sd", "ma", "dz", "tn", "lb", "sy", "ye", "arab"]);
+const GULF = new Set(["sa", "kw", "ae", "qa", "bh", "gulf", "gcc"]), ARAB = new Set(["eg", "jo", "iq", "ly", "sd", "ma", "dz", "tn", "lb", "sy", "ye", "arab"]);
 const AFRICA = new Set(["ke", "ng", "et", "za", "tz", "gh", "africa"]), ASIA = new Set(["cn", "in", "pk", "tr", "bd", "id", "my", "asia"]), EUROPE = new Set(["de", "it", "fr", "es", "gb", "ru", "nl", "europe"]);
 export function marketGroup(code) {
   const c = String(code || "").toLowerCase();
-  return !c || c === "qa" ? "local" : GULF.has(c) ? "gulf" : ARAB.has(c) ? "arab" : AFRICA.has(c) ? "africa" : ASIA.has(c) ? "asia" : EUROPE.has(c) ? "europe" : "world";
+  return !c || c === "om" ? "local" : GULF.has(c) ? "gulf" : ARAB.has(c) ? "arab" : AFRICA.has(c) ? "africa" : ASIA.has(c) ? "asia" : EUROPE.has(c) ? "europe" : "world";
 }
 
 /* the rows of one lookup section in the index's row shape (lookup.js), merged at request time */
@@ -245,8 +245,8 @@ export function asIndexRows(rows, section, nowMs = Date.now()) {
   const page = section === "tenders" ? "tenders.html" : section === "rfqs" ? "rfqs.html" : "projects.html";
   return rows.filter(r => r.kind === section).map(r => section === "projects"
     ? { id: r.id, name: r.title, place: r.place, type: r.sector, owner: entityOf(r.host), materials: "", url: page, web: true }
-    : { id: r.id, title: r.title, buyer: entityOf(r.host), sector: r.sector, place: r.place, municipality: r.place, country: r.market === "qa" ? "" : r.place, type: "",
-        market: marketGroup(r.market) === "local" ? "qa" : marketGroup(r.market) === "gulf" ? "gcc" : marketGroup(r.market), deadline: r.deadline, status: st(r), about: r.about, qty: "", url: page, web: true });
+    : { id: r.id, title: r.title, buyer: entityOf(r.host), sector: r.sector, place: r.place, governorate: r.place, country: r.market === "om" ? "" : r.place, type: "",
+        market: marketGroup(r.market) === "local" ? "om" : marketGroup(r.market) === "gulf" ? "gcc" : marketGroup(r.market), deadline: r.deadline, status: st(r), about: r.about, qty: "", url: page, web: true });
 }
 
 /* ---------- HTTP: GET /api/opps/web — the public teaser list ---------- */

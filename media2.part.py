@@ -5,8 +5,8 @@ def _tabs(on):
     return '<div class="seg2" id="mtabs" role="tablist">' + ''.join('<a class="%s" href="%s" style="padding:7px 14px;border-radius:10px;font-weight:700;%s">%s</a>' % ('on' if k == on else '', h, 'background:var(--green);color:#fff' if k == on else 'color:var(--fg)', t) for k, h, t in [('hub', 'media-center.html', '🗂️ المركز الإعلامي'), ('news', 'news.html', '📰 البوابة الإخبارية'), ('videos', 'videos.html', '🎥 المرئيات واللقاءات'), ('events', 'events.html', '📅 المعارض والفعاليات')]) + '</div>'
 assert _TABS_OLD in _mc[3]
 _HUB = '''<section class="mhub" aria-label="أقسام المركز الإعلامي">
-  <a class="mh" href="news.html"><span class="im" style="background-image:url(img/e0.jpg)"></span><span class="tx"><b>📰 البوابة الإخبارية</b><small>أخبار الصناعة والاستثمار والتصدير في قطر بمصادرها الأصلية</small><em id="hN"></em><i>ادخل الصفحة ←</i></span></a>
-  <a class="mh" href="videos.html"><span class="im" style="background-image:url(img/v0.jpg)"></span><span class="tx"><b>🎥 المرئيات واللقاءات</b><small>فيديوهات ولقاءات من القنوات الرسمية والإخبارية عن الصناعة القطرية</small><em id="hV"></em><i>ادخل الصفحة ←</i></span></a>
+  <a class="mh" href="news.html"><span class="im" style="background-image:url(img/e0.jpg)"></span><span class="tx"><b>📰 البوابة الإخبارية</b><small>أخبار الصناعة والاستثمار والتصدير في عُمان بمصادرها الأصلية</small><em id="hN"></em><i>ادخل الصفحة ←</i></span></a>
+  <a class="mh" href="videos.html"><span class="im" style="background-image:url(img/v0.jpg)"></span><span class="tx"><b>🎥 المرئيات واللقاءات</b><small>فيديوهات ولقاءات من القنوات الرسمية والإخبارية عن الصناعة العمانية</small><em id="hV"></em><i>ادخل الصفحة ←</i></span></a>
   <a class="mh" href="events.html"><span class="im" style="background-image:url(img/m3.jpg)"></span><span class="tx"><b>📅 المعارض والفعاليات</b><small>رزنامة المعارض والمؤتمرات الصناعية القادمة في الدولة</small><em id="hE"></em><i>ادخل الصفحة ←</i></span></a>
 </section>
 <script>window.addEventListener("load",function(){function c(id,n,w){var e=document.getElementById(id);if(e)e.textContent=n+" "+w;}c("hN",((window.REAL&&REAL.news)||[]).length,"خبر");c("hV",(window.MIGVIDS||[]).length,"فيديو");c("hE",((window.REAL&&REAL.events)||[]).length,"فعالية");});</script>
@@ -19,26 +19,26 @@ _HUB_CSS = '''
 .mh .im{aspect-ratio:16/9;background-size:cover;background-position:center}
 .mh .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px}
 .mh b{font-size:1.15rem}.mh small{color:var(--muted);line-height:1.6}
-.mh em{font-style:normal;font-weight:800;color:var(--green)}.mh i{font-style:normal;font-weight:800;color:var(--gold,#9C6F24);margin-top:4px}
+.mh em{font-style:normal;font-weight:800;color:var(--green)}.mh i{font-style:normal;font-weight:800;color:var(--gold,#D2172A);margin-top:4px}
 @media(max-width:860px){.mhub{grid-template-columns:1fr}}
 '''
 PAGES['media-center'] = (_mc[0], _mc[1], _mc[2] + _HUB_CSS, _mc[3].replace(_TABS_OLD, _tabs('hub') + _HUB), _mc[4])
-for _k, _t, _hide in [('news', 'أخبار الصناعة – صنع في قطر', '#videos,#events'), ('videos', 'المرئيات واللقاءات الصناعية – صنع في قطر', '#news,#events')]:
+for _k, _t, _hide in [('news', 'أخبار الصناعة – صنع في عمان', '#videos,#events'), ('videos', 'المرئيات واللقاءات الصناعية – صنع في عمان', '#news,#events')]:
     _b = _mc[3].replace(_TABS_OLD, _tabs(_k))
     if _k == 'news':  # «🌐 فرص جديدة أضيفت للمنصة»: the news the assistants found at an official source (data/webopps.js, owner 2026-11-28)
         assert _b.count('<div class="ngrid" id="ngrid">') == 1
         _b = _b.replace('<div class="ngrid" id="ngrid">', '<div id="migWeb" data-kind="news" hidden translate="no"></div><script src="data/webopps.js" defer></script><div class="ngrid" id="ngrid">')
     PAGES[_k] = (_t, 'media', _mc[2] + _hide + '{display:none!important}', _b, _mc[4])
-HEROS['news'] = ('e0.jpg', '<a href="media-center.html">المركز الإعلامي</a> › الأخبار', 'البوابة الإخبارية', 'آخر أخبار الصناعة القطرية والاستثمار والتصدير، بمصادرها الأصلية.', '')
-HEROS['videos'] = ('v0.jpg', '<a href="media-center.html">المركز الإعلامي</a> › المرئيات', 'المرئيات واللقاءات الصناعية', 'لقاءات ومؤتمرات وجولات مرئية في القطاع الصناعي القطري.', '')
+HEROS['news'] = ('e0.jpg', '<a href="media-center.html">المركز الإعلامي</a> › الأخبار', 'البوابة الإخبارية', 'آخر أخبار الصناعة العمانية والاستثمار والتصدير، بمصادرها الأصلية.', '')
+HEROS['videos'] = ('v0.jpg', '<a href="media-center.html">المركز الإعلامي</a> › المرئيات', 'المرئيات واللقاءات الصناعية', 'لقاءات ومؤتمرات وجولات مرئية في القطاع الصناعي العماني.', '')
 
 EV_JS = r'''
 var EVI = [["البناء", "m3"], ["إنشاء", "m3"], ["الأغذية", "m2"], ["غذائ", "m2"], ["زراع", "m2"], ["التعدين", "m4"], ["المعادن", "m4"], ["المياه", "e3"], ["الطاقة", "e3"], ["البلاستيك", "m1"], ["البتروكيماويات", "m1"], ["الكيماويات", "m1"], ["الطباعة", "p6"], ["التغليف", "p6"], ["السيارات", "e0"], ["الأمن", "e2"], ["الصحة", "e1"], ["الأدوية", "e1"], ["الصناع", "m0"]];
 function evImg(e) { var t = (e.sector_ar || "") + " " + e.name_ar; for (var i = 0; i < EVI.length; i++) if (t.indexOf(EVI[i][0]) > -1) return "img/" + EVI[i][1] + ".jpg"; return "img/e2.jpg"; }
 var EN = window.MIGLANG === "en";
 var EV2 = ((window.REAL && REAL.events) || []).map(function (e, i) { e.id = "ev" + (i + 1); e.img = evImg(e); if (EN && e.name_en && !e._en) { e._en = 1; e.name_ar = e.name_en; } return e; }).sort(function (a, b) { return a.start_date < b.start_date ? -1 : 1; });
-function dF(d, o) { return new Intl.DateTimeFormat("ar-QA-u-ca-gregory-nu-latn", o || { day: "numeric", month: "long", year: "numeric" }).format(new Date(d + "T12:00:00")); }
-function ics(e) { var f = function (d, add) { var x = new Date(d + "T00:00:00"); x.setDate(x.getDate() + (add || 0)); return x.toISOString().slice(0, 10).replace(/-/g, ""); }; return "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//madeinqatargate//events//AR\r\nBEGIN:VEVENT\r\nUID:" + e.id + "@madeinqatar.qa\r\nDTSTART;VALUE=DATE:" + f(e.start_date) + "\r\nDTEND;VALUE=DATE:" + f(e.end_date || e.start_date, 1) + "\r\nSUMMARY:" + e.name_ar + "\r\nLOCATION:" + (e.venue ? e.venue + ", " : "") + e.city + "\r\nURL:" + e.url + "\r\nEND:VEVENT\r\nEND:VCALENDAR"; }
+function dF(d, o) { return new Intl.DateTimeFormat("ar-OM-u-ca-gregory-nu-latn", o || { day: "numeric", month: "long", year: "numeric" }).format(new Date(d + "T12:00:00")); }
+function ics(e) { var f = function (d, add) { var x = new Date(d + "T00:00:00"); x.setDate(x.getDate() + (add || 0)); return x.toISOString().slice(0, 10).replace(/-/g, ""); }; return "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//madeinomangate//events//AR\r\nBEGIN:VEVENT\r\nUID:" + e.id + "@madeinomangate.com\r\nDTSTART;VALUE=DATE:" + f(e.start_date) + "\r\nDTEND;VALUE=DATE:" + f(e.end_date || e.start_date, 1) + "\r\nSUMMARY:" + e.name_ar + "\r\nLOCATION:" + (e.venue ? e.venue + ", " : "") + e.city + "\r\nURL:" + e.url + "\r\nEND:VEVENT\r\nEND:VCALENDAR"; }
 function gcal(e) { var f = function (d, add) { var x = new Date(d + "T00:00:00"); x.setDate(x.getDate() + (add || 0)); return x.toISOString().slice(0, 10).replace(/-/g, ""); }; return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(e.name_ar) + "&dates=" + f(e.start_date) + "/" + f(e.end_date || e.start_date, 1) + "&location=" + encodeURIComponent((e.venue ? e.venue + ", " : "") + e.city) + "&details=" + encodeURIComponent(e.url); }
 function dlIcs(e) { var u = URL.createObjectURL(new Blob([ics(e)], { type: "text/calendar" })), a = document.createElement("a"); a.href = u; a.download = e.id + ".ics"; document.body.appendChild(a); a.click(); a.remove(); }
 '''
@@ -68,7 +68,7 @@ EV_CSS = COMMON_CSS + '''
 @media (max-width: 1000px) { .evgrid { grid-template-columns: 1fr 1fr; } .evd { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .evgrid { grid-template-columns: 1fr; } .calg .d { min-height: 54px; } .calg .d a { font-size: 0; height: 8px; padding: 0; } }
 '''
-PAGES['events'] = ('المعارض والفعاليات – صنع في قطر', 'media', EV_CSS, '''
+PAGES['events'] = ('المعارض والفعاليات – صنع في عمان', 'media', EV_CSS, '''
 %HERO%
 <main class="wrap pbody2" id="top">
 ''' + _tabs('events') + '''
@@ -95,9 +95,9 @@ function grid() { var q = $("#eq").value.trim(), c = $("#ecity").value, s = $("#
 $("#eq").addEventListener("input", grid); ["#ecity", "#esec"].forEach(function (i) { $(i).addEventListener("change", grid); });
 cal(); grid();
 ''')
-HEROS['events'] = ('e2.jpg', '<a href="media-center.html">المركز الإعلامي</a> › المعارض والفعاليات', 'رزنامة المعارض والفعاليات', 'المعارض والمؤتمرات الصناعية في قطر: الرزنامة الشهرية، والتواريخ، والأماكن، وبيانات المنظّمين.', '')
+HEROS['events'] = ('e2.jpg', '<a href="media-center.html">المركز الإعلامي</a> › المعارض والفعاليات', 'رزنامة المعارض والفعاليات', 'المعارض والمؤتمرات الصناعية في عُمان: الرزنامة الشهرية، والتواريخ، والأماكن، وبيانات المنظّمين.', '')
 
-PAGES['event'] = ('تفاصيل المعرض – صنع في قطر', 'media', EV_CSS, '''
+PAGES['event'] = ('تفاصيل المعرض – صنع في عمان', 'media', EV_CSS, '''
 <section class="phero"><span class="bg" id="evBg" style="background-image:url(img/e2.jpg)"></span><div class="wrap"><nav class="crumb"><a href="home.html">الرئيسية</a> › <a href="events.html">المعارض والفعاليات</a></nav><span class="chip chip-gold" id="evSec" style="align-self:flex-start"></span><h1 id="evT">معرض</h1><p id="evS"></p><div class="acts" id="evA"></div></div></section>
 <main class="wrap pbody2" id="top"><div class="evd" id="evD"></div></main>
 ''', 'window.GEOC = ' + _GEO + ';\n' + EV_JS + r'''
@@ -115,10 +115,10 @@ else {
     + '<div class="card2"><h2>بيانات التواصل</h2><dl style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:0;font-size:.88rem"><dt class="muted">المنظّم</dt><dd style="margin:0;font-weight:700;min-width:0;overflow-wrap:anywhere">' + (e.organizer || "—") + '</dd><dt class="muted">الموقع</dt><dd style="margin:0;min-width:0;overflow-wrap:anywhere"><a href="' + e.url + '" target="_blank" rel="noopener" dir="ltr">' + e.url.replace(/^https?:\/\//, "").replace(/\/$/, "") + ' ↗</a></dd></dl><a class="btn btn-green btn-sm" href="' + gcal(e) + '" target="_blank" rel="noopener">إضافة إلى تقويم Google</a></div></aside>';
   $("#ics").onclick = function () { dlIcs(e); };
   (function tick() { var ms = new Date(e.start_date + "T09:00:00") - new Date(); if (ms < 0) { $("#cd").innerHTML = '<div style="grid-column:1/-1">بدأ الحدث أو انتهى</div>'; return; } var dd = Math.floor(ms / 864e5), hh = Math.floor(ms % 864e5 / 36e5), mm = Math.floor(ms % 36e5 / 6e4), ss = Math.floor(ms % 6e4 / 1e3); $("#cd").innerHTML = [[dd, "يوم"], [hh, "ساعة"], [mm, "دقيقة"], [ss, "ثانية"]].map(function (x) { return '<div><b class="num">' + x[0] + '</b><small>' + x[1] + '</small></div>'; }).join(""); setTimeout(tick, 1000); })();
-  (function () { var c = $("#emap"); if (!c || !window.WORLD) return; var r = c.getBoundingClientRect(), dpr = devicePixelRatio || 1; c.width = r.width * dpr; c.height = r.height * dpr; var x = c.getContext("2d"); x.scale(dpr, dpr); var W = r.width, H = r.height, B = [50.6, 24.4, 51.8, 26.25]; function m(l) { return Math.log(Math.tan(Math.PI / 4 + l * Math.PI / 360)); } var y1 = m(B[3]), y0 = m(B[1]), sc = Math.min(W / (B[2] - B[0]), H / ((y1 - y0) * 180 / Math.PI)) * .92, ox = (W - (B[2] - B[0]) * sc) / 2, oy = (H - (y1 - y0) * 180 / Math.PI * sc) / 2; function P(lo, la) { return [ox + (lo - B[0]) * sc, oy + (y1 - m(la)) * 180 / Math.PI * sc]; }
-    WORLD.forEach(function (f) { x.beginPath(); f.c.forEach(function (poly) { poly.forEach(function (ring) { ring.forEach(function (pt, i) { var p = P(pt[0], pt[1]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }); x.closePath(); }); }); x.fillStyle = f.id === "634" ? "#8A1538" : "#dcd0d4"; x.fill(); x.strokeStyle = "#fff"; x.lineWidth = .6; x.stroke(); });
-    var g = (window.GEOC || {})[e.city]; if (g) { var p = P(g[0], g[1]); x.beginPath(); x.arc(p[0], p[1], 10, 0, 7); x.fillStyle = "rgba(156,111,36,.35)"; x.fill(); x.beginPath(); x.arc(p[0], p[1], 5, 0, 7); x.fillStyle = "#9C6F24"; x.fill(); x.strokeStyle = "#fff"; x.lineWidth = 2; x.stroke(); } })();
-  window.__seoDone = 1; setTimeout(function () { if (window.MIGSEO) MIGSEO(document.title, e.name_ar + " في " + e.city + " من " + e.start_date + (e.end_date ? " إلى " + e.end_date : "") + ".", { "@context": "https://schema.org", "@type": "Event", name: e.name_ar, startDate: e.start_date, endDate: e.end_date || e.start_date, location: { "@type": "Place", name: e.venue || e.city, address: { "@type": "PostalAddress", addressLocality: e.city, addressCountry: "QA" } }, organizer: { "@type": "Organization", name: e.organizer, url: e.url }, image: "https://madeinqatar.qa/" + e.img, eventStatus: "https://schema.org/EventScheduled" }); }, 0);
+  (function () { var c = $("#emap"); if (!c || !window.WORLD) return; var r = c.getBoundingClientRect(), dpr = devicePixelRatio || 1; c.width = r.width * dpr; c.height = r.height * dpr; var x = c.getContext("2d"); x.scale(dpr, dpr); var W = r.width, H = r.height, B = [51.6, 16.4, 60.2, 26.6]; function m(l) { return Math.log(Math.tan(Math.PI / 4 + l * Math.PI / 360)); } var y1 = m(B[3]), y0 = m(B[1]), sc = Math.min(W / (B[2] - B[0]), H / ((y1 - y0) * 180 / Math.PI)) * .92, ox = (W - (B[2] - B[0]) * sc) / 2, oy = (H - (y1 - y0) * 180 / Math.PI * sc) / 2; function P(lo, la) { return [ox + (lo - B[0]) * sc, oy + (y1 - m(la)) * 180 / Math.PI * sc]; }
+    WORLD.forEach(function (f) { x.beginPath(); f.c.forEach(function (poly) { poly.forEach(function (ring) { ring.forEach(function (pt, i) { var p = P(pt[0], pt[1]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }); x.closePath(); }); }); x.fillStyle = f.id === "512" ? "#00843D" : "#dcd0d4"; x.fill(); x.strokeStyle = "#fff"; x.lineWidth = .6; x.stroke(); });
+    var g = (window.GEOC || {})[e.city]; if (g) { var p = P(g[0], g[1]); x.beginPath(); x.arc(p[0], p[1], 10, 0, 7); x.fillStyle = "rgba(210,23,42,.35)"; x.fill(); x.beginPath(); x.arc(p[0], p[1], 5, 0, 7); x.fillStyle = "#D2172A"; x.fill(); x.strokeStyle = "#fff"; x.lineWidth = 2; x.stroke(); } })();
+  window.__seoDone = 1; setTimeout(function () { if (window.MIGSEO) MIGSEO(document.title, e.name_ar + " في " + e.city + " من " + e.start_date + (e.end_date ? " إلى " + e.end_date : "") + ".", { "@context": "https://schema.org", "@type": "Event", name: e.name_ar, startDate: e.start_date, endDate: e.end_date || e.start_date, location: { "@type": "Place", name: e.venue || e.city, address: { "@type": "PostalAddress", addressLocality: e.city, addressCountry: "OM" } }, organizer: { "@type": "Organization", name: e.organizer, url: e.url }, image: "https://www.madeinomangate.com/" + e.img, eventStatus: "https://schema.org/EventScheduled" }); }, 0);
 }
 window.addEventListener("hashchange", function () { location.reload(); });
 ''')

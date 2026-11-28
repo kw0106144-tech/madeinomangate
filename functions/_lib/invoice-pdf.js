@@ -1,14 +1,14 @@
 /* The customer's INVOICE («فاتورة») as a PDF (one A4 page, Arabic, right to left), written here with no library: the blank invoice page
    of tools/invoice/template.py as the background picture, and on top as real text (searchable, copyable), in the template's own font
-   (Cairo): the invoice's values and the platform's bank account (SELLER, tools/invoice/seller.json). Qatar (owner 2026-11-28): no VAT,
+   (Cairo): the invoice's values and the platform's bank account (SELLER, tools/invoice/seller.json). Oman (owner 2026-11-28): no VAT,
    so no VAT line, no VAT number and no tax QR. Arabic is shaped and ordered right to left here.
    invoicePdf(values) -> Uint8Array. The values are the invoice's own data (functions/_lib/invoice-doc.js): nothing is invented here. */
 import { BG, LAYOUT, SELLER, FONTS, AR_FORMS } from "./invoice-assets.js";
 
 const [PW, PH] = LAYOUT.page;
-const COLOR = { text: "0.114 0.114 0.106", brand: "0.541 0.082 0.22", muted: "0.353 0.353 0.345", white: "1 1 1" };   // brand = the site's maroon #8A1538
+const COLOR = { text: "0.114 0.114 0.106", brand: "0.541 0.082 0.22", muted: "0.353 0.353 0.345", white: "1 1 1" };   // brand = the site's maroon #00843D
 /* the seller's own lines: always the issuer's, never a value from the request */
-export const SELLER_VALUES = Object.freeze({ b_name: SELLER.bank.account_name, b_account: SELLER.bank.account_no, b_iban: SELLER.bank.iban,
+export const SELLER_VALUES = Object.freeze({ b_name: SELLER.bank.account_name, b_account: SELLER.bank.account_no, b_iban: SELLER.bank.iban, b_swift: SELLER.bank.swift || "",
   b_bank: SELLER.bank.bank_ar + " – " + SELLER.bank.bank, b_country: SELLER.bank.country_ar + " – " + SELLER.bank.country });
 
 /* ---------- Arabic: contextual forms, lam-alef, right-to-left order ---------- */
@@ -143,7 +143,7 @@ export function invoicePdf(values) {
   const page = add([`<< /Type /Page /Parent ${pages} 0 R /MediaBox [0 0 ${num(PW)} ${num(PH)}] /Resources << /XObject << /Bg ${bgId} 0 R >> /Font << ${fontRes} >> >> /Contents ${contentId} 0 R >>`]);
   objs[pages - 1] = [`<< /Type /Pages /Kids [${page} 0 R] /Count 1 >>`];
   objs[catalog - 1] = [`<< /Type /Catalog /Pages ${pages} 0 R >>`];
-  const info = add([`<< /Title (${String(values.no || "Invoice").replace(/[^A-Za-z0-9 -]/g, "")} - Invoice - Made in Qatar Gate) /Author (${SELLER.name_en.replace(/[^A-Za-z0-9 .&-]/g, "")}) /Producer (madeinqatar.qa) >>`]);
+  const info = add([`<< /Title (${String(values.no || "Invoice").replace(/[^A-Za-z0-9 -]/g, "")} - Invoice - Made in Oman Gate) /Author (${SELLER.name_en.replace(/[^A-Za-z0-9 .&-]/g, "")}) /Producer (madeinomangate.com) >>`]);
 
   const chunks = [enc("%PDF-1.7\n%\xE2\xE3\xCF\xD3\n")]; let off = chunks[0].length; const xref = [];
   objs.forEach((parts, i) => {

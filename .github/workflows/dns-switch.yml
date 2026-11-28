@@ -1,6 +1,6 @@
 name: dns-switch
 
-# Manual only: points madeinqatar.qa and www at the Pages project (deploy/dns-switch.py). "check" reads only; "apply" replaces ONLY the
+# Manual only: points madeinomangate.com and www at the Pages project (deploy/dns-switch.py). "check" reads only; "apply" replaces ONLY the
 # A / AAAA / CNAME records of @ and www (MX, TXT and all other records are never touched); Workers routes are removed only when listed.
 # "drop-v-redirect" deletes only the zone rule that adds the "_v" cache-busting query (owner approval 2026-11-28).
 on:

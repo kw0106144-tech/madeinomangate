@@ -1,7 +1,7 @@
--- Made in Qatar Gate — D1 database mqa-db (binding DB): registrations, requests, invoices and N-Genius payments.
--- Applied by .github/workflows/deploy-site.yml on every deploy (wrangler d1 execute mqa-db --remote --file schema/<file>.sql),
+-- Made in Oman Gate — D1 database mom-db (binding DB): registrations, requests, invoices and N-Genius payments.
+-- Applied by .github/workflows/deploy-site.yml on every deploy (wrangler d1 execute mom-db --remote --file schema/<file>.sql),
 -- so every statement is additive and idempotent: CREATE … IF NOT EXISTS / INSERT OR IGNORE only. Never DROP, DELETE, UPDATE or ALTER here;
--- a column added later goes in its own new file. Amounts are integers in dirhams (1/100 QAR) (1 QAR = 100 fils). No card data is ever stored.
+-- a column added later goes in its own new file. Amounts are integers in hundredths of a rial (1/100 OMR; N-Genius receives baisa, 1/1000). No card data is ever stored.
 
 -- small shared helpers (prefixed so another schema file cannot collide with them)
 CREATE TABLE IF NOT EXISTS mqa_meta (          -- k = 'ip_salt': random salt for the network hashes when AUTH_SECRET is not set
@@ -22,7 +22,7 @@ CREATE INDEX IF NOT EXISTS mqa_rl_exp ON mqa_rl(exp);
 -- every form sent to the platform: signup (registration), rfq, contact
 CREATE TABLE IF NOT EXISTS inquiries (
   id            TEXT PRIMARY KEY,               -- random 16
-  ref           TEXT NOT NULL UNIQUE,           -- MQA-<yyyy>-<000001>, shown to the sender
+  ref           TEXT NOT NULL UNIQUE,           -- MOM-<yyyy>-<000001>, shown to the sender
   kind          TEXT NOT NULL CHECK (kind IN ('signup', 'rfq', 'contact')),
   status        TEXT NOT NULL DEFAULT 'received',
   name          TEXT NOT NULL DEFAULT '',
@@ -30,13 +30,13 @@ CREATE TABLE IF NOT EXISTS inquiries (
   email         TEXT NOT NULL DEFAULT '',
   email_key     TEXT NOT NULL DEFAULT '',       -- lower case, for lookups and limits
   phone         TEXT NOT NULL DEFAULT '',
-  municipality       TEXT NOT NULL DEFAULT '',       -- DOH RAY WAK KHO SHA USL DAA SHH
+  governorate       TEXT NOT NULL DEFAULT '',       -- MCT DHO MUS BUR DAK BTN BTS SHS SHN DHA WUS
   plan          TEXT NOT NULL DEFAULT '',       -- signup: profile | basic | premium | partner | strategic
   subject       TEXT NOT NULL DEFAULT '',
   message       TEXT NOT NULL DEFAULT '',
   payload_json  TEXT NOT NULL DEFAULT '{}',     -- the validated form fields (no card data, no files)
   lang          TEXT NOT NULL DEFAULT 'ar',
-  source        TEXT NOT NULL DEFAULT 'form',   -- form | maryam
+  source        TEXT NOT NULL DEFAULT 'form',   -- form | reem
   page          TEXT NOT NULL DEFAULT '',
   ip_hash       TEXT NOT NULL DEFAULT '',       -- keyed hash of the sender's network (never the address itself)
   client_key    TEXT NOT NULL DEFAULT '',       -- the browser's one-time key: a repeated send returns the first answer
@@ -58,11 +58,11 @@ CREATE TABLE IF NOT EXISTS invoices (
   plan_name_ar  TEXT NOT NULL DEFAULT '',         -- frozen at issue
   plan_name_en  TEXT NOT NULL DEFAULT '',
   period_days   INTEGER NOT NULL DEFAULT 365,
-  net_minor     INTEGER NOT NULL,               -- fils
+  net_minor     INTEGER NOT NULL,               -- 1/100 OMR
   vat_bp        INTEGER NOT NULL,               -- basis points: 500 = 5 %
   vat_minor     INTEGER NOT NULL,
   total_minor   INTEGER NOT NULL,
-  currency      TEXT NOT NULL DEFAULT 'QAR',
+  currency      TEXT NOT NULL DEFAULT 'OMR',
   status        TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'paid', 'void', 'refunded')),
   pay_token     TEXT NOT NULL UNIQUE,           -- 32-character secret of the payment link pay.html#inv=<token>
   issued_at     TEXT NOT NULL,
@@ -86,7 +86,7 @@ CREATE TABLE IF NOT EXISTS payments (
   provider_ref  TEXT NOT NULL DEFAULT '',       -- N-Genius order reference
   provider_txn  TEXT NOT NULL DEFAULT '',       -- N-Genius payment id
   amount_minor  INTEGER NOT NULL,
-  currency      TEXT NOT NULL DEFAULT 'QAR',
+  currency      TEXT NOT NULL DEFAULT 'OMR',
   status        TEXT NOT NULL DEFAULT 'created' CHECK (status IN ('created', 'redirected', 'pending', 'paid', 'failed', 'cancelled')),
   raw_status    TEXT NOT NULL DEFAULT '',
   error         TEXT NOT NULL DEFAULT '',

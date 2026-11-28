@@ -1,4 +1,4 @@
-/* Maryam's web hunt: the PURE rules (port of madeinegyptgate worker/src/web-classify.js, without its lookup-terms synonym groups).
+/* Reem's web hunt: the PURE rules (port of madeinegyptgate worker/src/web-classify.js, without its lookup-terms synonym groups).
    What a web page is for a SELLER — an official tender, a buyer's RFQ, a company that could buy, a list of such companies, a new project
    that will need the product, news — or nothing (a competitor, a job ad, a shop, a reference page); whether it is about the seller's
    product at all; the product's names for the search templates. No I/O, no LLM, deterministic. Used by websearch.js and webhunt.js.

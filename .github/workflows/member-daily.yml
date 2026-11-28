@@ -1,14 +1,14 @@
 name: member-daily
 
-# «التقرير اليومي للأعضاء» (functions/_lib/member-daily.js): every day at 10:00 Qatar (07:00 UTC) the platform e-mails each registered member
+# «التقرير اليومي للأعضاء» (functions/_lib/member-daily.js): every day at 10:00 Oman (06:00 UTC) the platform e-mails each registered member
 # whose plan is in force the NEW opportunities and news that match his activity, and his own activity on the platform (nothing new → no
-# e-mail). The endpoint is public and idempotent (never before 10:00 Qatar, never twice a day to a member, only new items, never to an address
+# e-mail). The endpoint is public and idempotent (never before 10:00 Oman, never twice a day to a member, only new items, never to an address
 # that pressed «إيقاف»); it handles up to 25 members a call and answers more:true while some are left, so this job calls it until done.
-# A partner member gets this report inside Jassim's 06:15 e-mail instead (jassim-daily.yml): one daily e-mail for him.
+# A partner member gets this report inside Salem's 06:15 e-mail instead (salem-daily.yml): one daily e-mail for him.
 # No secret is needed here.
 on:
   schedule:
-    - cron: "0 7 * * *"
+    - cron: "0 6 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -28,7 +28,7 @@ jobs:
           set -e
           echo "### التقرير اليومي للأعضاء" >> "$GITHUB_STEP_SUMMARY"
           for i in $(seq 1 40); do
-            out=$(curl -fsS --max-time 120 -X POST -H "Content-Type: application/json" -d '{}' "https://madeinqatar.qa/api/mail/daily-run?limit=25")
+            out=$(curl -fsS --max-time 120 -X POST -H "Content-Type: application/json" -d '{}' "https://www.madeinomangate.com/api/mail/daily-run?limit=25")
             echo "$out"
             echo '```' >> "$GITHUB_STEP_SUMMARY"; echo "$out" >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
             case "$out" in *'"more":true'*) sleep 2 ;; *) break ;; esac

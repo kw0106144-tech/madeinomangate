@@ -25,7 +25,7 @@ export class D1 {
   async batch(stmts) { this.db.exec("BEGIN"); try { const out = stmts.map(s => s._runSync()); this.db.exec("COMMIT"); return out.map(() => ({ success: true })); } catch (e) { this.db.exec("ROLLBACK"); throw e; } }
 }
 
-export const ORIGIN = "https://madeinqatargate.pages.dev";
+export const ORIGIN = "https://madeinomangate.pages.dev";
 export function req(path, { method = "GET", body, token, headers = {}, ip = "203.0.113.7" } = {}) {
   const h = { "CF-Connecting-IP": ip, ...headers };
   if (body !== undefined) h["Content-Type"] = "application/json";

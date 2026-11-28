@@ -34,7 +34,7 @@ _COUNT_KIND = [  # (kind, the word after the number), first match wins
     ('zones', r'منطقة صناعية وحرة|مناطق صناعية وحرة'),
     ('dir', r'منشآت|منشأة|مصانع|مصنعاً|مصنع|شركات|شركة'),
 ]
-_COUNT_KEYS = {'dir': ('N_DIR', 'N_DIR_FLOOR', 'N_FAC', 'N_PUB'), 'prod': ('N_PROD', 'N_PROD_FLOOR'),
+_COUNT_KEYS = {'dir': ('N_DIR', 'N_DIR_FLOOR', 'N_FAC', 'N_PUB'), 'prod': ('N_PROD', 'N_PROD_FLOOR', 'N_XPROD', 'N_MPROD'),
                'tend': ('N_TEND', 'N_TEND_FLOOR', 'N_ALL', 'N_OPEN'), 'rfq': ('N_RFQ', 'N_RFQ_FLOOR', 'N_ALL', 'N_OPEN'),
                'award': ('N_AWARDS',), 'proj': ('N_PROJ',), 'news': ('N_NEWS',), 'zones': ('N_ZONES',)}
 _CNUM = r'(?<![\w.,/:\-])([0-9٠-٩][0-9٠-٩,٬]*)(\s*ألف)?(\s*\+)?\s*'
@@ -89,14 +89,14 @@ def check_counts(out, pages, allow, errors):
 # approved figures and words that are not platform counts (page regex, text regex, why); a stale entry is reported, never silently kept
 COUNT_ALLOW = [
     (r'^(home|index|register)\.html$', r'(?:حتى |["«] *)\d+ منتج', 'plan limits of the plan cards (data/plan.js), not a count'),
-    (r'^(cities|region)\.html$', r'(?:أكثر من|نحو|تستضيف أكثر من|عبر) [\d,]+(?: ألف)? (?:شركة|مصنع)', "a zone's or a municipality's own published figure, not a platform count"),
+    (r'^(cities|region)\.html$', r'(?:أكثر من|نحو|تستضيف أكثر من|عبر) [\d,]+(?: ألف)? (?:شركة|مصنع)', "a zone's or a governorate's own published figure, not a platform count"),
     (r'^company-[a-z0-9-]+\.html$', r'.', "a company's own figure in its profile (data/factories.js, data/oldfac.js: its description and products), not a platform count"),
 ]
 check_counts(out, [(f, open(os.path.join(out, f), encoding='utf-8', errors='replace').read()) for f in sorted(os.listdir(out)) if f.endswith('.html')], COUNT_ALLOW, errors)
 # ---- official contacts of the public-source directory companies (owner decision 2026-11-28): data/factories.js MIGFAC may carry
 # official_tel (a switchboard / landline / toll-free number, never a mobile) and official_email (a generic company mailbox on the
 # company's own website domain, never a person's address), each with the pages it comes from (sources). Anything else is refused.
-_GEN = set("info sales contact contactus contact-us enquiry enquiries inquiry inquiries office export exports marketing procurement purchasing business bd trade orders order customerservice customer.service customercare cs support hello mail admin reception general qatar doha connect".split())
+_GEN = set("info sales contact contactus contact-us enquiry enquiries inquiry inquiries office export exports marketing procurement purchasing business bd trade orders order customerservice customer.service customercare cs support hello mail admin reception general oman muscat connect".split())
 def check_contacts(out, errors):
     p = os.path.join(out, 'data', 'factories.js')
     if not os.path.exists(p):
@@ -114,8 +114,8 @@ def check_contacts(out, errors):
         if t:
             n += 1
             d = re.sub(r'\D', '', t)
-            if not re.match(r'^(9744\d{7}|800\d{4,8})$', d):
-                errors.append('contacts: %s official_tel %r is not a Qatar landline (+974 4…), switchboard or toll-free number (mobiles never)' % (nm, t))
+            if not re.match(r'^(9682\d{7}|800\d{4,8})$', d):
+                errors.append('contacts: %s official_tel %r is not an Oman landline (+968 2…), switchboard or toll-free number (mobiles never)' % (nm, t))
         if e:
             n += 1
             m = re.match(r'^([a-z0-9._-]+)@([a-z0-9.-]+\.[a-z]{2,})$', e)
@@ -150,7 +150,7 @@ def check_seo(out, errors):
     if not locs: errors.append('seo: the sitemap is missing or empty')
     if len(locs) != len(set(locs)): errors.append('seo: the sitemap lists an address twice')
     for u in locs:
-        k = re.sub(r'^https://madeinqatar\.qa/', '', u) or 'home'
+        k = re.sub(r'^https://www\.madeinomangate\.com/', '', u) or 'home'
         if k.endswith('.html') or '#' in u or '?' in u: errors.append('seo: sitemap address that redirects or carries a fragment: ' + u); continue
         h = built.get(k)
         if h is None: errors.append('seo: sitemap address without a page: ' + u); continue
@@ -158,7 +158,7 @@ def check_seo(out, errors):
         c = re.search(r'<link rel="canonical" href="([^"]+)"', h)
         if not c or c.group(1) != u: errors.append('seo: %s: canonical %s is not its sitemap address' % (k, c.group(1) if c else 'missing'))
     rb = os.path.join(out, 'robots.txt')
-    if not os.path.exists(rb) or 'Sitemap: https://madeinqatar.qa/sitemap.xml' not in open(rb, encoding='utf-8').read(): errors.append('seo: robots.txt without the sitemap line')
+    if not os.path.exists(rb) or 'Sitemap: https://www.madeinomangate.com/sitemap.xml' not in open(rb, encoding='utf-8').read(): errors.append('seo: robots.txt without the sitemap line')
     if not os.path.exists(os.path.join(out, 'llms.txt')): errors.append('seo: llms.txt is missing')
     print('check: seo: %d sitemap addresses, %d pages with JSON-LD' % (len(locs), sum(1 for h in built.values() if 'application/ld+json' in h)) if not [e for e in errors if e.startswith('seo:')] else 'check: seo: REFUSED')
 check_seo(out, errors)
@@ -182,6 +182,42 @@ def check_bank(out, errors):
     if hits: errors.append('bank: the bank account is outside the payment page and the invoice: ' + ', '.join(sorted(hits)[:10]))
     print('check: bank account: only data/bank.js (the payment page)' if not hits else 'check: bank account: REFUSED')
 check_bank(out, errors)
+# ---- no leftover of the Qatar platform this one was copied from (owner 2026-11-28): no Qatar name, currency, bank, operator or domain
+# in any page, data file, text file or the Functions' generated data. Only a list that names all six GCC states (or the platform's
+# sister platforms) may say «قطر» / Qatar; such a line is recognised by the other five states' names next to it. The bank account of an
+# old invoice the owner sent by mistake (not the platform's) is refused everywhere too.
+_LEAK = re.compile(r'(?<![\u0621-\u064A])[وبلفك]?(?:قطر(?:ي|ية|يين|يون|يا|ياً)?|القطري(?:ة|ين|ون)?)(?![\u0621-\u064A])|Qatar|QATAR|\bQAR\b|\bQNB\b|Alethadi|المركز الاتحادي|madeinqatar|%D9%82%D8%B7%D8%B1|ORANGE INVESTMENT|0312062986650019|BMUSOMRXXXX', re.I)
+_GCC_NAMES = [r'السعودية|Saudi', r'الكويت|Kuwait', r'البحرين|Bahrain', r'الإمارات|الامارات|\bUAE\b|Emirates']
+_LEAK_SKIP = {'data/world.js'}   # the world map's country outlines name every country
+_DICT_ALLOW = set(l.strip() for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'leak-allow.txt'), encoding='utf-8') if l.strip() and not l.startswith('#'))
+def _dict_key(ctx, mid):
+    """the Arabic key of the dictionary entry ("key":"value") that holds ctx[mid]"""
+    i = ctx.rfind('","', 0, mid); i = ctx.rfind('{"', 0, mid) if i < 0 else i
+    seg = ctx[i + 3 if ctx[i:i + 3] == '","' else i + 2:]
+    return seg.split('":"', 1)[0]
+def _leak_ok(word, ctx, rel, mid=0):
+    """a GCC list (three of the other GCC states named next to it) or the dictionary's own entry for the country name"""
+    if not re.search(r'قطر|qatar', word, re.I) and word.lower() != 'madeinqatar': return False
+    if rel.endswith('i18n-en.js'):
+        return _dict_key(ctx, mid) in _DICT_ALLOW
+    return sum(1 for rx in _GCC_NAMES if re.search(rx, ctx)) >= 3
+def check_leaks(roots, errors):
+    hits = []
+    for base in roots:
+        for d, _, fs in os.walk(base):
+            for f in fs:
+                if not re.search(r'\.(html|js|mjs|json|txt|xml|css|md|webmanifest)$', f): continue
+                fp = os.path.join(d, f); rel = os.path.relpath(fp, base)
+                if rel in _LEAK_SKIP: continue
+                t = open(fp, encoding='utf-8', errors='replace').read()
+                for m in _LEAK.finditer(t):
+                    w = 1000 if not rel.endswith('i18n-en.js') else 400
+                    lo = max(0, m.start() - w)
+                    if _leak_ok(m.group(0), t[lo:m.end() + w], rel, m.start() - lo): continue
+                    hits.append('%s: «%s»' % (rel, t[max(0, m.start() - 40):m.end() + 40].replace('\n', ' ')))
+    if hits: errors.append('leak: a Qatar leftover (or the wrong bank account) is in the output:\n    ' + '\n    '.join(hits[:25]) + ('\n    … %d more' % (len(hits) - 25) if len(hits) > 25 else ''))
+    print('check: Qatar leftovers: none' if not hits else 'check: Qatar leftovers: REFUSED (%d)' % len(hits))
+check_leaks([out] + [x for x in sys.argv[2:] if os.path.isdir(x)], errors)
 if n > LIMIT_FILES:
     errors.append('too many files: %d' % n)
 idx = os.path.join(out, 'index.html')

@@ -1,4 +1,4 @@
-/* Member accounts of Made in Qatar Gate: sign-in with a one-time 6-digit code by e-mail (no passwords), sessions, the member.
+/* Member accounts of Made in Oman Gate: sign-in with a one-time 6-digit code by e-mail (no passwords), sessions, the member.
    Ported from Made in Egypt Gate's worker/src/auth.js with the same security properties.
 
    Endpoints (functions/api/auth/[[path]].js, functions/api/me/[[path]].js; JSON, Cache-Control: no-store):
@@ -38,7 +38,7 @@ export const PLANS = Object.freeze(["visitor", "profile", "basic", "premium", "p
 const CODE_MIN = 10, MAX_ATTEMPTS = 5, TOKEN_DAYS = 30;
 const CODES_PER_EMAIL_HOUR = 5, CODES_PER_EMAIL_DAY = 10, CODES_PER_IP_HOUR = 20, CODES_GLOBAL_HOUR = 300;
 const VERIFY_PER_IP_10MIN = 30, ATTEMPTS_PER_EMAIL_DAY = 15;
-const SITE_NAME_AR = "منصة صنع في قطر", SITE_NAME_EN = "Made in Qatar Gate";
+const SITE_NAME_AR = "منصة صنع في عمان", SITE_NAME_EN = "Made in Oman Gate";
 
 /* ---------- small helpers ---------- */
 const enc = new TextEncoder();

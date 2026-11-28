@@ -25,8 +25,8 @@ export const PLAN_MARKETS = Object.freeze({ visitor: [], profile: [], basic: ["l
 export const KINDS = Object.freeze(["tend", "rfq", "rt", "ri", "aw", "pr", "nw", "web"]);
 export const NEED = "basic", REGISTER = "register.html#basic";
 export const MEMBERS_ONLY_HINT = Object.freeze({
-  ar: "تفاصيل هذي الفرص (الجهة الطارحة، رابط المصدر، المستندات، القيمة، بيانات التواصل) لأعضاء المنصة المشتركين فقط، من الباقة الأساسية فأعلى. قولي العنوان والبلدية والموعد فقط، وادعي العميل يسجّل عشان يشوف التفاصيل (maryam_navigate page=register plan=basic).",
-  en: "The details of these opportunities (issuing entity, source link, documents, value, contacts) are for the platform's paying members only, Basic plan or above. Say only the title, municipality and deadline, and invite the customer to register to see the details (maryam_navigate page=register plan=basic).",
+  ar: "تفاصيل هذي الفرص (الجهة الطارحة، رابط المصدر، المستندات، القيمة، بيانات التواصل) لأعضاء المنصة المشتركين فقط، من الباقة الأساسية فأعلى. قولي العنوان والمحافظة والموعد فقط، وادعي العميل يسجّل عشان يشوف التفاصيل (reem_navigate page=register plan=basic).",
+  en: "The details of these opportunities (issuing entity, source link, documents, value, contacts) are for the platform's paying members only, Basic plan or above. Say only the title, governorate and deadline, and invite the customer to register to see the details (reem_navigate page=register plan=basic).",
 });
 
 /* the build's data (functions/_gen/opps.js); tests set their own with setOppsData */

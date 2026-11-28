@@ -1,11 +1,11 @@
-/* E-mail delivery for Made in Qatar Gate (Resend, https://resend.com). Reused from Made in Egypt Gate's worker/src/email-center.js
+/* E-mail delivery for Made in Oman Gate (Resend, https://resend.com). Reused from Made in Egypt Gate's worker/src/email-center.js
    (viaResend): one POST https://api.resend.com/emails with an Idempotency-Key, a text AND an HTML body.
    Key: the Pages secret RESEND_API_KEY (copied from the repository's GitHub secrets by the deploy workflow). Without it mailOn() is
    false and nothing is sent (functions/_lib/auth.js answers 503 mail_off).
-   Sender: «منصة صنع في قطر» <no-reply@madeinqatar.qa> — the owner must verify madeinqatar.qa in his Resend account
+   Sender: «منصة صنع في عمان» <no-reply@madeinomangate.com> — the owner must verify madeinomangate.com in his Resend account
    (Resend → Domains: the SPF / DKIM records it shows go into the domain's DNS), else Resend refuses every message (403).
    Never logs an address, a subject or a body: only the provider's status. */
-export const SENDER = Object.freeze({ name: "منصة صنع في قطر", email: "no-reply@madeinqatar.qa" });
+export const SENDER = Object.freeze({ name: "منصة صنع في عمان", email: "no-reply@madeinomangate.com" });
 const RESEND_URL = "https://api.resend.com/emails";
 
 export const mailOn = env => !!String((env && env.RESEND_API_KEY) || "").trim();
@@ -16,7 +16,7 @@ export const fmtFrom = f => { const n = String((f && f.name) || "").replace(/["\
 
 /* what the owner's daily report says about a message (functions/_lib/owner-report.js): its kind from the id, one line of what it was.
    A sign-in code is never written down (the subject holds it). */
-const KIND_OF = [[/^code-/, "signin_code"], [/^inq-/, "inquiry"], [/^jassim-daily-/, "jassim_daily"], [/^jassim-/, "jassim_mail"], [/^proof-/, "bank_proof"],
+const KIND_OF = [[/^code-/, "signin_code"], [/^inq-/, "inquiry"], [/^salem-daily-/, "salem_daily"], [/^salem-/, "salem_mail"], [/^proof-/, "bank_proof"],
   [/^act-/, "activation"], [/^rej-/, "transfer_rejected"], [/^guard-/, "guard_alert"]];
 export function logLine(m) {
   const id = String((m && m.id) || ""), k = (m && m.log && m.log.kind) || (KIND_OF.find(x => x[0].test(id)) || [0, "other"])[1];
@@ -28,7 +28,7 @@ const line1 = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f
 async function logMail(env, m, r) {
   try {
     if (!env || !env.DB || typeof env.DB.prepare !== "function" || (m && m.log === false)) return;
-    const l = logLine(m), t = new Date().toISOString(), day = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
+    const l = logLine(m), t = new Date().toISOString(), day = new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10);
     await env.DB.prepare("INSERT INTO mail_log (day, kind, to_email, company, what, status, provider_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
       .bind(day, l.kind, line1(m.to, 254).toLowerCase(), l.company, l.what, r.sent ? "sent" : "failed", r.sent ? r.id : line1(r.error, 60), t).run();
   } catch (e) { /* the table comes with the deploy; a message is never held back by its log */ }
@@ -53,7 +53,7 @@ async function deliver(env, m) {
     const r = await fetch(RESEND_URL, {
       method: "POST", signal: ctl.signal,
       headers: { Authorization: "Bearer " + String(env.RESEND_API_KEY).trim(), "Content-Type": "application/json", ...(m.id ? { "Idempotency-Key": clip(m.id, 200) } : {}) },
-      body: JSON.stringify({ from: fmtFrom(SENDER), to: [m.to], reply_to: m.replyTo || String((env && env.MAIL_REPLY_TO) || "info@madeinqatar.qa"), subject: clip(m.subject, 200), text: m.text, html: m.html, ...(att ? { attachments: att } : {}), ...(Object.keys(hdr).length ? { headers: hdr } : {}) }),
+      body: JSON.stringify({ from: fmtFrom(SENDER), to: [m.to], reply_to: m.replyTo || String((env && env.MAIL_REPLY_TO) || "info@madeinomangate.com"), subject: clip(m.subject, 200), text: m.text, html: m.html, ...(att ? { attachments: att } : {}), ...(Object.keys(hdr).length ? { headers: hdr } : {}) }),
     });
     let j = {}; try { j = (await r.json()) || {}; } catch (e) { /* empty body */ }
     if (!r.ok || !j.id) { console.warn("mail: resend refused", r.status, clip(j.name || "", 60)); return { sent: false, error: "resend " + r.status }; }
@@ -67,8 +67,8 @@ async function deliver(env, m) {
 /* a bilingual message: the visitor's language first, the other one under it (text and branded HTML).
    Optional: code (a sign-in code shown big), button {url, ar, en} (one call to action). The HTML is table-based with inline styles,
    so it renders the same in Gmail, Outlook and phone mail apps; the logo is the site's own image. */
-const LOGO = "https://madeinqatargate.pages.dev/img/logo-site.png";
-const C = { green: "#5E0F27", red: "#9C6F24", ink: "#1F2937", muted: "#6B7280", line: "#E5E7EB", bg: "#F3F6F4" };
+const LOGO = "https://madeinomangate.pages.dev/img/logo-site.png";
+const C = { green: "#005A2B", red: "#D2172A", ink: "#1F2937", muted: "#6B7280", line: "#E5E7EB", bg: "#F3F6F4" };
 const para = s => esc(s).replace(/\r?\n\r?\n/g, "</p><p style=\"margin:0 0 14px\">").replace(/\r?\n/g, "<br>");
 export function bilingual({ lang, ar, en, footAr, footEn, code, button, stop }) {
   const first = lang === "en" ? "en" : "ar", second = first === "en" ? "ar" : "en", TXT = { ar, en };
@@ -90,14 +90,14 @@ export function bilingual({ lang, ar, en, footAr, footEn, code, button, stop }) 
   const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>`
     + `<body style="margin:0;padding:0;background:${C.bg}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.bg};padding:24px 12px"><tr><td align="center">`
     + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;border-radius:16px;overflow:hidden;border:1px solid ${C.line}">`
-    + `<tr><td style="background:#fff;padding:18px 28px;border-bottom:4px solid ${C.green};text-align:center"><img src="${LOGO}" width="150" height="73" alt="منصة صنع في قطر · Made in Qatar Gate" style="display:inline-block;border:0;max-width:150px;height:auto"></td></tr>`
+    + `<tr><td style="background:#fff;padding:18px 28px;border-bottom:4px solid ${C.green};text-align:center"><img src="${LOGO}" width="150" height="73" alt="منصة صنع في عمان · Made in Oman Gate" style="display:inline-block;border:0;max-width:150px;height:auto"></td></tr>`
     + `<tr>${block(first)}</tr>`
     + `<tr><td style="padding:0 28px"><div style="border-top:1px solid ${C.line}"></div></td></tr>`
     + `<tr>${block(second)}</tr>`
     + `<tr><td style="background:#F9FAFB;border-top:1px solid ${C.line};padding:16px 28px;${font};font-size:12px;line-height:1.7;color:${C.muted}">`
     + `<div dir="rtl" style="text-align:right">${esc(footAr)}</div><div dir="ltr" style="text-align:left">${esc(footEn)}</div>`
     + (stop && stop.url ? `<div style="text-align:center;margin-top:8px"><a href="${esc(stop.url)}" style="color:${C.muted};text-decoration:underline">${esc(stop.ar)}</a> · <a href="${esc(stop.url)}" style="color:${C.muted};text-decoration:underline" dir="ltr">${esc(stop.en)}</a></div>` : "")
-    + `<div style="text-align:center;margin-top:8px"><a href="tel:+97444023000" style="color:${C.green};text-decoration:none" dir="ltr">+974 4402 3000</a> · <a href="mailto:info@madeinqatar.qa" style="color:${C.green};text-decoration:none">info@madeinqatar.qa</a></div></td></tr>`
+    + `<div style="text-align:center;margin-top:8px"><a href="tel:+96897400082" style="color:${C.green};text-decoration:none" dir="ltr">+968 9740 0082</a> · <a href="mailto:info@madeinomangate.com" style="color:${C.green};text-decoration:none">info@madeinomangate.com</a></div></td></tr>`
     + `</table></td></tr></table></body></html>`;
   return { text, html };
 }

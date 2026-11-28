@@ -5,7 +5,7 @@ Every input item must be real and verified (see tools/daily_media/PLAYBOOK.md); 
 and writes. Usage (repo root): python3 -I tools/daily_media/merge.py . <dir with new-*.json and / or market.json>"""
 import json, re, sys, os, datetime, urllib.request
 REPO, M = sys.argv[1], sys.argv[2]
-TODAY = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=4)).strftime('%Y-%m-%d')  # Qatar date
+TODAY = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=4)).strftime('%Y-%m-%d')  # Oman date
 AR = re.compile(r'[\u0600-\u06FF]')
 PHONE = re.compile(r'(\+?\d[\d \-]{8,}\d)')
 MAIL = re.compile(r'[\w.+-]+@[\w-]+\.[\w.]+')
@@ -14,9 +14,10 @@ TAILS = {}
 def load_js(path, var):
     """line 1 = comment, line 2 = window.VAR=<JSON>; — any later lines (data/real.js: REAL_OPPALIAS) are kept as they are"""
     s = open(path, encoding='utf-8').read()
-    head, rest = s.split('\n', 1)
-    line, _, tail = rest.partition('\n')
     pre = 'window.%s=' % var
+    lines = s.split('\n')
+    i = next(k for k, l in enumerate(lines) if l.startswith(pre))   # the header comment may span several lines
+    head, line, tail = '\n'.join(lines[:i]), lines[i], '\n'.join(lines[i + 1:])
     assert line.startswith(pre), path
     TAILS[path] = tail
     return head, json.loads(line[len(pre):].rstrip().rstrip(';'))
@@ -43,7 +44,7 @@ vhead, V = load_js(REPO + '/data/videos.js', 'MIGVIDS')
 added = {'news': 0, 'awards': 0, 'projects': 0, 'events': 0, 'videos': 0, 'dict': 0}
 drop = []
 MISS = []
-REGS = ('DOH', 'RAY', 'WAK', 'KHO', 'SHA', 'USL', 'DAA', 'SHH')
+REGS = ('MCT', 'DHO', 'MUS', 'BUR', 'DAK', 'BTN', 'BTS', 'SHS', 'SHN', 'DHA', 'WUS')
 
 NUM = re.compile(r'[0-9\u0660-\u0669][0-9\u0660-\u0669,.:%/\-]*')
 def tr(ar, en):
@@ -59,11 +60,11 @@ def tr(ar, en):
     if ar not in D:
         D[ar] = en; added['dict'] += 1
 
-CUR, CUR_CODE, AWARD_KEY = 'estimated_value_aed', 'QAR', 'value_aed_million'  # the template's key names; the amounts are in QAR
+CUR, CUR_CODE, AWARD_KEY = 'estimated_value_aed', 'OMR', 'value_aed_million'  # the template's key names; the amounts are in OMR
 AWARD_EXTRA = lambda v, vm, cur, a: {'value_sar_million': v}   # the old field name some page code still reads
 KIND_STORE = {'gov': 'gov', 'semi-gov': 'semi-gov', 'private': 'pvt'}   # «pvt» = private buyer (the dashboard's private / RFQ tab)
-COUNTRY_EN = 'Qatar'
-GCC = ('Qatar', 'Saudi Arabia', 'Kuwait', 'Qatar', 'Bahrain', 'Oman')
+COUNTRY_EN = 'Oman'
+GCC = ('Oman', 'Saudi Arabia', 'Kuwait', 'United Arab Emirates', 'Bahrain', 'Qatar')
 EN_RULE = lambda t: None
 # ---- procurement (owner 2026-11-28): every day, tenders (government / semi-government), RFQs and procurement requests (public and
 # private) and contract awards (public and private), for three markets: local (this country), Gulf (the other GCC countries) and
@@ -176,12 +177,12 @@ PJ = REPO + '/data/projects.js'
 pj_lines = open(PJ, encoding='utf-8').read().split('\n')
 PJI = [i for i, l in enumerate(pj_lines) if l.startswith('MIG.PROJECTS_REAL = ')][0]
 P = json.loads(pj_lines[PJI][len('MIG.PROJECTS_REAL = '):].rstrip().rstrip(';'))
-REGNAME = {'DOH': 'الدوحة', 'RAY': 'الريان', 'WAK': 'الوكرة', 'KHO': 'الخور والذخيرة', 'SHA': 'الشمال', 'USL': 'أم صلال', 'DAA': 'الضعاين', 'SHH': 'الشحانية'}
+REGNAME = {'MCT': 'مسقط', 'DHO': 'ظفار', 'MUS': 'مسندم', 'BUR': 'البريمي', 'DAK': 'الداخلية', 'BTN': 'شمال الباطنة', 'BTS': 'جنوب الباطنة', 'SHS': 'جنوب الشرقية', 'SHN': 'شمال الشرقية', 'DHA': 'الظاهرة', 'WUS': 'الوسطى'}
 SECT = ["سكني", "تجاري", "بنية تحتية", "صناعي", "صحي", "تعليمي", "ضيافة وسياحة", "طاقة ومرافق"]
 for l in pj_lines:
     if l.startswith('MIG.SECTORS = '): SECT = json.loads(l[len('MIG.SECTORS = '):].rstrip().rstrip(';'))
 seen_p = set(p[15] for p in P) | set(clean(p[1]) for p in P)
-nxt = max(int(p[0][1:]) for p in P) + 1
+nxt = max([int(p[0][1:]) for p in P] or [0]) + 1
 for p in read('new-projects.json'):
     name, url, date, upd = clean(p.get('name_ar')), clean(p.get('source_url')), clean(p.get('update_date')), clean(p.get('update_ar'))
     why = None
@@ -214,7 +215,7 @@ for e in sorted(read('new-events.json'), key=lambda e: e.get('start_date', '')):
     elif sd <= TODAY: why = 'past/today'
     elif ed < sd: why = 'end before start'
     elif e['id'] in seen_ev or e['name_en'].lower() in seen_ev: why = 'duplicate'
-    elif e.get('region_code') not in ('DOH', 'RAY', 'WAK', 'KHO', 'SHA', 'USL', 'DAA', 'SHH'): why = 'region'
+    elif e.get('region_code') not in ('MCT', 'DHO', 'MUS', 'BUR', 'DAK', 'BTN', 'BTS', 'SHS', 'SHN', 'DHA', 'WUS'): why = 'region'
     elif not safe(e.get('about_ar', ''), e.get('about_en', '')): why = 'contact in text'
     if why: drop.append(('event', e.get('name_en', '')[:60], why)); continue
     seen_ev.add(e['id']); seen_ev.add(e['name_en'].lower())
@@ -245,7 +246,7 @@ for v in read('new-videos.json'):
     new_v.append({'id': vid, 'url': 'https://www.youtube.com/watch?v=' + vid, 'title_original': clean(v.get('title_original')),
                   'title_ar': clean(v['title_ar']), 'title_en': clean(v['title_en']), 'channel': clean(v.get('channel')),
                   'date': clean(v.get('date')), 'duration': clean(v.get('duration')), 'category_ar': v['category_ar'],
-                  'municipality': v.get('municipality') or '', 'thumb': 'img/yt/%s.jpg' % vid})
+                  'governorate': v.get('governorate') or '', 'thumb': 'img/yt/%s.jpg' % vid})
     tr(v['title_ar'], v['title_en']); added['videos'] += 1
 V = sorted(V + new_v, key=lambda v: v.get('date') or '', reverse=True)
 

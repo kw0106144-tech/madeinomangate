@@ -23,14 +23,14 @@ SEL_CSS = COMMON_CSS + '''
 .os .ft .btn { flex: 1; justify-content: center; }
 .os .stat { display: flex; gap: 14px; padding: 0 18px; font-size: .84rem; color: var(--muted); } .os .stat b { color: var(--fg); }
 '''
-PAGES['suppliers'] = ('الموردون – صنع في قطر', 'factories', SEL_CSS, '''%HERO%
+PAGES['suppliers'] = ('الموردون – صنع في عمان', 'factories', SEL_CSS, '''%HERO%
 <main class="wrap pbody2" id="top">
-  <div class="stools"><input type="search" id="sq" placeholder="ابحث باسم المورد أو المنتج…" aria-label="بحث"><select id="ss" aria-label="القطاع"><option value="">كل القطاعات</option></select><select id="se" aria-label="البلدية"><option value="">كل البلديات</option></select></div>
+  <div class="stools"><input type="search" id="sq" placeholder="ابحث باسم المورد أو المنتج…" aria-label="بحث"><select id="ss" aria-label="القطاع"><option value="">كل القطاعات</option></select><select id="se" aria-label="المحافظة"><option value="">كل المحافظات</option></select></div>
   <p class="muted" id="scnt" style="margin-bottom:12px"></p>
   <div class="sgrid" id="sgrid"></div>
 </main>
 ''', r'''
-var EMN = { DOH: "الدوحة", RAY: "الريان", WAK: "الوكرة", KHO: "الخور والذخيرة", SHA: "الشمال", USL: "أم صلال", DAA: "الضعاين", SHH: "الشحانية" };
+var EMN = { MCT: "مسقط", DHO: "ظفار", MUS: "مسندم", BUR: "البريمي", DAK: "الداخلية", BTN: "شمال الباطنة", BTS: "جنوب الباطنة", SHS: "جنوب الشرقية", SHN: "شمال الشرقية", DHA: "الظاهرة", WUS: "الوسطى" };
 var L = (window.MIGOLDFAC || []).map(function (o, i) { return [o, i]; }).filter(function (a) { return a[0][3] !== "مصنع"; });
 function pos(c) { return (c % 10) * 100 / 9 + "% " + Math.floor(c / 10) * 100 / 9 + "%"; }
 function esc(t) { return String(t || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -46,11 +46,11 @@ function render() {
 ["#sq", "#ss", "#se"].forEach(function (id) { $(id).addEventListener(id === "#sq" ? "input" : "change", render); });
 render();
 ''')
-HEROS['suppliers'] = ('m3.jpg', '<a href="factories.html">دليل المصانع</a> › الموردون', 'الموردون', 'الموردون والشركات التجارية المسجّلة في منصة صنع في قطر: مواد خام ومعدات وخدمات صناعية من البلديات الثماني.', '<a class="btn btn-gold" href="register.html">سجّل كمورد ←</a>')
+HEROS['suppliers'] = ('m3.jpg', '<a href="factories.html">دليل المصانع</a> › الموردون', 'الموردون', 'الموردون والشركات التجارية المسجّلة في منصة صنع في عمان: مواد خام ومعدات وخدمات صناعية من المحافظات الإحدى عشرة.', '<a class="btn btn-gold" href="register.html">سجّل كمورد ←</a>')
 
-PAGES['outlets'] = ('منافذ البيع – صنع في قطر', 'market', SEL_CSS, '''%HERO%
+PAGES['outlets'] = ('منافذ البيع – صنع في عمان', 'market', SEL_CSS, '''%HERO%
 <main class="wrap pbody2" id="top">
-  <p class="muted" style="margin-bottom:14px">منافذ البيع بالتجزئة والجمعيات التعاونية التي تعرض منتجات مصنوعة في قطر، مع أحدث العروض المرصودة على منتجات المصانع الوطنية.</p>
+  <p class="muted" style="margin-bottom:14px">منافذ البيع بالتجزئة والجمعيات التعاونية التي تعرض منتجات مصنوعة في عُمان، مع أحدث العروض المرصودة على منتجات المصانع الوطنية.</p>
   <div class="ostore" id="ost"></div>
 </main>
 ''', r'''
@@ -58,10 +58,10 @@ var O = window.MIGOFFERS || [], G = {};
 O.forEach(function (o) { var k = o.store_ar || o.store_en; if (!G[k]) G[k] = { n: k, en: o.store_en, c: [], items: [], site: "" }; var g = G[k]; if (!window.MIGOFFOK || MIGOFFOK(o)) g.items.push(o);  /* only the offers still valid */ (o.cities_ar || []).forEach(function (c) { if (g.c.indexOf(c) < 0) g.c.push(c); }); if (!g.site && o.source_url) { try { g.site = new URL(o.source_url).origin; } catch (x) {} } });
 function esc(t) { return String(t || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 var S = Object.keys(G).map(function (k) { return G[k]; }).sort(function (a, b) { return b.items.length - a.items.length; });
-$("#ost").innerHTML = S.map(function (g) { var made = g.items.filter(function (o) { return o.made_in_qatar; }).length, best = Math.max.apply(null, g.items.map(function (o) { return o.discount_pct || 0; }));
+$("#ost").innerHTML = S.map(function (g) { var made = g.items.filter(function (o) { return o.made_in_oman; }).length, best = Math.max.apply(null, g.items.map(function (o) { return o.discount_pct || 0; }));
   return '<div class="os"><div class="hd"><h3>🏬 ' + esc(g.n) + '</h3><small>' + esc(g.en || "") + (g.c.length ? ' · 📍 ' + esc(g.c.join("، ")) : '') + '</small></div>'
     + '<div class="pr">' + g.items.slice(0, 8).map(function (o) { return '<a href="offer.html#' + esc(o.id) + '" title="' + esc(o.product_ar) + '" style="background-image:url(' + esc(o.img || o.image_file) + ')"></a>'; }).join("") + '</div>'
-    + '<div class="stat"><span><b>' + g.items.length + '</b> عرضاً</span><span><b>' + made + '</b> منتج قطري</span>' + (best > 0 ? '<span>خصم حتى <b>' + best + '%</b></span>' : '') + '</div>'
+    + '<div class="stat"><span><b>' + g.items.length + '</b> عرضاً</span><span><b>' + made + '</b> منتج عماني</span>' + (best > 0 ? '<span>خصم حتى <b>' + best + '%</b></span>' : '') + '</div>'
     + '<div class="ft" style="margin-top:12px"><a class="btn btn-green" href="offers.html">عروض المنفذ ←</a>' + (g.site ? '<a class="btn btn-line" href="' + esc(g.site) + '" target="_blank" rel="noopener">موقع المنفذ ↗</a>' : '') + '</div></div>'; }).join("") || '<div class="card2">لا توجد منافذ حالياً.</div>';
 ''')
-HEROS['outlets'] = ('m2.jpg', '<a href="market.html">السوق</a> › منافذ البيع', 'منافذ البيع', 'الهايبر ماركت والجمعيات التعاونية التي تبيع المنتج القطري، وعروضها الحالية على منتجات المصانع الوطنية.', '<a class="btn btn-gold" href="register.html">سجّل منفذ البيع ←</a>')
+HEROS['outlets'] = ('m2.jpg', '<a href="market.html">السوق</a> › منافذ البيع', 'منافذ البيع', 'الهايبر ماركت والجمعيات التعاونية التي تبيع المنتج العماني، وعروضها الحالية على منتجات المصانع الوطنية.', '<a class="btn btn-gold" href="register.html">سجّل منفذ البيع ←</a>')

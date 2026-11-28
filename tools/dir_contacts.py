@@ -4,8 +4,8 @@ is the https page of that site that shows the address (the same rules as officia
 Usage (repo root): python3 -I tools/dir_contacts.py [--check]"""
 import json, re, sys
 P, J = 'data/factories.js', 'functions/_lib/dir-contacts.js'
-GEN = set("info sales contact contactus contact-us enquiry enquiries inquiry inquiries office export exports marketing procurement purchasing business bd trade orders order customerservice customer.service customercare cs support hello mail admin reception general qatar doha".split())
-FREE = re.compile(r'(^|\.)(gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|icloud|me|mac|aol|proton|protonmail|gmx|mail|yandex|zoho|municipalities\.net)\.[a-z.]+$', re.I)
+GEN = set("info sales contact contactus contact-us enquiry enquiries inquiry inquiries office export exports marketing procurement purchasing business bd trade orders order customerservice customer.service customercare cs support hello mail admin reception general oman muscat".split())
+FREE = re.compile(r'(^|\.)(gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|icloud|me|mac|aol|proton|protonmail|gmx|mail|yandex|zoho|emirates\.net|omantel\.net)\.[a-z.]+$', re.I)
 
 
 def dom(w):
@@ -33,7 +33,7 @@ for f in rows:
         continue
     seen.add(e)
     out.append({'name': f['name_en'], 'name_ar': f['name_ar'], 'email': e, 'website': site, 'source_url': src, 'sector': f.get('sector_ar', ''),
-                'products': ', '.join(f.get('main_products_ar') or []), 'municipality': f.get('region_code', '')})
+                'products': ', '.join(f.get('main_products_ar') or []), 'governorate': f.get('region_code', '')})
 body = 'export const DIRECTORY_CONTACTS = Object.freeze([\n' + ',\n'.join('  ' + json.dumps(x, ensure_ascii=False) for x in out) + '\n]);'
 j = open(J, encoding='utf-8').read()
 new = re.sub(r'export const DIRECTORY_CONTACTS = Object\.freeze\(\[.*?\]\);', lambda m: body, j, count=1, flags=re.S)

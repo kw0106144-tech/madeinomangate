@@ -15,7 +15,7 @@
     function T(ar, en) { return EN() ? en : ar; }
     function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
     function tok() { try { return localStorage.getItem("mig-tok") || ""; } catch (e) { return ""; } }
-    function today() { return W.MIGTODAY ? MIGTODAY() : new Date(Date.now() + 108e5).toISOString().slice(0, 10); }
+    function today() { return W.MIGTODAY ? MIGTODAY() : new Date(Date.now() + 144e5).toISOString().slice(0, 10); }
     function days(d) { return Math.round((Date.parse(d + "T00:00:00Z") - Date.parse(today() + "T00:00:00Z")) / 864e5); }
     function get(url, auth, cb) {
       var x = new XMLHttpRequest();

@@ -6,8 +6,8 @@
 -- every e-mail the platform sent (or tried to send): the owner's daily report lists the day's rows. Internal only (the owner's own inbox).
 CREATE TABLE IF NOT EXISTS mail_log (
   id           INTEGER PRIMARY KEY AUTOINCREMENT,
-  day          TEXT NOT NULL,                   -- YYYY-MM-DD, Qatar time
-  kind         TEXT NOT NULL DEFAULT '',        -- rfq_full | rfq_teaser | member_daily | jassim_daily | rfq_reply | owner_report | alert | signin_code | inquiry | …
+  day          TEXT NOT NULL,                   -- YYYY-MM-DD, Oman time
+  kind         TEXT NOT NULL DEFAULT '',        -- rfq_full | rfq_teaser | member_daily | salem_daily | rfq_reply | owner_report | alert | signin_code | inquiry | …
   to_email     TEXT NOT NULL DEFAULT '',
   company      TEXT NOT NULL DEFAULT '',
   what         TEXT NOT NULL DEFAULT '',        -- one line: what was sent (never a sign-in code)
@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS rfq_routes (
   member_id    TEXT NOT NULL DEFAULT '',        -- '' = a directory company (teaser only)
   company      TEXT NOT NULL DEFAULT '',
   tier         TEXT NOT NULL,                   -- full | teaser
-  day          TEXT NOT NULL,                   -- Qatar day of the routing (the daily cap of teasers)
+  day          TEXT NOT NULL,                   -- Oman day of the routing (the daily cap of teasers)
   status       TEXT NOT NULL DEFAULT 'claimed', -- claimed | sent | failed
   mail_id      TEXT NOT NULL DEFAULT '',
   replies      INTEGER NOT NULL DEFAULT 0,      -- the member's answers sent through the platform
@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS rfq_replies (
 );
 CREATE INDEX IF NOT EXISTS rfq_replies_ref ON rfq_replies(inquiry_ref, member_id);
 
--- the 10:00 daily report of every registered member: one row per member and Qatar day, claimed before the e-mail goes out
+-- the 10:00 daily report of every registered member: one row per member and Oman day, claimed before the e-mail goes out
 CREATE TABLE IF NOT EXISTS member_daily (
   member_id   TEXT NOT NULL,
   day         TEXT NOT NULL,
@@ -73,7 +73,7 @@ CREATE TABLE IF NOT EXISTS member_daily_items (  -- what a member was already se
   PRIMARY KEY (member_id, item_key)
 );
 
--- the owner's daily report: one per Qatar day; snap = the hashed keys of everything published, to find what is new the next day
+-- the owner's daily report: one per Oman day; snap = the hashed keys of everything published, to find what is new the next day
 CREATE TABLE IF NOT EXISTS owner_reports (
   day         TEXT PRIMARY KEY,
   status      TEXT NOT NULL DEFAULT '',         -- claimed | sent | failed

@@ -1,16 +1,16 @@
-# «التحديث اليومي» — the daily content update of madeinqatar.qa
+# «التحديث اليومي» — the daily content update of madeinomangate.com
 
 Every day a scheduled Claude session adds the NEW real items of the last days to the site, then pushes to `main`
 (`deploy-site` publishes it). Seven kinds of content (procurement every day for the local, Gulf and international markets: section «Procurement»), plus the daily market closes (section «Market prices» below):
 
 | Kind | File the merge script writes | Shown on |
 |---|---|---|
-| Industry news | `data/real.js` → `REAL.news` | `/news/`, home page, Maryam / Jassim search |
+| Industry news | `data/real.js` → `REAL.news` | `/news/`, home page, Reem / Salem search |
 | Procurement news (contract awards) | `data/real.js` → `REAL.awards` (and news items with category «مشتريات») | `/winners/`, `/news/` |
 | Project news (new projects with their latest news) | `data/projects.js` → `MIG.PROJECTS_REAL` | `/projects/`, `/project-news/` |
-| Exhibitions & events in Qatar | `data/real.js` → `REAL.events` | `/events/`, `/event.html#evN` |
+| Exhibitions & events in Oman | `data/real.js` → `REAL.events` | `/events/`, `/event.html#evN` |
 | Videos | `data/videos.js` → `MIGVIDS` (+ `img/yt/<id>.jpg`) | `/videos/` |
-| Tenders & RFQs open now (this country) | `data/real.js` → `REAL.tenders` | `/tenders/`, `/rfqs/`, home «المرصد الصناعي» (tenders by municipality, open opportunities by sector), Maryam / Jassim search |
+| Tenders & RFQs open now (this country) | `data/real.js` → `REAL.tenders` | `/tenders/`, `/rfqs/`, home «المرصد الصناعي» (tenders by governorate, open opportunities by sector), Reem / Salem search |
 | International tenders (GCC, Arab, Africa, Asia, Europe) | `data/real.js` → `REAL.tenders_intl` | `/tenders/` (markets), home counters |
 
 ## The rules (owner's decisions — never break them)
@@ -21,50 +21,50 @@ Every day a scheduled Claude session adds the NEW real items of the last days to
    already covered (read the latest items first).
 4. Arabic is Modern Standard Arabic; every Arabic text gets a faithful English twin (`*_en` fields). The script writes the English
    into `data/i18n-en.js` (numbers become `{n}`).
-5. Nothing political or unrelated to industry, trade, energy, construction, procurement and the industrial economy of Qatar.
-6. Never touch anything else (legal text, plan prices, plans, Maryam / Jassim, the site code).
+5. Nothing political or unrelated to industry, trade, energy, construction, procurement and the industrial economy of Oman.
+6. Never touch anything else (legal text, plan prices, plans, Reem / Salem, the site code).
 
 ## Steps
-1. `cd` to the repository root (`kw0106144-tech/madeinqatargate`), `git pull --ff-only origin main`.
+1. `cd` to the repository root (`kw0106144-tech/madeinomangate`), `git pull --ff-only origin main`.
 2. Read what is there: the newest 30 `REAL.news`, the newest 15 `REAL.awards`, all `MIG.PROJECTS_REAL` names, all `REAL.events`
-   (name_en + start_date), all `MIGVIDS` ids. Note today's Qatar date.
+   (name_en + start_date), all `MIGVIDS` ids. Note today's Oman date.
 3. Research (WebSearch + open each page). Targets per day — fewer is fine, **zero is fine** when nothing new is real:
-   - **news** (up to 15): Qatar manufacturing, industrial investment, the Ministry of Commerce and Industry, Qatar Development Bank /
-     Tasdeer, Manateq and the free zones, exports and non-oil trade, the energy industry, construction materials, food manufacturing;
-     published in the last 3 days. Sources: the Qatar News Agency (qna.org.qa, it opened from the build machine on 2026-11-28), the
-     Government Communications Office (gco.gov.qa), the ministries' and companies' own news pages, Al Raya, Al Sharq, The Peninsula,
-     Gulf Times, zawya.com. Procurement / tender news can use category «مشتريات».
+   - **news** (up to 15): Oman manufacturing, industrial investment, the Ministry of Commerce, Industry and Investment Promotion,
+     Madayn's industrial cities, OPAZ (Duqm and the free zones), exports and non-oil trade, the energy industry, construction materials,
+     food manufacturing; published in the last 3 days. Sources: Madayn's news (madayn.om/ar/feed/, it opened from the build machine on
+     2026-11-28), the Oman News Agency (omannews.gov.om), the ministries' and companies' own news pages, Oman Observer, Times of Oman,
+     Muscat Daily, zawya.com. Procurement / tender news can use category «مشتريات».
    - **procurement, every day** (tenders, RFQs and procurement requests, contract awards, procurement and project news — local,
      Gulf and international): section «Procurement» below, with its sources, targets and fields.
-   - **projects** (up to 6): newly announced or newly awarded Qatar projects (construction, infrastructure, industrial, energy,
+   - **projects** (up to 6): newly announced or newly awarded Oman projects (construction, infrastructure, industrial, energy,
      health, education, hospitality), last 7 days, each with one news line.
-   - **events** (up to 5): Qatar industrial exhibitions / conferences whose next edition's dates are now published on the official
-     site or venue calendar (the Doha Exhibition and Convention Center decc.qa, Qatar National Convention Centre qncc.qa, Qatar Chamber). Start date after today.
-   - **videos** (up to 8): YouTube videos from official / reputable channels about Qatar industry, last 14 days. Verify each with
+   - **events** (up to 5): Oman industrial exhibitions / conferences whose next edition's dates are now published on the official
+     site or venue calendar (the Muscat Exhibition and Convention Center decc.qa, Oman National Convention Centre qncc.qa, Oman Chamber). Start date after today.
+   - **videos** (up to 8): YouTube videos from official / reputable channels about Oman industry, last 14 days. Verify each with
      `curl -s "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<ID>&format=json"` (must be 200), title and
      channel from oEmbed, upload date from the watch page.
 4. Write the verified items as JSON arrays in a NEW scratch directory (outside the repo), file names and fields exactly:
    - `new-news.json`: `title_ar, summary_ar, title_en, summary_en, source_name (Arabic outlet name as in the data, e.g.
-     «وكالة الأنباء القطرية (قنا)», «الراية», «الشرق», «ذا بينينسولا», «جلف تايمز», «زاوية»), date (YYYY-MM-DD), category_ar
-     (استثمار|صناعة|صادرات|طاقة|معارض|شؤون حكومية|تقنية|اقتصاد|مشتريات|مشروعات), region_code (DOH RAY WAK KHO SHA USL DAA SHH or ""), url,
+     «وكالة الأنباء العمانية (قنا)», «الراية», «الشرق», «ذا بينينسولا», «جلف تايمز», «زاوية»), date (YYYY-MM-DD), category_ar
+     (استثمار|صناعة|صادرات|طاقة|معارض|شؤون حكومية|تقنية|اقتصاد|مشتريات|مشروعات), region_code (MCT DHO MUS BUR DAK BTN BTS SHS SHN DHA WUS or ""), url,
      image_source_url`
    - `new-awards.json`, `new-tenders.json`, `new-tenders-intl.json`: section «Procurement» below.
    - `new-projects.json`: `name_ar, name_en, region_code, city, city_en, sector_ar (سكني|تجاري|بنية تحتية|صناعي|صحي|تعليمي|ضيافة
-     وسياحة|طاقة ومرافق — use the values of MIG.SECTORS in data/projects.js), stage (0 التخطيط … 6, as MIG.STAGES), value_aed_million (millions of QAR; the key keeps the template's name)
+     وسياحة|طاقة ومرافق — use the values of MIG.SECTORS in data/projects.js), stage (0 التخطيط … 6, as MIG.STAGES), value_aed_million (millions of OMR; the key keeps the template's name)
      (number or null), owner_ar/en, contractor_ar/en, consultant_ar/en ("" when not published), start, end, update_date,
      update_ar, update_en, source_url`
    - `new-events.json`: `id (kebab-slug-year), name_ar, name_en, start_date, end_date, city, city_en, region_code, venue, venue_en,
      organizer, sector_ar, sector_en, url, about_ar, about_en, agenda_ar[], agenda_en[], source_url, image_source_url`
    - `new-videos.json`: `id, title_original, title_ar, title_en, channel, date, duration (MM:SS), category_ar (تقارير اقتصادية|مؤتمرات
-     وفعاليات|مصانع وجولات|تقنية وصناعة متقدمة|استثمار وتصدير|لقاءات صناعية), municipality`
+     وفعاليات|مصانع وجولات|تقنية وصناعة متقدمة|استثمار وتصدير|لقاءات صناعية), governorate`
 5. `python3 -I tools/daily_media/merge.py . <scratch dir>` — it prints what it added and what it dropped (and why).
 6. Checks (all must pass): `node --check data/real.js data/projects.js data/videos.js data/i18n-en.js`;
    `node --test functions/_tests/*.test.mjs`; `bash deploy/build.sh <new empty dir>` ends with `check: OK`.
 7. Nothing added → stop, commit nothing. Otherwise `git add data img/yt && git commit` with a message like
    «Daily update: N news, N awards, N projects, N events, N videos, N tenders, N RFQs» (section «Procurement») and
    `git push origin main`.
-8. Wait for the `deploy-site` run of that commit to succeed (`gh api "repos/kw0106144-tech/madeinqatargate/actions/runs?head_sha=<sha>"`).
-   Then open https://madeinqatar.qa/news/ and the same with `?lang=en` (Playwright): the newest item is there and the English
+8. Wait for the `deploy-site` run of that commit to succeed (`gh api "repos/kw0106144-tech/madeinomangate/actions/runs?head_sha=<sha>"`).
+   Then open https://www.madeinomangate.com/news/ and the same with `?lang=en` (Playwright): the newest item is there and the English
    page shows no Arabic line except the «العربية» button. If an English line shows Arabic, add its pair to `data/i18n-en.js`
    (load / dump the JSON after `window.I18N_EN=`) and push again.
 9. Final report: what was added (counts + titles) and what was dropped.
@@ -72,7 +72,7 @@ Every day a scheduled Claude session adds the NEW real items of the last days to
 ## Procurement (every day — owner decision 2026-11-28)
 Every daily update covers, every day: **government tenders, semi-government tenders, requests for quotations (RFQs) and
 procurement requests (public and private), contract awards (public and private), procurement news and project news**, each for
-three markets: **local** (Qatar, the eight municipalities), **Gulf** (Saudi Arabia, Kuwait, Qatar, Oman, Bahrain) and **international** (Africa, Asia, Europe — an Arab country goes to its
+three markets: **local** (Oman, the 11 governorates), **Gulf** (Saudi Arabia, the UAE, Kuwait, Qatar, Bahrain) and **international** (Africa, Asia, Europe — an Arab country goes to its
 continent: Egypt / Morocco → `africa`, Jordan / Iraq → `asia`). Market prices, industry news, videos and events stay as above.
 
 | Category | Local | Gulf | International | Input file → data |
@@ -89,23 +89,23 @@ nothing new and real was published. An item counts only when its own page was **
 on it (no item from a search snippet, a mirror alone, memory or an older list). A mirror or aggregator may only lead you to the
 notice: open the official notice and take the reference number and the dates from it.
 
-**Sources, local (Qatar, the eight municipalities)**
-- Government: Monaqasat, the government tenders and auctions platform of the Ministry of Finance (monaqasat.mof.gov.qa: tenders,
-  auctions and their award results), Ashghal (Public Works Authority) tenders, the Ministry of Municipality, Hamad Medical Corporation
-  and the ministries' own tender pages.
-- Semi-government: QatarEnergy (supplier registration and tenders), Kahramaa, Qatar Development Bank, Manateq, the Qatar Free Zones
-  Authority, Mwani Qatar, Qatar Airways / Hamad International Airport, and the QatarEnergy affiliates (QAFCO, QAPCO, Qatar Steel …).
+**Sources, local (Oman, the 11 governorates)**
+- Government: the Tender Board's eTendering portal «إسناد» (etendering.tenderboard.gov.om): its public dashboard «المناقصات المطروحة»
+  (`/product/publicDash?viewFlag=NewTenders`, `&pageNo=2` … for the next pages) lists every floated tender with its number, title,
+  entity, category, type and bid closing date; the tender detail and the awarded / cancelled lists need a signed-in session.
+- Semi-government: OQ (oq.com), Petroleum Development Oman (pdo.co.om), Nama Group (nama.om), Omantel, Oman LNG, Asyad, Madayn
+  (madayn.om) and OPAZ (opaz.gov.om) — their own procurement and supplier pages.
 - Private (`kind` private): RFQs / EOIs that developers, contractors and manufacturers publish on their own procurement pages.
-- Procurement news: the Qatar News Agency (QNA, qna.org.qa), the Government Communications Office (gco.gov.qa), the outlets of «news»
-  above. Never an item from a search snippet: open the notice itself.
-- 2026-11-28: Monaqasat, QatarEnergy and Ashghal did not open from the build machine, so no Qatar tender is published yet
-  (docs/OWNER-TODO.md). The first run from a machine that reaches them starts the local list.
+- Procurement and industry news: Madayn's news (madayn.om/ar/feed/, the Arabic feed, and madayn.om/feed/ for the English twin of each
+  item), the Oman News Agency (omannews.gov.om), the ministries' news pages. Never an item from a search snippet: open the notice itself.
+- 2026-11-28: the Tender Board's public dashboard opened from the build machine (172 open supply and construction tenders were added);
+  omannews.gov.om, chamberoman.om and the tender detail pages did not open from it.
 
 **Sources, Gulf** (official portals of the other GCC states; their national oil, power and water companies)
 - Saudi Arabia — Etimad (tenders.etimad.sa, also its award results «نتائج الترسية»), Saudi Aramco, SABIC, Ma'aden, NEOM, SEC, NWC
 - Kuwait — the Central Agency for Public Tenders (capt.gov.kw) and its notices in the official gazette Kuwait Al-Youm, KNPC / KOC / KIPIC tenders
 - United Arab Emirates — the federal Digital Procurement Platform (procurement.gov.ae), Abu Dhabi ADGPG, Dubai eSupply, ADNOC, DEWA
-- Oman — the Tender Board / Esnad (etendering.tenderboard.gov.om), OQ, Nama, Oman LNG
+- Qatar — Monaqasat (monaqasat.mof.gov.qa), Ashghal, QatarEnergy, Kahramaa
 - Bahrain — the Tender Board (tenderboard.gov.bh), Bapco Energies, EWA, Alba
 
 **Sources, international**: World Bank procurement notices (projects.worldbank.org → «Procurement notices», Invitation for Bids /
@@ -116,21 +116,21 @@ industrial sectors), Islamic Development Bank (isdb.org project procurement), EB
 tenders / CSRN). Goods, equipment, materials, supply & installation and works that factories and suppliers can bid on; skip pure
 consultancy, staffing, cleaning and catering.
 
-**Awards**: the result pages of the same portals (Monaqasat award results, QatarEnergy / Ashghal / Kahramaa announcements; World Bank «Contract award», TED «Contract award notice»), the
-awarding entity's or the winner's own announcement, and reputable business press (MEED, Zawya Projects, QNA and the national news agencies).
+**Awards**: the result pages of the same portals (the Tender Board's award results, OQ / PDO / Nama announcements; World Bank «Contract award», TED «Contract award notice»), the
+awarding entity's or the winner's own announcement, and reputable business press (MEED, Zawya Projects, the Oman News Agency and the national news agencies).
 An award names its winner and its awarding entity; the value only when the source publishes it (`value_million` + `currency`).
 
 **Fields** (the merge script refuses an item without its required fields, with a reason):
 - `new-tenders.json` (local) and `new-tenders-intl.json` (Gulf, international), one object per notice: `ref` (the notice number),
   `category` (tender|rfq), `kind` (gov|semi-gov|private), `title_ar`, `title_en`, `title_original` (as published), `entity_ar`,
-  `entity_en`, `region_code` (DOH RAY WAK KHO SHA USL DAA SHH, or null for a country-wide notice), `city`, `city_en`, `sector_ar`, `sector_en`, `publish_date`, `closing_date` (YYYY-MM-DD, from the notice),
+  `entity_en`, `region_code` (MCT DHO MUS BUR DAK BTN BTS SHS SHN DHA WUS, or null for a country-wide notice), `city`, `city_en`, `sector_ar`, `sector_en`, `publish_date`, `closing_date` (YYYY-MM-DD, from the notice),
   `procurement_type` (as published, e.g. «Open tender», «RFQ», «مناقصة عامة»; required for an RFQ), `estimated_value` + `currency`
   (ISO code, only when published — never a guess), `source_url` (https: the official notice or its portal page), `detail_url` (https,
   the notice itself, when it has its own address), `via` (where you found it). Gulf / intl also: `market` (gulf|africa|asia|europe),
   `country_ar`, `country_en`, `source_name` (e.g. «World Bank – Procurement Notices»).
 - `new-awards.json`: `market` (local|gulf|africa|asia|europe), `kind` (gov|semi-gov|private: who awarded), `ref` (the tender /
   contract number when published, else ""), `title_ar`, `title_en`, `winner_ar`, `winner_en`, `awarding_entity_ar`,
-  `awarding_entity_en`, `sector_ar`, `sector_en`, `region_code` (local: DOH RAY WAK KHO SHA USL DAA SHH) or `country_ar` + `country_en` (Gulf / intl), `city`,
+  `awarding_entity_en`, `sector_ar`, `sector_en`, `region_code` (local: MCT DHO MUS BUR DAK BTN BTS SHS SHN DHA WUS) or `country_ar` + `country_en` (Gulf / intl), `city`,
   `city_en`, `date` (the day the award was published), `value_million` + `currency` (when published), `source_url` (https).
 - Procurement and project news abroad: `new-news.json` as above, plus `market` and `country_ar` / `country_en`.
 
@@ -146,13 +146,13 @@ Gulf / intl), N market closes»; the merge script prints these counts (`tenders`
 
 **Counts on the pages**: never type a number. Every count a page shows (home «المرصد الصناعي», the directory, products, tenders,
 RFQs, awards, projects, news) is computed from the data at build time (`site.py` `COUNTS` → `{{N_…}}`; `deploy/check.py` «counts»); the build refuses a number in front of one of those
-words that is not computed (or an approved figure on the check's allow-list; none for Qatar today) and the same words with two different numbers
+words that is not computed (or an approved figure on the check's allow-list; none for Oman today) and the same words with two different numbers
 on two pages.
 
 ## Market prices (every day): `REAL.market` → home ticker and `/bourse/`
 Owner decision 2026-11-28: the prices on the site are REAL closes, refreshed every day; the browser never moves a price and never
 shows a typed fallback (no `REAL.market` closes → the ticker is hidden; `/bourse/` lists the names without a price). Exchanges:
-**Qatar Stock Exchange (QSE)** — the QE General Index (GNRI) and the industrial stocks of `REAL.market` (IQCD, MPHC, QAMC, QNCD, QIMD,
+**Oman Stock Exchange (QSE)** — the QE General Index (GNRI) and the industrial stocks of `REAL.market` (IQCD, MPHC, QAMC, QNCD, QIMD,
 BLDN, WDAM, QEWS: `bourse.part.py`). `REAL.market` is empty on 2026-11-28: add the rows (symbol, exchange "QSE", source_url) once, from
 the exchange's own pages, before the first daily run.
 1. List the rows: `symbol`, `exchange`, `as_of_date`, `source_url`, `cross_check_url` of every `REAL.market` row in `data/real.js`.

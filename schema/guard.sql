@@ -1,7 +1,7 @@
 -- «حماية الموقع» (functions/_lib/guard.js): what data/guard.js reports — the kind of attempt (save / view source / developer tools /
 -- save image) and the page's path, counted per day, browser family and a keyed daily visitor hash (never an IP address).
 CREATE TABLE IF NOT EXISTS guard_hits (
-  day       TEXT NOT NULL,                 -- YYYY-MM-DD (Qatar time)
+  day       TEXT NOT NULL,                 -- YYYY-MM-DD (Oman time)
   kind      TEXT NOT NULL,                 -- save | source | devtools_key | devtools_open | save_image | copier | probe
   page      TEXT NOT NULL,                 -- the path only
   ua        TEXT NOT NULL DEFAULT '',      -- browser family / tool, e.g. "Chrome · Windows" or "HTTrack"

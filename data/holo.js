@@ -1,4 +1,4 @@
-/* «الشاشة الضوئية» — holographic workspace for @@ASSISTANT_EN@@ (the data/holo.js from Made in Egypt Gate, with Qatar pages and tools).
+/* «الشاشة الضوئية» — holographic workspace for @@ASSISTANT_EN@@ (the data/holo.js from Made in Egypt Gate, with Oman pages and tools).
    While the on-site AI character works (live video tool calls, or any engine that reports an action) the visitor SEES him/her
    open a laptop: the lid opens in 3D, the screen powers on with live mini-charts, a cone of light rises from the screen and
    translucent cyan glass panels fly out one by one and float around (task title, live steps checklist, task-progress ring,
@@ -41,15 +41,15 @@
     if (s && /\/data\/holo\.js/.test(s)) return s.replace(/data\/holo\.js.*$/, "");
     return "";
   })();
-  var NM = { maryam: ["@@ASSISTANT_AR@@", "@@ASSISTANT_EN@@"], jassim: ["@@ADVISOR_AR@@", "@@ADVISOR_EN@@"] };
-  var ROLE = { maryam: ["@@ASSISTANT_AR@@ · مسؤولة التسجيل", "@@ASSISTANT_EN@@ · Registration officer"], jassim: ["@@ADVISOR_AR@@ · مستشار تطوير الأعمال", "@@ADVISOR_EN@@ · Business-development advisor"] };
-  function nm(w) { w = NM[w] ? w : "maryam"; return T(NM[w][0], NM[w][1]); }
-  function V(w, m, f) { return w === "jassim" ? m : f; } /* @@ASSISTANT_EN@@ speaks as a woman, @@ADVISOR_EN@@ as a man */
-  /* the persona of the open call (data/maryam-call.js): @@ADVISOR_EN@@ on advisor.html, else @@ASSISTANT_EN@@ */
-  function callWho() { try { var c = W.MARYAM_CALL, p = c && c.isOpen && c.isOpen() && c.persona ? c.persona() : ""; return NM[p] ? p : ""; } catch (e) { return ""; } }
-  var GOV = { DOH: "الدوحة", RAY: "الريان", WAK: "الوكرة", KHO: "الخور والذخيرة", SHA: "الشمال", USL: "أم صلال", DAA: "الضعاين", SHH: "الشحانية" };
-  var GOV_EN = { DOH: "Doha", RAY: "Al Rayyan", WAK: "Al Wakrah", KHO: "Al Khor and Al Thakhira", SHA: "Al Shamal", USL: "Umm Salal", DAA: "Al Daayen", SHH: "Al Shahaniya" };
-  /* same normalisation as data/maryam-call.js (so we compare what it typed the same way) */
+  var NM = { reem: ["@@ASSISTANT_AR@@", "@@ASSISTANT_EN@@"], salem: ["@@ADVISOR_AR@@", "@@ADVISOR_EN@@"] };
+  var ROLE = { reem: ["@@ASSISTANT_AR@@ · مسؤولة التسجيل", "@@ASSISTANT_EN@@ · Registration officer"], salem: ["@@ADVISOR_AR@@ · مستشار تطوير الأعمال", "@@ADVISOR_EN@@ · Business-development advisor"] };
+  function nm(w) { w = NM[w] ? w : "reem"; return T(NM[w][0], NM[w][1]); }
+  function V(w, m, f) { return w === "salem" ? m : f; } /* @@ASSISTANT_EN@@ speaks as a woman, @@ADVISOR_EN@@ as a man */
+  /* the persona of the open call (data/reem-call.js): @@ADVISOR_EN@@ on advisor.html, else @@ASSISTANT_EN@@ */
+  function callWho() { try { var c = W.REEM_CALL, p = c && c.isOpen && c.isOpen() && c.persona ? c.persona() : ""; return NM[p] ? p : ""; } catch (e) { return ""; } }
+  var GOV = { MCT: "مسقط", DHO: "ظفار", MUS: "مسندم", BUR: "البريمي", DAK: "الداخلية", BTN: "شمال الباطنة", BTS: "جنوب الباطنة", SHS: "جنوب الشرقية", SHN: "شمال الشرقية", DHA: "الظاهرة", WUS: "الوسطى" };
+  var GOV_EN = { MCT: "Muscat", DHO: "Dhofar", MUS: "Musandam", BUR: "Al Buraimi", DAK: "Ad Dakhiliyah", BTN: "North Al Batinah", BTS: "South Al Batinah", SHS: "South Ash Sharqiyah", SHN: "North Ash Sharqiyah", DHA: "Ad Dhahirah", WUS: "Al Wusta" };
+  /* same normalisation as data/reem-call.js (so we compare what it typed the same way) */
   function norm(s) { return String(s || "").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[\u0623\u0625\u0622]/g, "\u0627").replace(/\u0629/g, "\u0647").replace(/\u0649/g, "\u064A").replace(/^\u0627\u0644/, "").replace(/\s+/g, " ").trim().toLowerCase(); }
   function govCode(g) {
     g = str(g, 40); if (!g) return "";
@@ -59,16 +59,16 @@
   }
   function gov(g) { var c = govCode(g); return c ? T(GOV[c], GOV_EN[c]) : str(g, 40); }
   /* market / tender-kind codes → names */
-  var MK = { local: ["السوق المحلي", "Local market"], ae: ["قطر", "Qatar"], uae: ["قطر", "Qatar"], gulf: ["الخليج", "Gulf (GCC)"], gcc: ["الخليج", "Gulf (GCC)"], africa: ["أفريقيا", "Africa"], asia: ["آسيا", "Asia"], europe: ["أوروبا", "Europe"], eu: ["أوروبا", "Europe"] };
+  var MK = { local: ["السوق المحلي", "Local market"], ae: ["عُمان", "Oman"], uae: ["عُمان", "Oman"], gulf: ["الخليج", "Gulf (GCC)"], gcc: ["الخليج", "Gulf (GCC)"], africa: ["أفريقيا", "Africa"], asia: ["آسيا", "Asia"], europe: ["أوروبا", "Europe"], eu: ["أوروبا", "Europe"] };
   var KD = { gov: ["مناقصة حكومية", "Government tender"], pvt: ["مشتري خاص", "Private buyer"], rfq: ["طلب عرض أسعار", "RFQ"] };
   function codeName(v, pool, fb) {
     v = str(v, 30); if (!v) return ""; var k = v.toLowerCase();
     return fb[k] ? T(fb[k][0], fb[k][1]) : v;
   }
-  /* search box + municipality select of each listing page (mirrors maryam-call.js SEARCH) */
+  /* search box + governorate select of each listing page (mirrors reem-call.js SEARCH) */
   var APPLIED = { market: function (d, q) { var b = d.querySelector('#activeF [data-k="q"]'); return !!(b && norm(b.textContent).indexOf(norm(q)) > -1); } };
   var BOX = { factories: ["#q", "#c"], market: ["#sq", null], tenders: ["#olQ", null], rfqs: ["#olQ", null], suppliers: ["#sq", "#se"], projects: ["#q", "#r"] };
-  var PAGES = { home: ["الرئيسية", "Home"], factories: ["دليل المصانع", "Factory directory"], market: ["السوق الإلكتروني", "Marketplace"], tenders: ["المناقصات", "Tenders"], rfqs: ["طلبات عروض الأسعار", "RFQs"], projects: ["المشاريع", "Projects"], suppliers: ["الموردون", "Suppliers"], region: ["البلديات الثماني", "The eight municipalities"], cities: ["المناطق الصناعية والحرة", "Industrial & free zones"], map: ["خريطة الفرص", "Opportunity map"], news: ["الأخبار", "News"], events: ["المعارض والفعاليات", "Exhibitions & events"], winners: ["الشركات الفائزة", "Contract awards"], "export-market": ["أسواق التصدير", "Export markets"], intl: ["المنصات الدولية", "International platforms"], about: ["عن المنصة", "About"], contact: ["اتصل بنا", "Contact"], register: ["التسجيل والباقات", "Registration & plans"], legal: ["المركز القانوني", "Legal center"], radar: ["رادار الفرص", "Opportunity radar"], leads: ["طلبات المواد من المقاولين", "Contractors' material requests"], contractors: ["دليل المقاولين والموردين", "Contractors & suppliers"] };
+  var PAGES = { home: ["الرئيسية", "Home"], factories: ["دليل المصانع", "Factory directory"], market: ["السوق الإلكتروني", "Marketplace"], tenders: ["المناقصات", "Tenders"], rfqs: ["طلبات عروض الأسعار", "RFQs"], projects: ["المشاريع", "Projects"], suppliers: ["الموردون", "Suppliers"], region: ["المحافظات الإحدى عشرة", "The 11 governorates"], cities: ["المناطق الصناعية والحرة", "Industrial & free zones"], map: ["خريطة الفرص", "Opportunity map"], news: ["الأخبار", "News"], events: ["المعارض والفعاليات", "Exhibitions & events"], winners: ["الشركات الفائزة", "Contract awards"], "export-market": ["أسواق التصدير", "Export markets"], intl: ["المنصات الدولية", "International platforms"], about: ["عن المنصة", "About"], contact: ["اتصل بنا", "Contact"], register: ["التسجيل والباقات", "Registration & plans"], legal: ["المركز القانوني", "Legal center"], radar: ["رادار الفرص", "Opportunity radar"], leads: ["طلبات المواد من المقاولين", "Contractors' material requests"], contractors: ["دليل المقاولين والموردين", "Contractors & suppliers"] };
   var NOUN = { factories: ["مصانع", "factories"], market: ["منتجات", "products"], tenders: ["مناقصات", "tenders"], rfqs: ["طلبات أسعار", "RFQs"], suppliers: ["موردين", "suppliers"], projects: ["مشاريع", "projects"] };
   function pname(p) { return PAGES[p] ? T(PAGES[p][0], PAGES[p][1]) : str(p, 40); }
   /* real result cards on each listing page (title/sub/count selectors) */
@@ -86,7 +86,7 @@
   var whoSet = null;
   function liveEl() { var o = D.querySelector(".jnl"); return o && !o.hidden && vis(o) ? o : null; }
   function liveFrame() { var o = liveEl(); return o ? o.querySelector("iframe") : null; }
-  function defWho() { return whoSet || callWho() || "maryam"; }
+  function defWho() { return whoSet || callWho() || "reem"; }
 
   /* ---------- look ---------- */
   var F = 'Cairo,"IBM Plex Sans Arabic",Tahoma,sans-serif';
@@ -346,7 +346,7 @@
       var v = lv.querySelector(".jnl-me .v"), rv = vis(v);
       if (rv) { var fr = lv.querySelector("iframe"), bar = lv.querySelector(".jnl-bar"), col = lv.querySelector(".jnl-me"); return { r: rv, kind: "live", fr: vis(fr), bar: vis(bar), col: vis(col) }; }
     }
-    /* her standing figure on the page (data/maryam-live.js), then its small name pill */
+    /* her standing figure on the page (data/reem-live.js), then its small name pill */
     var order = [".shk-fig"];
     for (var i = 0; i < order.length; i++) { var f = D.querySelector(order[i]), rf = vis(f); if (rf && rf.height > 120) return { r: rf, kind: "fig" }; }
     var minis = [".shk-dot", ".shk-fig"];
@@ -989,7 +989,7 @@
       else if (now() > deadline(sc, ctx)) { clearInterval(id); done(false); }
     }, 160);
   }
-  var FAILTXT = { page: ["الصفحة بعدها ما انفتحت", "The page hasn't opened yet"], q: ["البحث بعده ما انطبّق على الصفحة", "The search isn't applied on the page yet"], g: ["فلتر البلدية بعده ما انطبّق", "The governorate filter isn't applied yet"] };
+  var FAILTXT = { page: ["الصفحة بعدها ما انفتحت", "The page hasn't opened yet"], q: ["البحث بعده ما انطبّق على الصفحة", "The search isn't applied on the page yet"], g: ["فلتر المحافظة بعده ما انطبّق", "The governorate filter isn't applied yet"] };
   function failRes(sc, ctx) { if (sc.main && sc.main.type === "results") fillResults(sc, { items: [], count: null, note: T("أنتظر الصفحة تعرض نتائج هذا البحث", "Waiting for the page to show this search") }); }
   function searchPlan(ctx, openTxt, P) {
     var plan = [];
@@ -1000,10 +1000,10 @@
     if (ctx.q) plan.push({ t: T("أكتب «" + ctx.q + "» في البحث", "Typing “" + ctx.q + "” in search"), cond: ok, wait: function (sc, done) {
       pollStep(sc, ctx, function () { var p = probe(ctx); return p.page && p.q; }, 850, function (y) { if (y) done(null, "done"); else { ctx.fail = "q"; failRes(sc, ctx); done(T(FAILTXT.q[0], FAILTXT.q[1]), "wait"); } });
     } });
-    if (ctx.g) plan.push({ t: T("أفلتر بالبلدية: " + ctx.gName, "Filtering by governorate: " + ctx.gName), cond: ok, wait: function (sc, done) {
+    if (ctx.g) plan.push({ t: T("أفلتر بالمحافظة: " + ctx.gName, "Filtering by governorate: " + ctx.gName), cond: ok, wait: function (sc, done) {
       pollStep(sc, ctx, function () { var p = probe(ctx); return p.page && p.q && p.g; }, 750, function (y) {
         if (!y) { ctx.fail = "g"; failRes(sc, ctx); done(T(FAILTXT.g[0], FAILTXT.g[1]), "wait"); return; }
-        if (probe(ctx).gNA) { ctx.gNA = true; done(T("هذي الصفحة ما فيها فلتر بالبلدية", "This page has no governorate filter"), "wait"); } else done(null, "done");
+        if (probe(ctx).gNA) { ctx.gNA = true; done(T("هذي الصفحة ما فيها فلتر بالمحافظة", "This page has no governorate filter"), "wait"); } else done(null, "done");
       });
     } });
     plan.push({ t: T("أجمع النتائج…", "Collecting the results…"), cond: ok, wait: function (sc, done) {
@@ -1058,8 +1058,8 @@
     var sc = S.sc;
     if (sc && !sc.dead && sc.spec === sp && sc.confIdx != null && sc.steps[sc.confIdx] && sc.steps[sc.confIdx].s === "wait") { setStep(sc, sc.confIdx, "fail", T("ما انرسل", "Not sent")); mainAct(sc, "fail"); srSay(T("ما انرسل", "Not sent")); }
   }
-  /* maryam_submit_form: confirmed ONLY by the platform's answer with a reference number — "mig:inquiry" {ref, kind} on the page or in the
-     live screen (data/maryam-call.js also confirms with "mig:agent-action" {tool, ok:true} after such an answer). The form's own submit
+  /* reem_submit_form: confirmed ONLY by the platform's answer with a reference number — "mig:inquiry" {ref, kind} on the page or in the
+     live screen (data/reem-call.js also confirms with "mig:agent-action" {tool, ok:true} after such an answer). The form's own submit
      event proves nothing (the request can still fail on the server), so it is not used. */
   function watchSubmit(sp) {
     var wins = [W], fr = liveFrame(), t0 = now();
@@ -1158,18 +1158,18 @@
     var a = A(args), o = opts || {}, w = NM[o.who] ? o.who : defWho(), N = nm(w), sp = { who: w, tool: tool, anchor: o.anchor || null };
     var P = function (t, ms, extra) { var x = { t: t, ms: ms || 900 }; if (extra) for (var k in extra) x[k] = extra[k]; return x; };
     switch (tool) {
-      case "maryam_navigate": {
+      case "reem_navigate": {
         var pg = PAGES[a.page] ? a.page : "home", name = pname(pg), extra = "", fr0 = liveFrame(), d00 = null;
         if (fr0) { try { d00 = fr0.contentDocument; } catch (e) {} }
-        if (pg === "region" && (a.municipality || a.governorate)) extra = " · " + gov(a.municipality || a.governorate);
+        if (pg === "region" && (a.governorate || a.governorate)) extra = " · " + gov(a.governorate || a.governorate);
         if (pg === "register" && a.plan) extra = T(" · باقة ", " · ") + str(a.plan, 30) + (EN() ? " plan" : "");
         sp.kind = "navigate"; sp.title = T(N + " " + V(w, "تفتح لك", "تفتح لك") + ": " + name + extra, N + " is opening: " + name + extra);
         sp.main = { type: "page", name: name + extra, path: pg + ".html" };
         sp.plan = openPlan({ page: pg, live: !!fr0, doc0: d00 }, P, name);
         break;
       }
-      case "maryam_search": {
-        var sec = SPEC[a.section] && NOUN[a.section] ? a.section : "factories", em = a.municipality || a.governorate;
+      case "reem_search": {
+        var sec = SPEC[a.section] && NOUN[a.section] ? a.section : "factories", em = a.governorate || a.governorate;
         var q = str(a.query, 50), g = gov(em), mk = codeName(a.market, "markets", MK), kd = codeName(a.kind, "kinds", KD);
         var noun = T(NOUN[sec][0], NOUN[sec][1]), tag = [mk, kd].filter(Boolean).join(" · ");
         var what = T(noun + (q ? " " + q : "") + (g ? " في " + g : "") + (tag ? " · " + tag : ""), (q ? "“" + q + "” " : "") + noun + (g ? " in " + g : "") + (tag ? " · " + tag : ""));
@@ -1181,13 +1181,13 @@
         sp.plan = searchPlan(ctx, T("أفتح " + pname(sec), "Opening " + pname(sec)), P);
         break;
       }
-      case "maryam_fill_rfq":
-      case "maryam_fill_contact":
-      case "maryam_fill_registration": {
-        var kind = tool.replace("maryam_fill_", ""), rows = [], nmF;
+      case "reem_fill_rfq":
+      case "reem_fill_contact":
+      case "reem_fill_registration": {
+        var kind = tool.replace("reem_fill_", ""), rows = [], nmF;
         if (kind === "rfq") { nmF = T("طلب عرض سعر", "Request for quotation"); rows = [[T("المنتج", "Product"), a.product], [T("الكمية", "Quantity"), a.quantity], [T("المدينة", "City"), a.city]]; }
         else if (kind === "contact") { nmF = T("رسالة تواصل", "Contact message"); rows = [[T("الاسم", "Name"), a.name], [T("الموضوع", "Subject"), a.subject], [T("الرسالة", "Message"), a.message]]; }
-        else { nmF = T("طلب التسجيل", "Registration form"); rows = [[T("المنشأة", "Company"), a.company_name], [T("المسؤول", "Manager"), a.manager], [T("البلدية", "Municipality"), a.municipality || a.governorate ? gov(a.municipality || a.governorate) : ""], [T("النشاط", "Activity"), a.activity], [T("الباقة", "Plan"), a.plan]]; }
+        else { nmF = T("طلب التسجيل", "Registration form"); rows = [[T("المنشأة", "Company"), a.company_name], [T("المسؤول", "Manager"), a.manager], [T("المحافظة", "Governorate"), a.governorate || a.governorate ? gov(a.governorate || a.governorate) : ""], [T("النشاط", "Activity"), a.activity], [T("الباقة", "Plan"), a.plan]]; }
         rows = rows.filter(function (r2) { return str(r2[1]); }).slice(0, 4).map(function (r2) { return [r2[0], str(r2[1], 60)]; });
         if (!rows.length) rows = [[T("البيانات", "Details"), "…"]];
         sp.kind = "form"; sp.title = T(N + " " + V(w, "تعبّي لك", "تعبّي لك") + " " + nmF, N + " is filling your " + nmF.toLowerCase());
@@ -1195,7 +1195,7 @@
         sp.plan = [P(T("أفتح النموذج", "Opening the form"), 800), P(T("أكتب البيانات اللي قلتها", "Typing what you told me"), 2200, { fn: function (sc) { mainAct(sc, "type"); } }), P(T("راجع البيانات قبل الإرسال", "Please review before sending"), 700)];
         break;
       }
-      case "maryam_submit_form": {
+      case "reem_submit_form": {
         var fn = a.form === "contact" ? T("رسالة التواصل", "the contact message") : a.form === "registration" ? T("طلب التسجيل", "the registration") : T("طلب عرض السعر", "the quote request");
         sp.kind = "submit"; sp.title = T(N + " " + V(w, "ترسل", "ترسل") + " " + fn, N + " is sending " + fn);
         sp.main = { type: "sent", line: T("إرسال " + fn, "Sending " + fn), sub: T("بعد موافقتك", "after your confirmation") };
@@ -1326,7 +1326,7 @@
   D.addEventListener("anam-agent:tool-call-started", function (e) {
     var d = e && e.detail || {}; if (d.toolType && d.toolType !== "client") return;
     var name = d.toolName || d.name; if (!name) return;
-    var who = callWho() || "maryam";
+    var who = callWho() || "reem";
     api.act(name, d.arguments || d.args || {}, { who: who });
   }, true);
   /* {tool, args, who} starts a scene; {tool, status:"done"|"sent"|"ok"} (or ok:true) confirms the running one (e.g. the e-mail really went out) */

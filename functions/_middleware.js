@@ -1,4 +1,4 @@
-/* The gate in front of every page of Made in Qatar Gate (owner 2026-11-26: «الأمان والـ FIREWALL», like Made in Egypt Gate).
+/* The gate in front of every page of Made in Oman Gate (owner 2026-11-26: «الأمان والـ FIREWALL», like Made in Egypt Gate).
    Runs on the paths of _routes.json (pages and functions; the pictures, media and data files are served directly with _headers):
    - exploit scanners and secret-file probes (wp-login, xmlrpc, .env, .git, phpmyadmin, server-status, backups …) → 404, counted;
    - site-copying programs (HTTrack, WebCopier, SiteSucker, Wget, WebZIP, Offline Explorer, Teleport, scrapy, python-requests …)
@@ -23,28 +23,7 @@ const SEC = {
 };
 const plain = (status, text, extra) => new Response(text, { status, headers: { ...SEC, "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", ...(extra || {}) } });
 
-/* The old site's URLs (deploy/old_urls.py → /data/legacy-urls.json, {map: {decoded path: target}, prefix: [[prefix, target]]}):
-   a path the build does not have gets ONE 301 to its page or section here (Pages does not apply _redirects to Function paths).
-   The visitor's query (?lang=en) is kept; the target's #fragment opens the item. Memo per isolate, 10 minutes. */
-let LEG = null, LEG_T = 0;
-async function legacyMap(env, url) {
-  if (LEG && Date.now() - LEG_T < 6e5) return LEG;
-  LEG = { map: {}, prefix: [] };
-  try { const r = env && env.ASSETS ? await env.ASSETS.fetch(new URL("/data/legacy-urls.json", url.origin)) : null; if (r && r.ok) { const j = await r.json(); if (j && typeof j.map === "object") LEG = { map: j.map, prefix: Array.isArray(j.prefix) ? j.prefix : [] }; } } catch (e) { /* no map: plain 404 */ }
-  LEG_T = Date.now();
-  return LEG;
-}
-export function legacyTarget(L, url) {
-  let p = url.pathname;
-  try { p = decodeURIComponent(p); } catch (e) { /* keep it encoded */ }
-  if (!p.endsWith("/")) p += "/";
-  let to = Object.prototype.hasOwnProperty.call(L.map, p) ? L.map[p] : "";
-  if (!to) for (const x of L.prefix) if (Array.isArray(x) && p.startsWith(x[0]) && p.length > x[0].length) { to = x[1]; break; }
-  if (typeof to !== "string" || !/^\/[^/\\]/.test(to)) return "";
-  const h = to.indexOf("#"), base = h < 0 ? to : to.slice(0, h), frag = h < 0 ? "" : to.slice(h);
-  return base + url.search + frag;
-}
-const APEX = "madeinqatar.qa";
+const APEX = "madeinomangate.com", HOST = "www." + APEX;   // the canonical address is www.madeinomangate.com (owner 2026-11-28)
 
 /* English pages (owner 2026-11-28: «تظهر في جوجل»): the English version of a page is the same page with ?lang=en (data/i18n.js translates
    it in the browser). So that a search engine sees it as its own page — the pair of the Arabic one in hreflang — its head is given here:
@@ -69,7 +48,7 @@ export function enHead(html, path, m) {
   const i = html.indexOf("</head>");
   if (i < 0) return html;
   let h = html.slice(0, i);
-  const key = pageKey(path), canon = "https://" + APEX + (key === "/" ? "/" : key) + "?lang=en";
+  const key = pageKey(path), canon = "https://" + HOST + (key === "/" ? "/" : key) + "?lang=en";
   h = h.replace(/<html lang="ar" dir="rtl">/, '<html lang="en" dir="ltr">')
     .replace(/(<link rel="canonical" href=")[^"]*(")/, "$1" + canon + "$2")
     .replace(/(<meta property="og:url" content=")[^"]*(")/, "$1" + canon + "$2")
@@ -92,9 +71,9 @@ export async function onRequest(context) {
   const { request, env } = context, url = new URL(request.url), path = url.pathname, m = request.method;
   const wait = context.waitUntil ? x => context.waitUntil(x) : null;
   const api = path === "/api" || path.startsWith("/api/");
-  // www → the apex in one 301 (path and query kept); only GET / HEAD, so no form or API call is re-sent
-  if (url.hostname.toLowerCase() === "www." + APEX && (m === "GET" || m === "HEAD"))
-    return new Response(null, { status: 301, headers: { Location: "https://" + APEX + path + url.search, "Cache-Control": "public, max-age=86400" } });
+  // the bare domain → www in one 301 (path and query kept); only GET / HEAD, so no form or API call is re-sent
+  if (url.hostname.toLowerCase() === APEX && (m === "GET" || m === "HEAD"))
+    return new Response(null, { status: 301, headers: { Location: "https://" + HOST + path + url.search, "Cache-Control": "public, max-age=86400" } });
   if (PROBE.test(path) && !path.startsWith("/media/")) { await blocked(env, request, "probe", wait); return plain(404, "Not found"); }
   if (!api) {
     if (m !== "GET" && m !== "HEAD") return plain(405, "Method not allowed", { Allow: "GET, HEAD" });
@@ -102,10 +81,6 @@ export async function onRequest(context) {
   }
   const res = await context.next();
   if (api) return res;
-  if (res.status === 404 && (m === "GET" || m === "HEAD")) {
-    const to = legacyTarget(await legacyMap(env, url), url);
-    if (to) { try { await res.body?.cancel(); } catch (e) { /* ignore */ } return new Response(null, { status: 301, headers: { ...SEC, Location: to, "Cache-Control": "public, max-age=3600" } }); }
-  }
   const h = new Headers(res.headers);
   for (const k in SEC) if (!h.has(k)) h.set(k, SEC[k]);
   let body = res.body;

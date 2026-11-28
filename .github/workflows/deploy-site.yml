@@ -1,7 +1,7 @@
 name: deploy-site
 
-# Builds the site and uploads it to the Cloudflare Pages project "madeinqatargate" with its Functions (functions/) and the D1 database
-# mqa-db (binding DB, schema/*.sql). Until the owner points www.madeinqatar.qa at it, it is reachable only at the temporary
+# Builds the site and uploads it to the Cloudflare Pages project "madeinomangate" with its Functions (functions/) and the D1 database
+# mom-db (binding DB, schema/*.sql). Until the owner points www.madeinomangate.com at it, it is reachable only at the temporary
 # *.pages.dev address, which carries "noindex" (deploy/build.sh).
 on:
   push:
@@ -22,8 +22,8 @@ concurrency:
 
 env:
   CLOUDFLARE_ACCOUNT_ID: 88c77c2b7595dd0ce510270175f69143
-  PAGES_PROJECT: madeinqatargate
-  D1_NAME: mqa-db
+  PAGES_PROJECT: madeinomangate
+  D1_NAME: mom-db
 
 jobs:
   deploy:
@@ -57,7 +57,7 @@ jobs:
           WEBSEARCH_KEY: ${{ secrets.WEBSEARCH_KEY }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
-          MARYAM_CONNECT_CODE: ${{ secrets.MARYAM_CONNECT_CODE }}
+          REEM_CONNECT_CODE: ${{ secrets.REEM_CONNECT_CODE }}
           ANAM_CONNECT: ${{ vars.ANAM_CONNECT }}
           NGENIUS_ENV: ${{ vars.NGENIUS_ENV || 'live' }}  # owner 2026-11-26: the keys are live; a repository variable NGENIUS_ENV=sandbox switches back
         run: bash deploy/ci-deploy.sh

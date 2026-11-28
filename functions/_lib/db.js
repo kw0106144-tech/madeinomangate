@@ -1,4 +1,4 @@
-// Shared D1 + HTTP helpers for the Pages Functions (binding DB = D1 database mqa-db, schema/*.sql).
+// Shared D1 + HTTP helpers for the Pages Functions (binding DB = D1 database mom-db, schema/*.sql).
 // Fail soft: without the binding, or before the schema is applied, every API answers 503 {code: "db_off"}.
 
 export const H = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" };
@@ -39,8 +39,8 @@ export function sameOrigin(request, url) {
 
 export const now = () => new Date().toISOString();
 export const iso = ms => new Date(ms).toISOString();
-/* Qatar calendar year (Asia/Qatar is UTC+3 all year, no daylight saving) */
-export const uaeYear = (ms = Date.now()) => new Date(ms + 3 * 3600000).getUTCFullYear();
+/* Oman calendar year (Asia/Muscat is UTC+4 all year, no daylight saving) */
+export const uaeYear = (ms = Date.now()) => new Date(ms + 4 * 3600000).getUTCFullYear();
 
 /* one line of text: no control characters, collapsed spaces, bounded */
 export const line = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f\u2028\u2029]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);

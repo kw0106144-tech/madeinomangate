@@ -1,4 +1,4 @@
--- Member accounts of Made in Qatar Gate: e-mail code sign-in (no passwords), sessions, rate limits.
+-- Member accounts of Made in Oman Gate: e-mail code sign-in (no passwords), sessions, rate limits.
 -- Additive and idempotent (CREATE ... IF NOT EXISTS only): safe to apply again on every deploy.
 -- Used by functions/_lib/auth.js. Nothing here holds a code or a session id in clear: only keyed / SHA-256 hashes.
 

@@ -1,21 +1,21 @@
-// Builds Maryam's search index from the site's data files:  node tools/build_index.mjs <out.js | out.json>
-// No contact fields. Tender and RFQ status is computed from the deadline on the build day (Qatar time).
+// Builds Reem's search index from the site's data files:  node tools/build_index.mjs <out.js | out.json>
+// No contact fields. Tender and RFQ status is computed from the deadline on the build day (Oman time).
 // It holds the members-only fields too (buyer, official link, RFQ details, project owner and materials), so it is NEVER a public file:
-// deploy/build.sh writes it as functions/_gen/maryam-index.js (an ES module bundled into the Functions, git-ignored), and
+// deploy/build.sh writes it as functions/_gen/reem-index.js (an ES module bundled into the Functions, git-ignored), and
 // functions/_lib/lookup.js gives those fields only to a member whose plan includes them (owner decision 2026-11-28).
 import fs from "node:fs";
 import vm from "node:vm";
 import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-const out = process.argv[2] || path.join(ROOT, "functions/_gen/maryam-index.js");
+const out = process.argv[2] || path.join(ROOT, "functions/_gen/reem-index.js");
 const box = { window: {}, MIG: {} };
 box.window = box; vm.createContext(box);
 for (const f of ["oldfac", "factories", "oldprod", "oldtend", "oldrfq", "real", "projects", "zones"]) {
   const p = path.join(ROOT, "data", f + ".js");
   try { vm.runInContext(fs.readFileSync(p, "utf8"), box, { filename: p }); } catch (e) { console.error("index: could not load " + f + ".js: " + e.message); process.exit(1); }
 }
-const today = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10); // Asia/Qatar (UTC+3, no DST)
+const today = new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10); // Asia/Muscat (UTC+4, no DST)
 const soon = new Date(Date.parse(today) + 7 * 864e5).toISOString().slice(0, 10);
 const D = /^\d{4}-\d\d-\d\d$/;
 const st = (deadline, fallback) => {
@@ -32,17 +32,17 @@ const idx = { built: today, factories: [], products: [], tenders: [], rfqs: [], 
 
 const seen = new Set();
 const tender = t => { if (!t.title || seen.has(t.key)) return; seen.add(t.key); delete t.key; idx.tenders.push(t); };
-(R.tenders || []).forEach(t => tender({ key: s(t.ref), id: s(t.ref), title: s(t.title_ar), buyer: s(t.entity_ar), market: "qa", place: s(t.city), sector: s(t.sector_ar), type: s(t.procurement_type), kind: s(t.kind), published: s(t.publish_date), deadline: s(t.closing_date), status: st(t.closing_date), official: s(t.source_url), url: "/tenders.html" }));
-(box.MIGTEND || []).forEach(t => tender({ key: s(t[0]).replace(/^OFF:/, ""), id: s(t[0]), title: s(t[3]), buyer: s(t[4]), market: "qa", place: s(t[5]), sector: s(t[6]), deadline: s(t[9]), status: st(t[9], t[2]), official: s(t[11]), url: "/tenders.html" }));
+(R.tenders || []).forEach(t => tender({ key: s(t.ref), id: s(t.ref), title: s(t.title_ar), buyer: s(t.entity_ar), market: "om", place: s(t.city), sector: s(t.sector_ar), type: s(t.procurement_type), kind: s(t.kind), published: s(t.publish_date), deadline: s(t.closing_date), status: st(t.closing_date), official: s(t.source_url), url: "/tenders.html" }));
+(box.MIGTEND || []).forEach(t => tender({ key: s(t[0]).replace(/^OFF:/, ""), id: s(t[0]), title: s(t[3]), buyer: s(t[4]), market: "om", place: s(t[5]), sector: s(t[6]), deadline: s(t[9]), status: st(t[9], t[2]), official: s(t[11]), url: "/tenders.html" }));
 (R.tenders_intl || []).forEach(t => tender({ key: s(t.ref), id: s(t.ref), title: s(t.title_ar), buyer: s(t.entity_ar), market: s(t.market), country: s(t.country_ar), place: s(t.city), sector: s(t.sector_ar), published: s(t.publish_date), deadline: s(t.closing_date), status: st(t.closing_date), official: s(t.source_url), url: "/tenders.html" }));
-const EM = { DOH: "الدوحة", RAY: "الريان", WAK: "الوكرة", KHO: "الخور والذخيرة", SHA: "الشمال", USL: "أم صلال", DAA: "الضعاين", SHH: "الشحانية" };
-(box.MIGRFQ || []).forEach(r => idx.rfqs.push({ id: s(r[0]), title: s(r[2]), about: s(r[3]).slice(0, 300), place: s(r[4]), municipality: EM[s(r[7])] || "", sector: s(r[9]), qty: s(r[5]), posted: s(r[1]), deadline: s(r[6]), status: st(r[6]), url: "/rfqs.html" }));
+const EM = { MCT: "مسقط", DHO: "ظفار", MUS: "مسندم", BUR: "البريمي", DAK: "الداخلية", BTN: "شمال الباطنة", BTS: "جنوب الباطنة", SHS: "جنوب الشرقية", SHN: "شمال الشرقية", DHA: "الظاهرة", WUS: "الوسطى" };
+(box.MIGRFQ || []).forEach(r => idx.rfqs.push({ id: s(r[0]), title: s(r[2]), about: s(r[3]).slice(0, 300), place: s(r[4]), governorate: EM[s(r[7])] || "", sector: s(r[9]), qty: s(r[5]), posted: s(r[1]), deadline: s(r[6]), status: st(r[6]), url: "/rfqs.html" }));
 (M.PROJECTS_REAL || M.PROJECTS || []).forEach(p => idx.projects.push({ id: s(p[0]), name: s(p[1]), place: s(p[2]) + (p[3] ? "، " + s(p[3]) : ""), type: s(p[4]), owner: s(p[7]), materials: (p[13] || []).map(x => s(x[0])).join("، "), url: "/project.html#" + s(p[0]) }));
 (R.news || []).forEach(n => idx.news.push({ title: s(n.title_ar), about: s(n.summary_ar).slice(0, 300), date: s(n.date), cat: s(n.category_ar), url: "/news.html" }));
 (box.MIGZONES || []).forEach(z => idx.zones.push({ id: s(z.id), name: s(z.name_ar), type: s(z.type), place: s(z.city), sectors: (z.focus_sectors_ar || []).join("، "), url: "/cities.html" }));
 
 const txt = JSON.stringify(idx);
-if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}/.test(txt.replace(/info@madeinqatar\.qa/g, ""))) { console.error("index: an e-mail address reached the index"); process.exit(1); }
+if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}/.test(txt.replace(/info@madeinomangate\.com/g, ""))) { console.error("index: an e-mail address reached the index"); process.exit(1); }
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, /\.m?js$/.test(out) ? "// GENERATED by tools/build_index.mjs at build time (git-ignored). Never edit; never commit.\nexport default " + txt + ";\n" : txt);
 const open = idx.tenders.filter(t => t.status === "open" || t.status === "closing_soon").length;

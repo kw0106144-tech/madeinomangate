@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 # One static, indexable page per company of the directory (owner 2026-11-28: «كل مصنع يظهر في جوجل»), written at build time:
 #   /company-<slug>   for every public-source company of data/factories.js MIGFAC (slug = its own `slug`) and every member of
-#                     data/oldfac.js MIGOLDFAC that the directory lists (Qatar, not a removed duplicate, not already a MIGFAC row;
+#                     data/oldfac.js MIGOLDFAC that the directory lists (Oman, not a removed duplicate, not already a MIGFAC row;
 #                     slug = the member's address on the old site, /factories/<slug>/ — so the old address lands on its page).
 # The page holds the profile itself (description, products, facts, the official contact block of a public-source company exactly as
 # company.part.py shows it, its sources), Arabic and English (two blocks; data/i18n.js shows the visitor's language), the
-# Organization JSON-LD with official values only, breadcrumbs, links to its municipality and sector hubs and to companies of its sector.
+# Organization JSON-LD with official values only, breadcrumbs, links to its governorate and sector hubs and to companies of its sector.
 # A thin row (description under 10 words and fewer than 2 products) is noindex, follow and stays out of the sitemap.
 # The hash profiles (company.html#N, company.html#x-<slug>) keep working and point their canonical and a link at this page;
 # every card of the site links here through window.MIGPROF (/fac-paths.js, written below). No opportunity field is read here.
@@ -16,10 +16,10 @@ def _pjs(name, var):
     i = s.index('window.%s=' % var) + len('window.%s=' % var)
     return _pjson.JSONDecoder().raw_decode(s[i:])[0]
 
-_PEM = {'DOH': ('الدوحة', 'Doha'), 'RAY': ('الريان', 'Al Rayyan'), 'WAK': ('الوكرة', 'Al Wakrah'), 'KHO': ('الخور والذخيرة', 'Al Khor and Al Thakhira'), 'SHA': ('الشمال', 'Al Shamal'), 'USL': ('أم صلال', 'Umm Salal'), 'DAA': ('الضعاين', 'Al Daayen'), 'SHH': ('الشحانية', 'Al Shahaniya')}
-_PCOVER = [('الغذائية', 'm2'), ('الأغذية', 'm2'), ('مواد البناء', 'm3'), ('الأسمنت', 'm3'), ('الحديد', 'm4'), ('الألمنيوم', 'm4'), ('المعادن', 'm4'), ('البتروكيماويات', 'm1'), ('الكيماويات', 'm1'), ('النفط', 'm1'), ('الأدوية', 'e1'), ('الطبية', 'e1'), ('الكهرباء', 'e2'), ('التكييف', 'e2'), ('الإلكترونيات', 'e2'), ('البلاستيك', 'm3'), ('الأثاث', 'm0'), ('الزجاج', 'm0')]
+_PEM = {'MCT': ('مسقط', 'Muscat'), 'DHO': ('ظفار', 'Dhofar'), 'MUS': ('مسندم', 'Musandam'), 'BUR': ('البريمي', 'Al Buraimi'), 'DAK': ('الداخلية', 'Ad Dakhiliyah'), 'BTN': ('شمال الباطنة', 'North Al Batinah'), 'BTS': ('جنوب الباطنة', 'South Al Batinah'), 'SHS': ('جنوب الشرقية', 'South Ash Sharqiyah'), 'SHN': ('شمال الشرقية', 'North Ash Sharqiyah'), 'DHA': ('الظاهرة', 'Ad Dhahirah'), 'WUS': ('الوسطى', 'Al Wusta')}
+_PCOVER = [('الغذائية', 'm2'), ('الأغذية', 'm2'), ('مواد البناء', 'm3'), ('الأسمنت', 'm3'), ('الحديد', 'm4'), ('الألمنيوم', 'm4'), ('المعادن', 'm4'), ('البتروكيماويات', 'm1'), ('الكيماويات', 'm1'), ('النفط', 'm1'), ('الأدوية', 'e1'), ('الطبية', 'e1'), ('الكهرباء', 'e2'), ('التكييف', 'e2'), ('الإلكترونيات', 'e2'), ('البلاستيك', 'm3'), ('الأثاث', 'm0'), ('الزجاج', 'm0'), ('الخرسانة', 'm3'), ('الرخام', 'm3'), ('المياه', 'm2'), ('المخابز', 'm2'), ('الزراعة', 'm2')]
 _PCERT = {"Kitemark": ["علامة كايت مارك من BSI", "BSI Kitemark"], "Halal": ["شهادة حلال", "Halal certified"],
-          "GMP": ["ممارسات التصنيع الجيد (GMP)", "Good Manufacturing Practice (GMP)"], "Municipalities Quality Mark": ["علامة الجودة القطرية", "Municipalities Quality Mark"], "FM Approved": ["اعتماد FM", "FM Approved"], "CE": ["علامة CE", "CE marking"],
+          "GMP": ["ممارسات التصنيع الجيد (GMP)", "Good Manufacturing Practice (GMP)"], "Emirates Quality Mark": ["علامة الجودة الإماراتية", "Emirates Quality Mark"], "FM Approved": ["اعتماد FM", "FM Approved"], "CE": ["علامة CE", "CE marking"],
           "Kosher": ["شهادة كوشر", "Kosher"], 
           "UL": ["مدرجة لدى UL", "UL listed"]}
 def _pcover(s):
@@ -57,7 +57,7 @@ def build_profiles(OUT):
         rows.append(('x', f['slug'], s, f))
     for oi, o in enumerate(OLD):
         if not o or not o[0] or str(oi) in OLD_TO or re.search(r'obeikan|العبيكان', o[0], re.I): continue
-        if not (o[2] in ('دولة قطر', 'دولة قطر') or em_of(o[2]) or (len(o) > 10 and o[10] in _PEM)): continue
+        if not (o[2] in ('سلطنة عُمان', 'سلطنة عُمان') or em_of(o[2]) or (len(o) > 10 and o[10] in _PEM)): continue
         if _pnn(o[0]) in names:
             if _pnn(o[0]) in xname: alias[str(oi)] = xname[_pnn(o[0])]  # the same company as a public-source row: its page
             continue
@@ -107,10 +107,10 @@ def build_profiles(OUT):
             own = [(i, p) for i, p in own if isinstance(p[3], int) and p[3] >= 0]
             if own: prods = [(p[0], _ptr(p[0]), (p[3], p[4]), 'market.html#p%d' % (1000 + i)) for i, p in own]
             else: prods = [(p, _ptr(p), None, None) for p in (o[9] or [])]
-            city_ar = o[2] if code else 'قطر (البلدية غير محددة)'; city_en = (_ptr(city_ar) or '') if code else 'Qatar (municipality not stated)'
+            city_ar = o[2] if code else 'عُمان (المحافظة غير محددة)'; city_en = (_ptr(city_ar) or '') if code else 'Oman (governorate not stated)'
             sec_ar = o[1] or ''; sec_en = _ptr(sec_ar) or ''
             logo = ('<i role="img" aria-label="%s" style="background-image:url(img/old/lg%d.jpg);background-position:%s"></i>' % (_pe(name_ar), o[5], _ppos(o[6]))) if isinstance(o[5], int) and o[5] >= 0 else ''
-            label_ar, label_en = '✓ عضو مسجّل في منصة صنع في قطر', '✓ Registered member of Made in Qatar Gate'
+            label_ar, label_en = '✓ عضو مسجّل في منصة صنع في عمان', '✓ Registered member of Made in Oman Gate'
             hashu = 'company.html#%d' % k
         em_ar, em_en = _PEM.get(code, ('', ''))
         thin = len(desc_ar.split()) < 10 and len(prods) < 2
@@ -167,7 +167,7 @@ def build_profiles(OUT):
                 T('هل هذه منشأتك؟', 'Is this your company?'),
                 T('ادخل إلى لوحة المصنع لتحديث البيانات وإضافة المنتجات والشهادات والصور.', 'Sign in to the factory dashboard to update the data and add products, certificates and photos.') if kind == 'm' else T('سجّل في المنصة لتحديث البيانات وإضافة المنتجات والشهادات والصور.', 'Register on the platform to update the data and add products, certificates and photos.'),
                 'dashboard.html' if kind == 'm' else 'register.html', T('دخول المصانع', 'Factory login') if kind == 'm' else T('سجّل منشأتك', 'Register your company'))
-            # hubs: the municipality, the sector, the directory
+            # hubs: the governorate, the sector, the directory
             hubs = '<div class="plinks">'
             if em: hubs += '<a href="region.html#%s">📍 %s</a>' % (code, _pe(T('مصانع ' + em_ar, 'Factories in ' + em_en)))
             if sec: hubs += '<a href="factories.html#q=%s">🏷️ %s</a>' % (_pe(_up.quote(sec_ar)), _pe(T('منشآت قطاع ' + sec_ar, (sec_en or sec_ar) + ' companies')))
@@ -191,7 +191,7 @@ def build_profiles(OUT):
             main = ('<main class="wrap pbody2"><div class="cpg"><div style="display:flex;flex-direction:column;gap:16px;min-width:0">'
                     '<div class="card2"><h2>%s</h2><p class="desc">%s</p></div><div class="card2"><h2>%s</h2>%s</div><div class="card2"><h2>%s</h2><dl class="cpf">%s</dl></div>%s'
                     '<div class="card2"><h2>%s</h2>%s</div>%s</div><aside style="display:flex;flex-direction:column;gap:14px">%s</aside></div></main>') % (
-                T('عن المنشأة', 'About the company'), _pe(dsc or T('منشأة في دليل منصة صنع في قطر.', 'A company in the Made in Qatar Gate directory.')),
+                T('عن المنشأة', 'About the company'), _pe(dsc or T('منشأة في دليل منصة صنع في عمان.', 'A company in the Made in Oman Gate directory.')),
                 T('المنتجات والخدمات', 'Products and services'), ph, T('معلومات المنشأة', 'Company facts'), facts, src_html,
                 T('روابط ذات صلة', 'Related pages'), hubs, simh, side)
             return '<div data-l="%s"%s%s>%s%s</div>' % (L, ' hidden translate="no"' if EN else '', '', hero, main)
@@ -199,7 +199,7 @@ def build_profiles(OUT):
         # ---- JSON-LD: the company with official values only
         org = {"@type": "Organization", "@id": url + "#org", "name": name_en or name_ar, "alternateName": name_ar if name_en else None,
                "description": (desc_en or desc_ar) or None, "url": url,
-               "address": {"@type": "PostalAddress", "addressLocality": city_en or city_ar, "addressRegion": em_en or None, "addressCountry": "QA"}}
+               "address": {"@type": "PostalAddress", "addressLocality": city_en or city_ar, "addressRegion": em_en or None, "addressCountry": "OM"}}
         if kind == 'x':
             if r.get('address_en'): org['address']['streetAddress'] = r['address_en']
             if r.get('website'): org['url'] = 'https://' + re.sub(r'^https?://', '', r['website'])  # its own official site; this page is the WebPage about it
@@ -213,13 +213,13 @@ def build_profiles(OUT):
         if kn: org['knowsAbout'] = kn[:20]
         org = {a: b for a, b in org.items() if b is not None}
         org['address'] = {a: b for a, b in org['address'].items() if b is not None}
-        title = '%s – دليل المصانع | صنع في قطر' % name_ar
-        d_ar = (desc_ar or ('%s: منشأة في دليل منصة صنع في قطر' % name_ar))
+        title = '%s – دليل المصانع | صنع في عمان' % name_ar
+        d_ar = (desc_ar or ('%s: منشأة في دليل منصة صنع في عمان' % name_ar))
         d_ar = '%s — %s%s' % (name_ar, d_ar, (' (%s)' % em_ar) if em_ar else '') if name_ar not in d_ar else d_ar
         PAGE_SEO[key] = {"desc": d_ar[:300], "kw": ', '.join(x for x in (name_ar, name_en, sec_ar, em_ar, 'مصانع ' + em_ar if em_ar else '') if x),
                          "parents": [('دليل المصانع', 'factories.html')] + ([(em_ar, 'region.html')] if em_ar else []),
                          "ld": [org], "main": url + "#org", "noindex": thin, "en": en_ok,
-                         "t_en": '%s – Factory directory | Made in Qatar Gate' % name_en if en_ok else '', "d_en": (desc_en[:300] if en_ok else ''),
+                         "t_en": '%s – Factory directory | Made in Oman Gate' % name_en if en_ok else '', "d_en": (desc_en[:300] if en_ok else ''),
                          "src": ['data/factories.js' if kind == 'x' else 'data/oldfac.js', 'profiles.part.py']}
         h = page(title, 'factories', css, body, js, main=False, key=key)
         open(OUT + key + '.html', 'w', encoding='utf-8').write(fill_counts(h, key))

@@ -1,7 +1,7 @@
 /* MIGINQ — sends a request to the platform from any page (ES5, no dependencies): POST /api/inquiries (functions/_lib/inquiries.js)
-   {kind: "rfq" | "contact", fields, lang, source, page, idem} → 201 {ref: "MQA-YYYY-NNNNNN"}.
+   {kind: "rfq" | "contact", fields, lang, source, page, idem} → 201 {ref: "MOM-YYYY-NNNNNN"}.
    Nothing is ever shown as sent without the server's reference. Every answer is announced on the window for @@ASSISTANT_EN@@'s call
-   (data/maryam-call.js waits for it): "mig:inquiry" {ref, kind} on success, {error, code, kind} on failure.
+   (data/reem-call.js waits for it): "mig:inquiry" {ref, kind} on success, {error, code, kind} on failure.
    API: MIGINQ.key() → a fresh client key (one per form; a repeated send with the same key returns the first answer) ·
      MIGINQ.send(kind, fields, {key, page}) → Promise({ref, kind, repeated}) / rejects {code, error, field, status} (error: the page's language) ·
      MIGINQ.text(e) → the error text · MIGINQ.T(ar, en). */
@@ -44,7 +44,7 @@
   function send(kind, fields, o) {
     o = o || {};
     var page = String(o.page || (location.pathname.split("/").pop() || "home.html") + (location.hash || "")).slice(0, 200);
-    var body = { kind: kind, fields: fields || {}, lang: EN() ? "en" : "ar", source: window.__migMaryamSubmit ? "maryam" : "form", page: page, idem: o.key || key() };
+    var body = { kind: kind, fields: fields || {}, lang: EN() ? "en" : "ar", source: window.__migReemSubmit ? "reem" : "form", page: page, idem: o.key || key() };
     return post(body).then(function (j) {
       emit({ ref: j.ref, kind: kind });
       return { ref: j.ref, kind: kind, repeated: !!j.repeated };

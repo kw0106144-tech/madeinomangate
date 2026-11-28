@@ -1,31 +1,32 @@
-// Requests sent to the platform: POST /api/inquiries {kind: signup | rfq | contact, …} → 201 {ref: "MQA-YYYY-NNNNNN"}.
-// signup also issues the subscription invoice: the fee comes from PLANS below (never from the browser), no VAT (VAT_BP), amounts in dirhams (1/100 QAR),
-// and an unguessable payment link → 201 {ref, invoice: {no, plan, net, vat, total, currency: "QAR", pay_url: "/pay.html#inv=<token>"}}.
+// Requests sent to the platform: POST /api/inquiries {kind: signup | rfq | contact, …} → 201 {ref: "MOM-YYYY-NNNNNN"}.
+// signup also issues the subscription invoice: the fee comes from PLANS below (never from the browser), no VAT (VAT_BP), amounts in hundredths of a rial (1/100 OMR; N-Genius gets baisa, pay-ngenius.js),
+// and an unguessable payment link → 201 {ref, invoice: {no, plan, net, vat, total, currency: "OMR", pay_url: "/pay.html#inv=<token>"}}.
 // Every field is validated and bounded; card fields are refused (payment is made on the invoice page: N-Genius's own page or a bank transfer, functions/_lib/pay.js, pay-bank.js); files are not
 // accepted here; the sender's network is rate-limited by a keyed hash (no raw IP is stored). A repeated send with the same client
 // key (`idem`, a random value the page makes once per form) returns the first answer instead of a second request.
 import { ApiError, needDb, line, lines, rid, token32, ipHash, keyHash, rateOk, nextSeq, pad6, uaeYear, noTable } from "./db.js";
 
-/* yearly prices in QAR (the UAE plans' numbers, owner 2026-11-28, to be confirmed: docs/OWNER-TODO.md), no VAT in Qatar today (register.part.py shows the same numbers) */
+/* yearly prices in OMR (the owner's prices for Oman, 2026-11-28), no VAT: owner decision 2026-11-28, no tax on the platform's invoices
+   (register.part.py and config/plans.json show the same numbers; functions/_tests/plans.test.mjs checks they agree) */
 export const PLANS = Object.freeze({
-  profile:   { fee: 4000,   products: 0,        ar: "تسجيل بيانات الشركة فقط", en: "Company profile only" },
-  basic:     { fee: 10000,  products: 20,       ar: "الباقة الأساسية", en: "Basic package" },
-  premium:   { fee: 25000,  products: 80,       ar: "الباقة المميزة", en: "Premium package" },
-  partner:   { fee: 50000,  products: 200,      ar: "باقة الشريك الأساسي", en: "Core Partner package" },
-  strategic: { fee: 100000, products: Infinity, ar: "باقة الشريك الاستراتيجي", en: "Strategic Partner package" },
+  profile:   { fee: 400,   products: 0,        ar: "تسجيل بيانات الشركة فقط", en: "Company profile only" },
+  basic:     { fee: 1000,  products: 20,       ar: "الباقة الأساسية", en: "Basic package" },
+  premium:   { fee: 2500,  products: 80,       ar: "الباقة المميزة", en: "Premium package" },
+  partner:   { fee: 5000,  products: 200,      ar: "باقة الشريك الأساسي", en: "Core Partner package" },
+  strategic: { fee: 10000, products: Infinity, ar: "باقة الشريك الاستراتيجي", en: "Strategic Partner package" },
 });
-export const VAT_BP = 0; // Qatar has no VAT today (basis points; a later rate is set here and the invoice gets its VAT line)
-export const CURRENCY = "QAR";
+export const VAT_BP = 0; // no VAT on the platform's invoices (owner decision 2026-11-28; basis points: a rate set here gives the invoice its VAT line)
+export const CURRENCY = "OMR";
 export const PERIOD_DAYS = 365;
 export const KINDS = ["signup", "rfq", "contact"];
-export const EMIRATES = ["DOH", "RAY", "WAK", "KHO", "SHA", "USL", "DAA", "SHH"];
+export const EMIRATES = ["MCT", "DHO", "MUS", "BUR", "DAK", "BTN", "BTS", "SHS", "SHN", "DHA", "WUS"];
 export const CATEGORIES = ["steel", "wood", "plastic", "food", "paper", "chem", "oil", "other"];
 /* free-text fields scanned for pasted card numbers (TRN, licence and phone numbers are digits by design and are not scanned) */
 const FREE_TEXT = ["products", "activity", "message", "address", "subject", "product", "quantity", "city", "sector", "deadline"];
 const DOCS = ["cr", "lic", "vat", "icv", "quality", "logo", "prof", "stamp"];
 export const LIM = { perNet10min: 6, perNetDay: 40, perEmailDay: 10 };
 
-/* fee, VAT and total of a plan, in dirhams (1/100 QAR) (integers only) */
+/* fee, VAT and total of a plan, in hundredths of a rial (1/100 OMR) (integers only) */
 export function quote(plan) {
   const p = PLANS[plan]; if (!p) throw new ApiError(400, "bad_plan", "اختر باقة صحيحة. / Choose a valid plan.");
   const net = p.fee * 100, vat = Math.round(net * VAT_BP / 10000);
@@ -33,9 +34,9 @@ export function quote(plan) {
 }
 export const fromMinor = m => Math.round(m) / 100;
 
-export const refFor = (year, n) => `MQA-${year}-${pad6(n)}`;
+export const refFor = (year, n) => `MOM-${year}-${pad6(n)}`;
 export const invoiceNoFor = (year, n) => `INV-${year}-${pad6(n)}`;
-export const REF_RX = /^MQA-\d{4}-\d{6,}$/, INV_RX = /^INV-\d{4}-\d{6,}$/;
+export const REF_RX = /^MOM-\d{4}-\d{6,}$/, INV_RX = /^INV-\d{4}-\d{6,}$/;
 
 /* card numbers never reach our pages or API */
 const CARD_RX = /^(?:card(?:_?(?:number|no|num|holder|cvv|cvc|expiry|exp))?|cc_?(?:number|num|no|exp|cvv)|pan|cvv2?|cvc2?|csc|security_?code|expiry(?:_?date)?|exp(?:iry)?_?(?:month|year|date|mm|yy)|c-(?:no|exp|cvv))$/i;
@@ -63,7 +64,7 @@ export const isPhone = s => typeof s === "string" && /^[+]?[\d\s().-]{7,24}$/.te
 /* field rules: [name, required, max, kind] — kind: text | multi | email | phone | digits | taxid | code | url */
 const RULES = {
   signup: [
-    ["company", 1, 160, "text"], ["manager", 1, 120, "text"], ["tel", 1, 24, "phone"], ["pob", 0, 12, "digits"], ["municipality", 1, 3, "municipality"],
+    ["company", 1, 160, "text"], ["manager", 1, 120, "text"], ["tel", 1, 24, "phone"], ["pob", 0, 12, "digits"], ["governorate", 1, 3, "governorate"],
     ["address", 1, 300, "text"], ["licence_no", 1, 60, "text"], ["industrial_licence", 0, 60, "text"], ["trn", 0, 20, "taxid"], ["website", 0, 200, "url"],
     ["email", 1, 254, "email"], ["activity", 1, 300, "text"], ["products", 1, 6000, "multi"],
     ["officer_name", 1, 120, "text"], ["officer_mobile", 1, 24, "phone"], ["officer_email", 1, 254, "email"],
@@ -73,7 +74,7 @@ const RULES = {
   contact: [["name", 1, 120, "text"], ["email", 1, 254, "email"], ["phone", 0, 24, "phone"], ["company", 0, 160, "text"], ["subject", 0, 200, "text"], ["message", 1, 5000, "multi"]],
 };
 const LABEL = {
-  company: ["اسم الشركة", "Company name"], manager: ["اسم المدير", "Manager name"], tel: ["رقم الهاتف", "Telephone"], pob: ["ص.ب", "P.O. Box"], municipality: ["البلدية", "Municipality"],
+  company: ["اسم الشركة", "Company name"], manager: ["اسم المدير", "Manager name"], tel: ["رقم الهاتف", "Telephone"], pob: ["ص.ب", "P.O. Box"], governorate: ["المحافظة", "Governorate"],
   address: ["العنوان", "Address"], licence_no: ["رقم السجل التجاري", "Commercial registration (CR) number"], industrial_licence: ["الرخصة الصناعية", "Industrial licence"], trn: ["الرقم الضريبي", "Tax ID"],
   website: ["الموقع الإلكتروني", "Website"], email: ["البريد الإلكتروني", "E-mail"], activity: ["النشاط", "Activity"], products: ["المنتجات", "Products"],
   officer_name: ["اسم مسؤول التسجيل", "Registration officer name"], officer_mobile: ["رقم متحرك مسؤول التسجيل", "Registration officer mobile"], officer_email: ["بريد مسؤول التسجيل", "Registration officer e-mail"],
@@ -109,12 +110,12 @@ export function validate(body) {
     if (k === "phone" && !isPhone(v)) throw bad(name, "invalid");
     if (k === "digits" && !/^\d{1,12}$/.test(v)) throw bad(name, "invalid");
     if (k === "trn" && !/^\d{15}$/.test(v)) throw bad(name, "invalid");
-    if (k === "taxid" && !/^\d{1,20}$/.test(v)) throw bad(name, "invalid"); // Qatar: the tax ID is optional, digits only
-    if (k === "municipality" && !EMIRATES.includes(v)) throw bad(name, "invalid");
+    if (k === "taxid" && !/^\d{1,20}$/.test(v)) throw bad(name, "invalid"); // Oman: the tax ID is optional, digits only
+    if (k === "governorate" && !EMIRATES.includes(v)) throw bad(name, "invalid");
     if (k === "url" && !/^(?:https?:\/\/)?[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9-]{1,63})+(?:[/?#][^\s<>"'`]*)?$/.test(v)) throw bad(name, "invalid");
     f[name] = v;
   }
-  const out = { kind, fields: f, plan: "", email: f.email, name: f.name || f.manager || "", company: f.company || "", phone: f.phone || f.tel || "", municipality: f.municipality || "",
+  const out = { kind, fields: f, plan: "", email: f.email, name: f.name || f.manager || "", company: f.company || "", phone: f.phone || f.tel || "", governorate: f.governorate || "",
     subject: f.subject || f.product || "", message: f.message || "" };
   if (kind === "signup") {
     const plan = String(src.plan || body.plan || "");
@@ -133,7 +134,7 @@ export function validate(body) {
   }
   if (hasCardNumber(FREE_TEXT.map(k => f[k] || ""))) throw new ApiError(400, "card_data", "يبدو أن أحد الحقول يحتوي رقم بطاقة؛ لا ترسل بيانات البطاقة هنا. / A field looks like a card number; do not send card details here.");
   out.lang = body.lang === "en" ? "en" : "ar";
-  out.source = body.source === "maryam" ? "maryam" : "form";
+  out.source = body.source === "reem" ? "reem" : "form";
   out.page = line(body.page, 200).replace(/[^\w\-./#?=&%]/g, "");
   out.idem = /^[A-Za-z0-9_-]{16,64}$/.test(String(body.idem || "")) ? String(body.idem) : "";
   return out;
@@ -163,8 +164,8 @@ export async function createInquiry(env, request, body, nowMs = Date.now()) {
     throw new ApiError(429, "rate_limited", "طلبات كثيرة خلال وقت قصير، حاول بعد قليل. / Too many requests in a short time, please try again later.");
   const year = uaeYear(nowMs), t = new Date(nowMs).toISOString();
   const inq = { id: rid(16), ref: refFor(year, await nextSeq(env, "inq:" + year)) };
-  const stmts = [env.DB.prepare("INSERT INTO inquiries (id, ref, kind, status, name, company, email, email_key, phone, municipality, plan, subject, message, payload_json, lang, source, page, ip_hash, client_key, created_at, updated_at) VALUES (?, ?, ?, 'received', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-    .bind(inq.id, inq.ref, v.kind, v.name, v.company, v.email, v.email, v.phone, v.municipality, v.plan, v.subject, v.message, JSON.stringify(v.fields), v.lang, v.source, v.page, net, v.idem, t, t)];
+  const stmts = [env.DB.prepare("INSERT INTO inquiries (id, ref, kind, status, name, company, email, email_key, phone, governorate, plan, subject, message, payload_json, lang, source, page, ip_hash, client_key, created_at, updated_at) VALUES (?, ?, ?, 'received', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+    .bind(inq.id, inq.ref, v.kind, v.name, v.company, v.email, v.email, v.phone, v.governorate, v.plan, v.subject, v.message, JSON.stringify(v.fields), v.lang, v.source, v.page, net, v.idem, t, t)];
   let inv = null;
   if (v.kind === "signup") {
     const q = quote(v.plan);

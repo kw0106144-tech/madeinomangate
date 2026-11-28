@@ -1,5 +1,5 @@
-// The platform's account for subscription payments (owner 2026-11-28: the bank document; the account name is the one English name
-// the owner chose, «Alethadi Organization and Service Center»). The values live in ONE place, tools/invoice/seller.json: the invoice
+// The platform's account for subscription payments (owner 2026-11-28: Bank Dhofar, account name «FEDERATION DIGITAL PLATFORM», the
+// operator «منصة الاتحاد الرقمية»). The values live in ONE place, tools/invoice/seller.json: the invoice
 // (SELLER, functions/_lib/invoice-assets.js) and the payment page's copy (data/bank.js) are both generated from it by
 // tools/invoice/build_assets.py. They are shown only on the invoice and the payment page; the e-mails link to the payment page instead
 // of listing them. The transfer reference the customer writes is the invoice number.
@@ -9,11 +9,12 @@ export const BANK = Object.freeze({
   account_name: SELLER.bank.account_name,
   account_no: SELLER.bank.account_no,
   iban: SELLER.bank.iban,
+  swift: SELLER.bank.swift || "",
   bank: SELLER.bank.bank,
   bank_ar: SELLER.bank.bank_ar,
   country: SELLER.bank.country,
   country_ar: SELLER.bank.country_ar,
-  currency: SELLER.currency || "QAR",
+  currency: SELLER.currency || "OMR",
 });
 export const bankReady = () => !!(BANK.account_name && BANK.iban);
 

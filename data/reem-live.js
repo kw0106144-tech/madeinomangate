@@ -1,0 +1,167 @@
+/* «@@ASSISTANT_AR@@» standing at the bottom-left of every page, like on Made in Egypt Gate: a cut-out of the real @@ASSISTANT_EN@@ (her Anam avatar),
+   no box and no background, with an invitation bubble beside her («🎥 اضغط هنا ونتكلم», «💬 اكتبلي», «📝 سجّل مصنعك»).
+   🎥 opens her live video call — the call ported from Made in Egypt Gate (data/reem-call.js): the office stage, her live video,
+   the captions and «🖥️ شاشة @@ASSISTANT_AR@@», the shared screen she drives with her tools. The call starts in the same tap (the browser lets the
+   microphone start only from a tap). Never inside the call's own shared screen (REEM_EMBED). Nothing about the visitor is stored. ES5. */
+(function () {
+  if (window.__reemLive || window.REEM_EMBED) return; window.__reemLive = 1;
+  var EN = function () { return window.MIGLANG === "en"; };
+  var T = function (ar, en) { return EN() ? en : ar; };
+  var FIG = "img/reem-cut.webp", MED = "media/reem/";
+  var st = { busy: false, live: false };
+  var ss = function (k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
+  var PHONE = function () { return !!(window.matchMedia && matchMedia("(max-width: 640px)").matches); };
+  var RM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  var css = ""
+    + ".shk{position:fixed;z-index:61;left:0;bottom:0;pointer-events:none;font-family:inherit}"
+    + ".shk *{box-sizing:border-box}"
+    + ".shk-fig{display:block;pointer-events:auto;cursor:pointer;height:clamp(230px,36vh,400px);width:auto;border:0;padding:0;background:none;margin:0 0 0 6px;transform-origin:50% 100%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.28))}"
+    + ".shk-fig{position:relative;width:calc(clamp(230px,36vh,400px) * .967)}.shk-fig img{height:100%;width:100%;display:block;object-fit:contain}.shk-fig canvas{position:absolute;left:0;top:0;height:100%;width:100%;display:none}.shk-fig.vid canvas{display:block}.shk-fig.vid img{visibility:hidden}"
+    + ".shk-breathe{animation:shkB 4.6s ease-in-out infinite}"
+    + ".shk-snd{position:absolute;bottom:58px;left:calc(6px + 12%);pointer-events:auto;cursor:pointer;border:0;border-radius:999px;padding:7px 13px;background:#0b5d2a;color:#fff;font:700 13.5px/1.2 inherit;font-family:inherit;box-shadow:0 6px 16px rgba(0,0,0,.28);animation:shkP 1.6s ease-in-out infinite}.shk-snd[hidden]{display:none}.shk.r .shk-snd{left:auto;right:calc(6px + 12%)}@keyframes shkP{50%{transform:scale(1.07)}}@media (prefers-reduced-motion:reduce){.shk-snd{animation:none}}"
+    + "@keyframes shkB{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.008)}}"
+    + ".shk-dot{position:absolute;left:calc(6px + 18%);bottom:14px;display:flex;align-items:center;gap:6px;background:#fff;color:#0F172A;border-radius:20px;padding:4px 10px 4px 8px;font:700 12px/1 inherit;font-family:inherit;box-shadow:0 3px 10px rgba(0,0,0,.18);pointer-events:auto;cursor:pointer;border:0}"
+    + ".shk-dot i{width:9px;height:9px;border-radius:50%;background:#22C55E;display:block}"
+    + ".shk-bub{position:absolute;bottom:clamp(120px,20vh,230px);left:calc(clamp(230px,36vh,400px) * .82);width:min(380px,calc(100vw - 24px));background:#fff;color:#0F172A;border-radius:18px;box-shadow:0 12px 36px rgba(0,0,0,.22);padding:16px 16px 14px;pointer-events:auto}"
+    + ".shk-bub[hidden]{display:none}"
+    + ".shk-bub:before{content:'';position:absolute;left:-9px;bottom:34px;border:10px solid transparent;border-right-color:#fff;border-left:0}"
+    + ".shk-bub p{margin:0 28px 12px 4px;font-size:15.5px;line-height:1.75}"
+    + ".shk-bx{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;border:0;background:#F1F5F9;color:#475569;font-size:15px;cursor:pointer;line-height:28px;padding:0}"
+    + ".shk[dir=rtl] .shk-bx{right:auto;left:8px}"
+    + ".shk-big{display:block;width:100%;min-height:48px;border:0;border-radius:14px;background:#005A2B;color:#fff;font:800 17px/1.2 inherit;font-family:inherit;cursor:pointer;margin-bottom:8px}"
+    + ".shk-big.pulse{animation:shkP 1.2s ease-in-out 3}"
+    + "@keyframes shkP{0%,100%{box-shadow:0 0 0 0 rgba(11,77,43,.45)}50%{box-shadow:0 0 0 9px rgba(11,77,43,0)}}"
+    + ".shk-row{display:flex;gap:8px}"
+    + ".shk-row button{flex:1;min-height:40px;border:0;border-radius:12px;font:700 14px/1.2 inherit;font-family:inherit;cursor:pointer}"
+    + ".shk-chat{background:#F1F5F9;color:#0F172A}.shk-reg{background:#FDECEE;color:#B91C1C}"
+    + ".shk.r{left:auto;right:0}.shk.r .shk-fig{margin:0 6px 0 0}.shk.r .shk-dot{left:auto;right:calc(6px + 18%)}"
+    + ".shk.r .shk-bub{left:auto;right:calc(clamp(230px,36vh,400px) * .82)}"
+    + ".shk.r .shk-bub:before{left:auto;right:-9px;border-right-color:transparent;border-left:10px solid #fff;border-right:0}"
+    + "@media (max-width:640px){.shk-fig{height:150px;width:145px}.shk-bub p{font-size:14px;margin-bottom:8px}.shk-big{min-height:42px;font-size:15.5px}.shk-bub,.shk.r .shk-bub{position:fixed;left:12px;right:12px;width:auto;bottom:158px}.shk-bub:before{display:none}.shk-dot{bottom:8px}}"
+    + "@media (prefers-reduced-motion:reduce){.shk-breathe,.shk-big.pulse{animation:none}}";
+  var sEl = document.createElement("style"); sEl.textContent = css; document.head.appendChild(sEl);
+
+  var root = document.createElement("div");
+  root.className = "shk"; root.setAttribute("translate", "no");
+  root.innerHTML = '<button type="button" class="shk-fig"><img src="' + FIG + '" alt="" width="580" height="600" decoding="async"><canvas width="580" height="600" aria-hidden="true"></canvas></button>'
+    + '<button type="button" class="shk-dot"><i></i><span></span></button><button type="button" class="shk-snd" hidden>🔊 اسمع @@ASSISTANT_AR@@</button>'
+    + '<div class="shk-bub" hidden role="dialog"><button type="button" class="shk-bx" aria-label="✕">✕</button><p></p>'
+    + '<button type="button" class="shk-big"></button><div class="shk-row"><button type="button" class="shk-chat"></button><button type="button" class="shk-reg"></button></div></div>';
+  var q = function (s) { return root.querySelector(s); };
+  var snd = q(".shk-snd"), fig = q(".shk-fig"), dot = q(".shk-dot"), bub = q(".shk-bub"), big = q(".shk-big");
+
+  function paint() {
+    root.setAttribute("dir", EN() ? "ltr" : "rtl"); root.setAttribute("lang", EN() ? "en" : "ar"); root.className = EN() ? "shk r" : "shk";
+    fig.setAttribute("aria-label", T("@@ASSISTANT_AR@@، مساعدة المنصة", "@@ASSISTANT_EN@@, the platform's assistant"));
+    q(".shk-dot span").textContent = T("@@ASSISTANT_AR@@", "@@ASSISTANT_EN@@");
+    q(".shk-bub p").textContent = T("حياكم الله في منصة صنع في عمان! 👋 أنا @@ASSISTANT_AR@@. تبي أدوّر لك على مصنع، ولا منتج، ولا مناقصة؟",
+      "Welcome to Made in Oman Gate! 👋 I'm @@ASSISTANT_EN@@. Shall I find you a factory, a product or a tender?");
+    big.textContent = "🎥 " + T("اضغط هنا ونتكلم", "Tap here and let's talk");
+    q(".shk-chat").textContent = "💬 " + T("اكتبلي", "Write to me");
+    q(".shk-reg").textContent = "📝 " + T("سجّل مصنعك", "Register your factory");
+  }
+  function openBub(pulse) { if (st.busy || st.live) return; bub.hidden = false; try { if (window.REEM_CALL && REEM_CALL.warm) REEM_CALL.warm(); } catch (e) {} if (pulse && !RM) { big.classList.remove("pulse"); void big.offsetWidth; big.classList.add("pulse"); } }
+  function shutBub() { bub.hidden = true; ss("shk-shut", "1"); }
+  fig.onclick = function () { if (st.busy || st.live) return; if (bub.hidden) openBub(true); else shutBub(); };
+  dot.onclick = function () { if (!st.busy && !st.live) openBub(true); };
+  q(".shk-bx").onclick = shutBub;
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !bub.hidden) shutBub(); });
+  big.onclick = function () { if (vTalk && cur === vTalk) { vTalk.pause(); idle(); } start(); };
+  /* 💬 «اكتبلي»: the platform's contact form (no WhatsApp number is published for Oman yet: docs/OWNER-TODO.md) */
+  q(".shk-chat").onclick = function () { bub.hidden = true; location.href = "contact.html#rfq-form"; };
+  q(".shk-reg").onclick = function () { location.href = "register.html"; };
+
+  /* 🎥: the ported call (data/reem-call.js, loaded on every page before this file) */
+  function start() {
+    var C = window.REEM_CALL;
+    bub.hidden = true;
+    if (C && C.open) { C.open({ start: true }); return; }
+    q(".shk-bub p").textContent = T("ما قدرنا نحمّل المكالمة. حدّث الصفحة وجرّب مرة ثانية.", "The call could not load. Refresh the page and try again."); bub.hidden = false;
+  }
+  /* while the call is open her figure waits (the stage covers the page); back when it closes */
+  window.addEventListener("reem:call", function (e) { var o = !!(e && e.detail && e.detail.open); st.live = o; root.style.visibility = o ? "hidden" : ""; if (!o) paint(); });
+
+  /* ---------- her motion and her voice (pre-rendered clips of her Anam avatar, packed alpha: colour on top, alpha as grey below) ----------
+     Before any tap she moves silently (her idle loop, muted: browsers allow it); at the visitor's FIRST tap or key anywhere on the page
+     (once per tab session, Arabic pages only) she says her welcome with her own voice and lip-sync, then goes back to her idle loop. A
+     page that opens tries her voice at once (allowed where the browser's own media rules allow it); refused → «🔊 اسمع @@ASSISTANT_AR@@» and the first tap. Reduced motion / Save-Data / no canvas
+     → her still picture; the tab hidden or no sign of the visitor for 25 s → she rests (nothing decoded). */
+  var cnv = fig.querySelector("canvas"), cx = null, bufC = null, bufX = null, outI = null, vIdle = null, vTalk = null, cur = null, tmr = 0, lastAct = Date.now();
+  var SAVE = !!(navigator.connection && navigator.connection.saveData);
+  /* Reem's own moving / talking clips are not made yet (they come from her Anam avatar once the owner creates it; the clips of another persona are
+     never used here): her still picture only, until media/reem/reem-cut-idle.mp4 and -home.mp4 exist and HAS_VID is true */
+  var HAS_VID = false;
+  var CAN = HAS_VID && !RM && !SAVE && !!(cnv && cnv.getContext) && (function () { try { return !!document.createElement("video").canPlayType('video/mp4; codecs="avc1.42E01E"'); } catch (e) { return false; } })();
+  if (!CAN && !RM) fig.className += " shk-breathe"; /* the still picture breathes; the video has her own motion */
+  function mkV(src, loop) {
+    var v = document.createElement("video");
+    v.muted = !!loop; v.loop = !!loop; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.preload = loop ? "auto" : "none"; v.src = src;
+    return v;
+  }
+  function frame() {
+    tmr = 0;
+    if (!cur || st.live || document.hidden) return;
+    if (cur.readyState >= 2 && cur.videoWidth) {
+      try {
+        if (!cx) { cx = cnv.getContext("2d"); bufC = document.createElement("canvas"); bufC.width = 580; bufC.height = 1200; bufX = bufC.getContext("2d", { willReadFrequently: true }) || bufC.getContext("2d"); outI = cx.createImageData(580, 600); }
+        bufX.drawImage(cur, 0, 0, 580, 1200);
+        var d = bufX.getImageData(0, 0, 580, 1200).data, o = outI.data, n = 580 * 600 * 4, i;
+        for (i = 0; i < n; i += 4) { o[i] = d[i]; o[i + 1] = d[i + 1]; o[i + 2] = d[i + 2]; o[i + 3] = d[n + i]; }
+        cx.putImageData(outI, 0, 0);
+        if (fig.className.indexOf(" vid") < 0) fig.className += " vid";
+      } catch (e) { CAN = false; stopAll(); return; }
+    }
+    if (cur === vIdle && Date.now() - lastAct > 25000) { vIdle.pause(); return; } /* resting until the visitor moves again */
+    tmr = setTimeout(frame, cur === vTalk ? 40 : 66);
+  }
+  function loop() { if (!tmr && CAN) tmr = setTimeout(frame, 30); }
+  function idle() {
+    if (!CAN || st.live) return;
+    if (!vIdle) vIdle = mkV(MED + "reem-cut-idle.mp4", true);
+    cur = vIdle; var pr = vIdle.play(); if (pr && pr.catch) pr.catch(function () {});
+    loop();
+  }
+  function stopAll() { if (vTalk) try { vTalk.pause(); } catch (e) {} if (vIdle) try { vIdle.pause(); } catch (e2) {} cur = null; if (tmr) { clearTimeout(tmr); tmr = 0; } fig.className = fig.className.replace(" vid", ""); }
+  /* auto = the page just opened: like on Made in Egypt Gate, she tries to speak at once; a browser that allows sound (a site the
+     visitor already uses, or Edge / Chrome's own media rules) plays it, one that refuses keeps her moving silently with «🔊 اسمع @@ASSISTANT_AR@@»
+     and her first tap anywhere starts the voice */
+  function talk(auto) {
+    if (!CAN || st.live || EN() || ss("shk-talked")) return;
+    if (!auto) ss("shk-talked", "1");
+    if (!vTalk) { vTalk = mkV(MED + "reem-cut-home.mp4", false); vTalk.onended = function () { if (cur === vTalk) idle(); }; }
+    vTalk.muted = false; vTalk.volume = 1; try { vTalk.currentTime = 0; } catch (e) {}
+    var pr = null; try { pr = vTalk.play(); } catch (e) { pr = null; }
+    cur = vTalk; loop();
+    var ok = function () { ss("shk-talked", "1"); snd.hidden = true; if (bub.hidden) openBub(false); };
+    if (pr && pr.then) pr.then(ok, function () { if (cur === vTalk) idle(); if (auto && !ss("shk-talked")) snd.hidden = false; });
+    else ok();
+    if (!auto && bub.hidden) openBub(false);
+  }
+  snd.onclick = function () { snd.hidden = true; talk(); };
+  function wake() { lastAct = Date.now(); if (cur === vIdle && vIdle && vIdle.paused && !st.live && !document.hidden) { var pr = vIdle.play(); if (pr && pr.catch) pr.catch(function () {}); loop(); } }
+  function onFirst(e) {
+    document.removeEventListener("pointerdown", onFirst, true); document.removeEventListener("keydown", onFirst, true);
+    var t = e && e.target;
+    if (t && t.closest && t.closest(".shk-big,.shk-chat,.shk-reg,.shk-bx,.shk-snd")) return; /* her own buttons act at once */
+    snd.hidden = true;
+    talk();
+  }
+  if (CAN && !ss("shk-talked")) { document.addEventListener("pointerdown", onFirst, true); document.addEventListener("keydown", onFirst, true); }
+  ["pointermove", "pointerdown", "keydown", "scroll", "touchstart"].forEach(function (ev) { window.addEventListener(ev, wake, { passive: true }); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { if (vTalk && cur === vTalk) { vTalk.pause(); } if (vIdle) vIdle.pause(); } else wake(); });
+  window.addEventListener("reem:call", function (e) { if (e && e.detail && e.detail.open) stopAll(); else setTimeout(idle, 400); });
+
+  /* the language switch repaints the words */
+  document.addEventListener("click", function (ev) { var t = ev.target; if (t && t.closest && t.closest("#lng")) setTimeout(paint, 50); });
+
+  function mount() {
+    paint(); document.body.appendChild(root);
+    if (CAN) { var go = function () { setTimeout(function () { if (!ss("shk-talked") && !EN() && !st.live) talk(true); else idle(); }, 700); }; if (document.readyState === "complete") go(); else window.addEventListener("load", go); }
+    if (window.MIGAPI && MIGAPI.paintReg) MIGAPI.paintReg(); /* «📝 سجّل مصنعك» hidden for an active member */
+    /* the invitation opens by itself once per tab session, a moment after the page settles; ✕ → never by itself again in this tab */
+    if (!ss("shk-shut") && !ss("shk-invited")) setTimeout(function () { if (!ss("shk-shut") && !document.documentElement.classList.contains("mig-gated")) { ss("shk-invited", "1"); openBub(true); if (PHONE()) setTimeout(function () { if (!st.live && !bub.hidden && !bub.matches(":hover") && !bub.contains(document.activeElement) && !(vTalk && cur === vTalk && !vTalk.paused)) bub.hidden = true; }, 9000); } }, PHONE() ? 6000 : 2500);
+  }
+  if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
+  window.REEM_LIVE = { open: start, close: function () { if (window.REEM_CALL) window.REEM_CALL.close(); }, invite: function () { openBub(true); }, state: function () { return { busy: st.busy, live: st.live }; } };
+})();

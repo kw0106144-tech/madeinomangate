@@ -39,16 +39,16 @@ test("fails soft: db_off, auth_off, mail_off", async () => {
   assert.equal((await ME({ DB: new D1() }, {})).data.code, "auth_off");
 });
 
-test("request → e-mail with a 6-digit code from Qatar sender; verify → token + member; /api/me", async () => {
+test("request → e-mail with a 6-digit code from Oman sender; verify → token + member; /api/me", async () => {
   const env = env0();
   const r = await A(env, "/request", { method: "POST", body: { email: "  Owner@Factory.QA ", lang: "en" } });
   assert.deepEqual(r.data, { ok: true });
   assert.equal(rs.sent.length, 1);
   const m = rs.sent[0];
-  assert.equal(m.body.from, "منصة صنع في قطر <no-reply@madeinqatar.qa>");
+  assert.equal(m.body.from, "منصة صنع في عمان <no-reply@madeinomangate.com>");
   assert.deepEqual(m.body.to, ["owner@factory.qa"]);
   assert.match(m.body.subject, /^Your sign-in code: \d{6}$/);
-  assert.match(m.body.text, /Made in Qatar Gate/); assert.match(m.body.text, /منصة صنع في قطر/);
+  assert.match(m.body.text, /Made in Oman Gate/); assert.match(m.body.text, /منصة صنع في عمان/);
   assert.ok(m.headers["Idempotency-Key"]); assert.equal(m.headers.Authorization, "Bearer re_test_dummy_key");
   assert.ok(!/مصر|Egypt/.test(m.body.text + m.body.html));
   // the code is never stored in clear
@@ -69,12 +69,12 @@ test("request → e-mail with a 6-digit code from Qatar sender; verify → token
   assert.ok(!v.data.token.includes(s.sid_hash));
 });
 
-test("the Arabic e-mail is neutral Gulf / MSA and names Qatar platform", async () => {
+test("the Arabic e-mail is neutral Gulf / MSA and names Oman platform", async () => {
   const env = env0();
   await A(env, "/request", { method: "POST", body: { email: "a@b.qa", lang: "ar" } });
   const b = rs.sent[0].body;
   assert.match(b.subject, /^رمز الدخول: \d{6}$/);
-  assert.ok(b.text.indexOf("رمز الدخول إلى منصة صنع في قطر") === 0);
+  assert.ok(b.text.indexOf("رمز الدخول إلى منصة صنع في عمان") === 0);
   assert.ok(b.html.includes('dir="rtl"'));
 });
 
@@ -94,7 +94,7 @@ test("only POST; a foreign Origin is refused", async () => {
   assert.equal((await A(env, "/request")).status, 405);
   const r = await A(env, "/request", { method: "POST", body: { email: "a@b.qa" }, headers: { Origin: "https://evil.example" } });
   assert.equal(r.status, 403); assert.equal(rs.sent.length, 0);
-  assert.equal((await A(env, "/request", { method: "POST", body: { email: "a@b.qa" }, headers: { Origin: "https://madeinqatargate.pages.dev" } })).status, 200);
+  assert.equal((await A(env, "/request", { method: "POST", body: { email: "a@b.qa" }, headers: { Origin: "https://madeinomangate.pages.dev" } })).status, 200);
 });
 
 test("wrong codes: attempts_left, burnt after 5, the right code no longer works", async () => {
@@ -193,9 +193,9 @@ test("tokens: tampered, expired, revoked (logout) and wrong-secret tokens are re
 test("POST /api/me updates the member's own name, company and phone", async () => {
   const env = env0();
   const { token } = await signIn(env);
-  const r = await ME(env, { method: "POST", token, body: { name: " Aisha\nAl Mansoori ", company: "Gulf Glass LLC", phone: "+974 5512 3456", plan: "strategic", email: "x@y.qa" } });
+  const r = await ME(env, { method: "POST", token, body: { name: " Aisha\nAl Mansoori ", company: "Gulf Glass LLC", phone: "+968 9123 4567", plan: "strategic", email: "x@y.qa" } });
   assert.equal(r.status, 200);
-  assert.equal(r.data.member.name, "Aisha Al Mansoori"); assert.equal(r.data.member.company, "Gulf Glass LLC"); assert.equal(r.data.member.phone, "+974 5512 3456");
+  assert.equal(r.data.member.name, "Aisha Al Mansoori"); assert.equal(r.data.member.company, "Gulf Glass LLC"); assert.equal(r.data.member.phone, "+968 9123 4567");
   assert.equal(r.data.member.plan, "visitor"); assert.equal(r.data.member.email, "owner@factory.qa"); // plan and e-mail are not the member's to set
   assert.equal((await ME(env, { method: "POST", token, body: { phone: "call me" } })).data.code, "invalid_phone");
   assert.equal((await ME(env, { method: "POST", token, body: {}, headers: { Origin: "https://evil.example" } })).status, 403);

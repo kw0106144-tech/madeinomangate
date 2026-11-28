@@ -73,8 +73,8 @@ test("the team gets the receipt attached, the invoice summary and the review lin
     assert.equal(m.attachments.length, 1);
     assert.equal(m.attachments[0].content, PNG); assert.equal(m.attachments[0].filename, s.invoice.no + "-receipt-1.png");
     assert.match(m.subject, new RegExp(s.invoice.no));
-    for (const x of [s.invoice.no, s.ref, "25,000.00 QAR", "مصنع الاختبار للصناعات", "info@example.qa", "+974 4412 3456", "الباقة المميزة", "حوّلنا اليوم"]) assert.ok(m.text.includes(x), "team mail has " + x);
-    const link = `https://madeinqatargate.pages.dev/pay-admin.html#i=${s.id}&k=${s.k}`;
+    for (const x of [s.invoice.no, s.ref, "2,500.00 OMR", "مصنع الاختبار للصناعات", "info@example.qa", "+968 2412 3456", "الباقة المميزة", "حوّلنا اليوم"]) assert.ok(m.text.includes(x), "team mail has " + x);
+    const link = `https://madeinomangate.pages.dev/pay-admin.html#i=${s.id}&k=${s.k}`;
     assert.ok(m.text.includes(link) && m.html.includes(link.replace(/&/g, "&amp;")), "review link");
     assert.match(m.html, /مراجعة وتفعيل الحساب/);
     assert.match(s.k, /^[0-9a-f]{64}$/);

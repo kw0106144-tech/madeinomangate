@@ -51,7 +51,7 @@
      a plan below the section -> upgrade. Never inside @@ASSISTANT_EN@@'s shared screen (her guided tour shows these pages to the visitor). */
   var EN = function () { return window.MIGLANG === "en" || (document.documentElement.getAttribute("lang") === "en"); };
   var TT = function (ar, en) { return EN() ? en : ar; };
-  function inCall() { try { return window.top !== window && window.parent.__maryamCall === 1; } catch (e) { return false; } }
+  function inCall() { try { return window.top !== window && window.parent.__reemCall === 1; } catch (e) { return false; } }
   function cachedMember() { try { if (!localStorage.getItem("mig-tok")) return null; var c = JSON.parse(localStorage.getItem("mig-me") || "null"); return (c && c.member) || null; } catch (e) { return null; } }
   var ANCHOR = { 2: "basic", 3: "premium", 4: "partner", 5: "strategic" };
   var CLOSABLE = false;

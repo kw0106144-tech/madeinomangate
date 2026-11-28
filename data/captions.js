@@ -2,12 +2,12 @@
    Sources (all automatic, no changes needed in the speaking engines):
    1) Browser speech synthesis: speechSynthesis.speak is wrapped; the caption follows the spoken sentence using the utterance's
       boundary events (falls back to timing by length).
-   2) Live video calls (data/maryam-call.js re-dispatches the SDK's messages): 'anam-agent:message-received' events with role "agent"
+   2) Live video calls (data/reem-call.js re-dispatches the SDK's messages): 'anam-agent:message-received' events with role "agent"
       (cue tags like [happy] removed).
    3) Any engine or video can call window.MIGCAPTIONS.show(text, {speaker, ms}) / .hide().
    Speaker name: window.MIGCAPTIONS.speaker if set, else «@@ASSISTANT_AR@@».
    Viewers can switch captions off with the CC button (remembered in localStorage 'mig-cc').
-   During a live call (data/maryam-call.js) the box and the CC button sit in the call's own caption strip under the video (.jnl-cap),
+   During a live call (data/reem-call.js) the box and the CC button sit in the call's own caption strip under the video (.jnl-cap),
    so they never cover the widget's controls and stay visible in its full-screen mode; MIGCAPTIONS.place() re-checks at once. */
 (function () {
   if (window.MIGCAPTIONS) return;

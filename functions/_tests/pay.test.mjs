@@ -25,10 +25,10 @@ test("public invoice view: amounts and status, no VAT, no personal data beyond t
   const r = await view(env, s.t);
   assert.equal(r.status, 200);
   const i = r.data.invoice;
-  assert.deepEqual([i.no, i.status, i.plan, i.net_minor, i.vat_minor, i.total_minor, i.currency, i.vat_bp], [s.invoice.no, "open", "premium", 2500000, 0, 2500000, "QAR", 0]);
+  assert.deepEqual([i.no, i.status, i.plan, i.net_minor, i.vat_minor, i.total_minor, i.currency, i.vat_bp], [s.invoice.no, "open", "premium", 250000, 0, 250000, "OMR", 0]);
   assert.equal(i.company, "مصنع الاختبار للصناعات");
   const txt = JSON.stringify(r.data);
-  for (const pii of ["example.qa", "+974", "أحمد", "100123456700003", "CN-1234567"]) assert.ok(!txt.includes(pii), "no " + pii);
+  for (const pii of ["example.qa", "+968", "أحمد", "100123456700003", "CN-1234567"]) assert.ok(!txt.includes(pii), "no " + pii);
   assert.equal(r.data.online, false); assert.equal(r.data.method, "bank_transfer"); assert.equal(r.data.review.state, "open");
   const on = payEnv(), s2 = await signup(on);
   const r2 = await view(on, s2.t);
@@ -48,7 +48,7 @@ test("checkout without the gateway's keys → 410 bank_transfer_only, nothing se
   } finally { ng.restore(); }
 });
 
-test("checkout → N-Genius order in QAR dirhams, sandbox host, our return URL; then return → re-query → paid exactly once", async () => {
+test("checkout → N-Genius order in OMR baisa (3 decimals), sandbox host, our return URL; then return → re-query → paid exactly once", async () => {
   const env = payEnv(), s = await signup(env, "partner"), ng = mockNgenius({ state: "PURCHASED" });
   try {
     const c = await checkout(env, s.t, "en");
@@ -57,13 +57,13 @@ test("checkout → N-Genius order in QAR dirhams, sandbox host, our return URL; 
     assert.equal(tokenCall.url, "https://api-gateway.sandbox.ngenius-payments.com/identity/auth/access-token");
     assert.equal(tokenCall.headers.Authorization, "Basic dGVzdC1rZXktbm90LXJlYWwtMDAwMA==");
     assert.equal(orderCall.url, `https://api-gateway.sandbox.ngenius-payments.com/transactions/outlets/${OUTLET}/orders`);
-    assert.deepEqual(orderCall.body.amount, { currencyCode: "QAR", value: 5000000 });
+    assert.deepEqual(orderCall.body.amount, { currencyCode: "OMR", value: 5000000 });
     assert.equal(orderCall.body.action, "PURCHASE"); assert.equal(orderCall.body.merchantOrderReference, s.invoice.no); assert.equal(orderCall.body.language, "en");
-    assert.equal(orderCall.body.merchantAttributes.redirectUrl, "https://madeinqatargate.pages.dev/api/pay/return/ngenius?t=" + s.t);
-    assert.equal(orderCall.body.merchantAttributes.cancelUrl, "https://madeinqatargate.pages.dev/api/pay/return/ngenius?t=" + s.t + "&c=1");
+    assert.equal(orderCall.body.merchantAttributes.redirectUrl, "https://madeinomangate.pages.dev/api/pay/return/ngenius?t=" + s.t);
+    assert.equal(orderCall.body.merchantAttributes.cancelUrl, "https://madeinomangate.pages.dev/api/pay/return/ngenius?t=" + s.t + "&c=1");
     assert.equal(orderCall.body.emailAddress, "info@example.qa");
     const [p] = env.DB.rows("SELECT * FROM payments");
-    assert.equal(p.status, "redirected"); assert.equal(p.mode, "sandbox"); assert.equal(p.amount_minor, 5000000);
+    assert.equal(p.status, "redirected"); assert.equal(p.mode, "sandbox"); assert.equal(p.amount_minor, 500000);
     assert.ok(!JSON.stringify(env.DB.rows("SELECT * FROM payments")).match(/card|4111/i));
 
     // N-Genius appends ?ref= to our URL that already has ?t=
@@ -131,7 +131,7 @@ test("amount or reference mismatch in the re-queried order → rejected, invoice
     ng.orders[p.provider_ref].amount = 1000000; ng.orders[p.provider_ref].currency = "USD";
     await call(pay, env, "/api/pay/webhook/ngenius", { method: "POST", body: { order: { reference: p.provider_ref } } });
     assert.equal(env.DB.rows("SELECT status FROM invoices")[0].status, "open");
-    ng.orders[p.provider_ref].currency = "QAR"; ng.orders[p.provider_ref].merchant = "INV-2000-000001";
+    ng.orders[p.provider_ref].currency = "OMR"; ng.orders[p.provider_ref].merchant = "INV-2000-000001";
     ng.orders[p.provider_ref].state = "CAPTURED";
     await back(env, s.t, p.provider_ref);
     assert.equal(env.DB.rows("SELECT status FROM invoices")[0].status, "open");

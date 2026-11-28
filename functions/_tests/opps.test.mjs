@@ -2,7 +2,7 @@
 //   - GET /api/opps (functions/_lib/opps.js): visitor 401, wrong / low plan 403, expired 403, basic 200 without the markets outside
 //     its plan, premium 200 with them; rate limited;
 //   - the assistants' search (functions/_lib/lookup.js): a visitor gets the teaser only + the members_only hint, and a locked field
-//     never decides what is found; a member with the plan and Jassim's tool (its own secret) get the full records;
+//     never decides what is found; a member with the plan and Salem's tool (its own secret) get the full records;
 //   - the build split (tools/opps_split.mjs) and the browser merge (data/opps.js) put back exactly what was taken out.
 // D1 = node:sqlite with every schema/*.sql (pay-helpers.mjs); fetch is mocked (never a real e-mail).
 import { test } from "node:test";
@@ -13,21 +13,21 @@ import { envOf, ORIGIN } from "./pay-helpers.mjs";
 import { handleAuth, activatePlan } from "../_lib/auth.js";
 import { handleOpps, setOppsData, forPlan } from "../_lib/opps.js";
 import { lookup, setIndex } from "../_lib/lookup.js";
-import { jassimLookup, jassimToolSecret } from "../_lib/jassim-lookup.js";
+import { salemLookup, salemToolSecret } from "../_lib/salem-lookup.js";
 import { toolSecret } from "../_lib/websearch.js";
 import { onRequest as api } from "../api/[[path]].js";
 import { split, LOCK } from "../../tools/opps_split.mjs";
 import { NAMES as N } from "../_lib/names.js";
 
 const DATA = { v: "abc123", built: "2026-11-28", d: {
-  tend: { "OFF:1": { _t: "توريد كابلات", 4: "هيئة كهرباء ومياه الدوحة", 11: "https://portal.example/t/1" } },
-  rt: { "T-9": { _t: "توريد ألمنيوم", entity_ar: "بلدية الدوحة", source_url: "https://esupply.example/9" } },
+  tend: { "OFF:1": { _t: "توريد كابلات", 4: "هيئة كهرباء ومياه مسقط", 11: "https://portal.example/t/1" } },
+  rt: { "T-9": { _t: "توريد ألمنيوم", entity_ar: "محافظة مسقط", source_url: "https://esupply.example/9" } },
   ri: { "K-1": { _t: "مناقصة كينيا", _m: "africa", entity_ar: "وزارة", source_url: "https://wb.example/1" }, "S-1": { _t: "مناقصة عمان", _m: "gulf", entity_ar: "جهة", source_url: "https://om.example/1" } },
   rfq: {}, aw: {}, pr: {}, nw: {} } };
 const INDEX = {
-  tenders: [{ id: "T-9", title: "توريد ألمنيوم للواجهات", buyer: "بلدية الدوحة", market: "qa", place: "الدوحة", sector: "المعادن", deadline: "2099-12-01", status: "open", official: "https://esupply.example/9", url: "/tenders.html" }],
-  rfqs: [{ id: "q1", title: "طلب سعر زجاج", about: "زجاج مقسى لمشروع حدائق الفلاح", place: "مشروع حدائق الفلاح، الوكرة", municipality: "الوكرة", sector: "الزجاج", qty: "1,112 قطعة", deadline: "2099-12-01", status: "open", url: "/rfqs.html" }],
-  projects: [{ id: "r1", name: "مجمع سكني", place: "الوكرة", type: "سكني", owner: "مدن القابضة", materials: "خرسانة جاهزة", url: "/project.html#r1" }],
+  tenders: [{ id: "T-9", title: "توريد ألمنيوم للواجهات", buyer: "محافظة مسقط", market: "om", place: "مسقط", sector: "المعادن", deadline: "2099-12-01", status: "open", official: "https://esupply.example/9", url: "/tenders.html" }],
+  rfqs: [{ id: "q1", title: "طلب سعر زجاج", about: "زجاج مقسى لمشروع حدائق الفلاح", place: "مشروع حدائق الفلاح، صحار", governorate: "صحار", sector: "الزجاج", qty: "1,112 قطعة", deadline: "2099-12-01", status: "open", url: "/rfqs.html" }],
+  projects: [{ id: "r1", name: "مجمع سكني", place: "صحار", type: "سكني", owner: "مدن القابضة", materials: "خرسانة جاهزة", url: "/project.html#r1" }],
   news: [{ title: "ترسية عقد", about: "تفاصيل الترسية", cat: "مشتريات", date: "2026-11-20" }, { title: "خبر صناعي", about: "ملخص عام", cat: "صناعة", date: "2026-11-21" }],
   factories: [], products: [], zones: [],
 };
@@ -65,7 +65,7 @@ test("/api/opps: visitor 401, bad token 401, profile plan 403, expired 403; noth
     const te = await signIn(env, n, "late@f.qa", "basic");
     await env.DB.prepare("UPDATE members SET plan_until = ? WHERE email = ?").bind("2026-01-01T00:00:00.000Z", "late@f.qa").run();
     r = await O(env, { token: te }); assert.equal(r.status, 403); assert.equal(r.j.code, "plan_expired");
-    for (const x of [r]) assert.doesNotMatch(JSON.stringify(x.j), /بلدية الدوحة|esupply|portal\.example/);
+    for (const x of [r]) assert.doesNotMatch(JSON.stringify(x.j), /محافظة مسقط|esupply|portal\.example/);
     assert.equal((await O(env, { method: "POST" })).status, 405);
   } finally { n.restore(); }
 });
@@ -76,7 +76,7 @@ test("/api/opps: basic gets the details of its markets only, premium all; privat
     const tb = await signIn(env, n, "basic@f.qa", "basic");
     let r = await O(env, { token: tb });
     assert.equal(r.status, 200); assert.equal(r.j.v, "abc123"); assert.equal(r.j.plan, "basic");
-    assert.equal(r.j.d.rt["T-9"].entity_ar, "بلدية الدوحة"); assert.equal(r.j.d.tend["OFF:1"][11], "https://portal.example/t/1");
+    assert.equal(r.j.d.rt["T-9"].entity_ar, "محافظة مسقط"); assert.equal(r.j.d.tend["OFF:1"][11], "https://portal.example/t/1");
     assert.deepEqual(Object.keys(r.j.d.ri), ["S-1"]);                          // Africa is not in the Basic plan
     assert.match(r.h.get("Cache-Control"), /^private/); assert.equal(r.h.get("Vary"), "Authorization");
     const tq = await signIn(env, n, "premium@f.qa", "premium");
@@ -101,11 +101,11 @@ test("lookup: a visitor gets the teaser + members_only, and a locked field never
   assert.equal(r.total, 1); const t = r.results[0];
   assert.equal(t.title, "توريد ألمنيوم للواجهات"); assert.equal(t.deadline, "2099-12-01"); assert.equal(t.members_only, true);
   assert.equal(t.buyer, undefined); assert.ok(r.members_only && r.register === "register.html#basic");
-  assert.doesNotMatch(JSON.stringify(r), /بلدية الدوحة|esupply/);
-  r = await lookup({}, ORIGIN, { section: "tenders", query: "بلدية" }); assert.equal(r.total, 0);              // the buyer is locked
+  assert.doesNotMatch(JSON.stringify(r), /محافظة مسقط|esupply/);
+  r = await lookup({}, ORIGIN, { section: "tenders", query: "محافظة" }); assert.equal(r.total, 0);              // the buyer is locked
   r = await lookup({}, ORIGIN, { section: "rfqs", query: "زجاج" });
   assert.deepEqual(Object.keys(r.results[0]).sort(), ["deadline", "id", "members_only", "open_url", "place", "sector", "status", "title"]);
-  assert.equal(r.results[0].place, "الوكرة"); assert.doesNotMatch(JSON.stringify(r), /حدائق الفلاح|1,112/);
+  assert.equal(r.results[0].place, "صحار"); assert.doesNotMatch(JSON.stringify(r), /حدائق الفلاح|1,112/);
   r = await lookup({}, ORIGIN, { section: "rfqs", query: "الفلاح" }); assert.equal(r.total, 0);
   r = await lookup({}, ORIGIN, { section: "projects", query: "مجمع" });
   assert.doesNotMatch(JSON.stringify(r), /مدن القابضة|خرسانة/);
@@ -115,34 +115,34 @@ test("lookup: a visitor gets the teaser + members_only, and a locked field never
 });
 
 test(("lookup: full records for a member with the plan, " + N.advisor.en + "'s tool and the daily report; " + N.assistant.en + "'s tool secret opens nothing"), async () => {
-  const full = await lookup({}, ORIGIN, { section: "tenders", query: "بلدية" }, { full: true });
-  assert.equal(full.results[0].buyer, "بلدية الدوحة"); assert.equal(full.members_only, undefined);
+  const full = await lookup({}, ORIGIN, { section: "tenders", query: "محافظة" }, { full: true });
+  assert.equal(full.results[0].buyer, "محافظة مسقط"); assert.equal(full.members_only, undefined);
   const env = envOf({ RESEND_API_KEY: "re_test_dummy", ANAM_API_KEY: "anam-test-key-not-real" }), n = net();
   try {
-    const call = async headers => { const r = await api({ request: rq("/api/maryam/lookup", { method: "POST", body: { section: "rfqs", query: "زجاج" }, ...headers }), env }); return r.json(); };
+    const call = async headers => { const r = await api({ request: rq("/api/reem/lookup", { method: "POST", body: { section: "rfqs", query: "زجاج" }, ...headers }), env }); return r.json(); };
     assert.equal((await call({})).results[0].quantity, undefined);                              // Anam's server call: teaser
     const tb = await signIn(env, n, "basic2@f.qa", "basic");
     assert.equal((await call({ token: tb })).results[0].quantity, "1,112 قطعة");               // the member's own Bearer: full
     const tp = await signIn(env, n, "prof2@f.qa", "profile");
     assert.equal((await call({ token: tp })).results[0].quantity, undefined);                   // a plan without it: teaser
-    const S = async headers => { const r = await jassimLookup(rq("/api/jassim/lookup", { method: "POST", body: { section: "tenders", query: "ألمنيوم" }, ...headers }), env); return { s: r.status, j: await r.json() }; };
+    const S = async headers => { const r = await salemLookup(rq("/api/salem/lookup", { method: "POST", body: { section: "tenders", query: "ألمنيوم" }, ...headers }), env); return { s: r.status, j: await r.json() }; };
     assert.equal((await S({})).s, 401);
-    assert.equal((await S({ headers: { "X-Jassim-Tool": await toolSecret(env) } })).s, 401);   // Maryam's secret is not Jassim's
-    assert.equal((await S({ headers: { "X-Maryam-Tool": await toolSecret(env) } })).s, 401);
-    const ok = await S({ headers: { "X-Jassim-Tool": await jassimToolSecret(env) } });
-    assert.equal(ok.s, 200); assert.equal(ok.j.results[0].buyer, "بلدية الدوحة");
+    assert.equal((await S({ headers: { "X-Salem-Tool": await toolSecret(env) } })).s, 401);   // Reem's secret is not Salem's
+    assert.equal((await S({ headers: { "X-Reem-Tool": await toolSecret(env) } })).s, 401);
+    const ok = await S({ headers: { "X-Salem-Tool": await salemToolSecret(env) } });
+    assert.equal(ok.s, 200); assert.equal(ok.j.results[0].buyer, "محافظة مسقط");
   } finally { n.restore(); }
 });
 
 test("split + merge: the public teaser keeps its shape, the patch puts back exactly the locked fields", () => {
-  const T = [["OFF:1", "مناقصة", "سارية", "توريد كابلات نحاسية", "هيئة كهرباء ومياه الدوحة", "الدوحة", "الكابلات", "500", "2", "2026-12-20", "DOH", "https://portal.example/t/1"],
-    ["OFF:1", "مناقصة", "سارية", "توريد كابلات ألمنيوم", "جهة ثانية", "الدوحة", "الكابلات", "", "", "2026-12-21", "DOH", "https://portal.example/t/2"]];
+  const T = [["OFF:1", "مناقصة", "سارية", "توريد كابلات نحاسية", "هيئة كهرباء ومياه مسقط", "مسقط", "الكابلات", "500", "2", "2026-12-20", "MCT", "https://portal.example/t/1"],
+    ["OFF:1", "مناقصة", "سارية", "توريد كابلات ألمنيوم", "جهة ثانية", "مسقط", "الكابلات", "", "", "2026-12-21", "MCT", "https://portal.example/t/2"]];
   const [pub, det] = split("tend", JSON.parse(JSON.stringify(T)));
-  assert.deepEqual(pub[0], ["OFF:1", "مناقصة", "سارية", "توريد كابلات نحاسية", "", "الدوحة", "الكابلات", "", "", "2026-12-20", "DOH", ""]);
+  assert.deepEqual(pub[0], ["OFF:1", "مناقصة", "سارية", "توريد كابلات نحاسية", "", "مسقط", "الكابلات", "", "", "2026-12-20", "MCT", ""]);
   assert.deepEqual(Object.keys(det), ["OFF:1", "OFF:1~2"]);
-  const R = [{ ref: "T-9", kind: "gov", title_ar: "توريد ألمنيوم", entity_ar: "بلدية الدوحة", estimated_value_aed: 5e6, source_url: "https://x.example", region_code: "DOH", closing_date: "2026-12-01" }];
+  const R = [{ ref: "T-9", kind: "gov", title_ar: "توريد ألمنيوم", entity_ar: "محافظة مسقط", estimated_value_aed: 5e6, source_url: "https://x.example", region_code: "MCT", closing_date: "2026-12-01" }];
   const [rp, rd] = split("rt", JSON.parse(JSON.stringify(R)));
-  assert.deepEqual(rp[0], { ref: "T-9", kind: "gov", title_ar: "توريد ألمنيوم", entity_ar: "", estimated_value_aed: null, source_url: "", region_code: "DOH", closing_date: "2026-12-01" });
+  assert.deepEqual(rp[0], { ref: "T-9", kind: "gov", title_ar: "توريد ألمنيوم", entity_ar: "", estimated_value_aed: null, source_url: "", region_code: "MCT", closing_date: "2026-12-01" });
   const N = [{ title_ar: "ترسية", summary_ar: "تفاصيل", category_ar: "مشتريات", url: "https://n.example", date: "2026-11-20" }, { title_ar: "عام", summary_ar: "ملخص", category_ar: "صناعة", url: "https://g.example", date: "2026-11-20" }];
   const [np, nd] = split("nw", JSON.parse(JSON.stringify(N)));
   assert.equal(np[0].summary_ar, ""); assert.equal(np[0].locked, true); assert.deepEqual(np[1], N[1]); assert.equal(Object.keys(nd).length, 1);
@@ -172,7 +172,7 @@ test("/api/opps?k=web: a member's plan gets the link, the issuing site and the s
   const env = envOf({ RESEND_API_KEY: "re_test_dummy" }), n = net();
   try {
     forgetWebOpps();
-    await env.DB.prepare("INSERT INTO web_opps (id, kind, tkey, title, place, market, deadline, url, host, about, created_at, created_day) VALUES ('wabc', 'tenders', 'x', 'توريد ألمنيوم لمدرسة', 'قطر', 'ae', '2099-12-01', 'https://esupply.dubai.gov.ae/t/1', 'esupply.dubai.gov.ae', 'ملخص', '2026-11-28T08:00:00Z', '2026-11-28')").run();
+    await env.DB.prepare("INSERT INTO web_opps (id, kind, tkey, title, place, market, deadline, url, host, about, created_at, created_day) VALUES ('wabc', 'tenders', 'x', 'توريد ألمنيوم لمدرسة', 'عُمان', 'ae', '2099-12-01', 'https://esupply.dubai.gov.ae/t/1', 'esupply.dubai.gov.ae', 'ملخص', '2026-11-28T08:00:00Z', '2026-11-28')").run();
     await env.DB.prepare("INSERT INTO web_opps (id, kind, tkey, title, place, market, deadline, url, host, about, created_at, created_day) VALUES ('wken', 'tenders', 'y', 'Kenya tender', 'كينيا', 'ke', '2099-12-01', 'https://ppra.go.ke/t/2', 'ppra.go.ke', '', '2026-11-28T08:00:00Z', '2026-11-28')").run();
     assert.equal((await handleOpps(rq("/api/opps?k=web"), env)).status, 401);
     const t = await signIn(env, n, "basic-web@example.qa", "basic");

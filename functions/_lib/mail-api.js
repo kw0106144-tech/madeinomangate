@@ -14,7 +14,7 @@ import { ownerRun } from "./owner-report.js";
 import { teasersOn, teaserCap, memberRequests, replyRequest } from "./rfq-route.js";
 import { authMember, effPlan, bearer, secretOf } from "./auth.js";
 import { checkTool, readBody } from "./websearch.js";
-import { jassimToolOk } from "./jassim-lookup.js";
+import { salemToolOk } from "./salem-lookup.js";
 
 const POST_ONLY = () => json(405, { error: "POST only", code: "method" }, { Allow: "POST" });
 export async function handleMail(request, env) {
@@ -37,7 +37,7 @@ export async function handleAssist(request, env) {
     if (request.method !== "POST") return POST_ONLY();
     if (+(request.headers.get("Content-Length") || 0) > 20000) return json(413, { error: "too large", code: "too_large" });
     const o = request.headers.get("Origin"); if (o && o !== url.origin) return json(403, { error: "forbidden", code: "origin" });
-    const verified = (await checkTool(request, env)) === "" || (await jassimToolOk(request, env));
+    const verified = (await checkTool(request, env)) === "" || (await salemToolOk(request, env));
     const rb = (await readBody(request)) || {};
     if (rb.error === "too_large") return json(413, { error: "too large", code: "too_large" });
     let b = rb.b && typeof rb.b === "object" ? rb.b : {};

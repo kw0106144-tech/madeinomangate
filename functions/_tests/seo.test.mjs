@@ -27,42 +27,42 @@ test("COPIER never matches a search engine or an AI search assistant", () => {
   assert.equal(COPIER.test("Mozilla/4.5 (compatible; HTTrack 3.0x; Windows 98)"), true);
 });
 
-const HEAD = '<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>عن المنصة – صنع في قطر</title>\n<meta name="description" content="وصف">\n'
-  + '<link rel="canonical" href="https://madeinqatar.qa/about">\n<meta property="og:locale" content="ar_QA">\n<meta property="og:locale:alternate" content="en_US">\n'
-  + '<meta property="og:title" content="عن المنصة – صنع في قطر">\n<meta property="og:description" content="وصف">\n<meta property="og:url" content="https://madeinqatar.qa/about">\n'
-  + '<meta name="twitter:title" content="عن المنصة – صنع في قطر">\n<meta name="twitter:description" content="وصف">\n</head><body><p>عن المنصة</p></body></html>';
+const HEAD = '<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>عن المنصة – صنع في عمان</title>\n<meta name="description" content="وصف">\n'
+  + '<link rel="canonical" href="https://www.madeinomangate.com/about">\n<meta property="og:locale" content="ar_QA">\n<meta property="og:locale:alternate" content="en_US">\n'
+  + '<meta property="og:title" content="عن المنصة – صنع في عمان">\n<meta property="og:description" content="وصف">\n<meta property="og:url" content="https://www.madeinomangate.com/about">\n'
+  + '<meta name="twitter:title" content="عن المنصة – صنع في عمان">\n<meta name="twitter:description" content="وصف">\n</head><body><p>عن المنصة</p></body></html>';
 
 test("enHead: the English head of a page, the body left alone", () => {
-  const h = enHead(HEAD, "/about", { t: "About – Made in Qatar", d: 'The "platform" & more' });
+  const h = enHead(HEAD, "/about", { t: "About – Made in Oman", d: 'The "platform" & more' });
   assert.match(h, /<html lang="en" dir="ltr">/);
-  assert.match(h, /<link rel="canonical" href="https:\/\/madeinqatar\.qa\/about\?lang=en">/);
-  assert.match(h, /<meta property="og:url" content="https:\/\/madeinqatar\.qa\/about\?lang=en">/);
+  assert.match(h, /<link rel="canonical" href="https:\/\/www\.madeinomangate\.com\/about\?lang=en">/);
+  assert.match(h, /<meta property="og:url" content="https:\/\/www\.madeinomangate\.com\/about\?lang=en">/);
   assert.match(h, /<meta property="og:locale" content="en_US">/);
   assert.match(h, /<meta property="og:locale:alternate" content="ar_QA">/);
-  assert.match(h, /<title>About – Made in Qatar<\/title>/);
+  assert.match(h, /<title>About – Made in Oman<\/title>/);
   assert.match(h, /<meta name="description" content="The &quot;platform&quot; &amp; more">/);
-  assert.match(h, /<meta name="twitter:title" content="About – Made in Qatar">/);
+  assert.match(h, /<meta name="twitter:title" content="About – Made in Oman">/);
   assert.match(h, /<body><p>عن المنصة<\/p><\/body>/);
   const k = enHead(HEAD, "/about", null);  // no English text: the Arabic title stays (the browser translates it)
-  assert.match(k, /<title>عن المنصة – صنع في قطر<\/title>/);
-  assert.match(k, /hreflang|canonical" href="https:\/\/madeinqatar\.qa\/about\?lang=en"/);
+  assert.match(k, /<title>عن المنصة – صنع في عمان<\/title>/);
+  assert.match(k, /hreflang|canonical" href="https:\/\/www\.madeinomangate\.com\/about\?lang=en"/);
   assert.equal(pageKey("/"), "/"); assert.equal(pageKey("/index.html"), "/"); assert.equal(pageKey("/home"), "/"); assert.equal(pageKey("/about.html"), "/about");
-  assert.match(enHead(HEAD, "/", null), /canonical" href="https:\/\/madeinqatar\.qa\/\?lang=en"/);
+  assert.match(enHead(HEAD, "/", null), /canonical" href="https:\/\/www\.madeinomangate\.com\/\?lang=en"/);
 });
 
 test("middleware: ?lang=en gets the English head; the Arabic page and the private pages are left alone", async () => {
-  const env = { ASSETS: { fetch: async u => (String(u).endsWith("/seo-en.json") ? new Response(JSON.stringify({ "/about": { t: "About – Made in Qatar", d: "About the platform" } }), { headers: { "Content-Type": "application/json" } }) : new Response("no", { status: 404 })) } };
+  const env = { ASSETS: { fetch: async u => (String(u).endsWith("/seo-en.json") ? new Response(JSON.stringify({ "/about": { t: "About – Made in Oman", d: "About the platform" } }), { headers: { "Content-Type": "application/json" } }) : new Response("no", { status: 404 })) } };
   const page = async () => new Response(HEAD, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", ETag: '"abc"' } });
   const go = url => gate({ request: new Request(url, { headers: { "User-Agent": BOTS[0] } }), env, next: page, waitUntil: () => {} });
-  let r = await go("https://madeinqatar.qa/about?lang=en");
+  let r = await go("https://www.madeinomangate.com/about?lang=en");
   assert.equal(r.status, 200);
   let b = await r.text();
-  assert.match(b, /<title>About – Made in Qatar<\/title>/); assert.match(b, /about\?lang=en/);
+  assert.match(b, /<title>About – Made in Oman<\/title>/); assert.match(b, /about\?lang=en/);
   assert.equal(r.headers.get("Content-Language"), "en"); assert.equal(r.headers.get("ETag"), 'W/"en-abc"');
-  r = await go("https://madeinqatar.qa/about");
+  r = await go("https://www.madeinomangate.com/about");
   b = await r.text();
-  assert.match(b, /<title>عن المنصة – صنع في قطر<\/title>/); assert.equal(r.headers.get("ETag"), '"abc"');
-  r = await go("https://madeinqatar.qa/dashboard?lang=en");
+  assert.match(b, /<title>عن المنصة – صنع في عمان<\/title>/); assert.equal(r.headers.get("ETag"), '"abc"');
+  r = await go("https://www.madeinomangate.com/dashboard?lang=en");
   b = await r.text();
   assert.doesNotMatch(b, /lang=en/);
 });
