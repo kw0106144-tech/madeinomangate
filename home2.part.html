@@ -805,7 +805,7 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
   </section>
 
   <section class="plogos" aria-label="شركاء المنصة">
-    <div class="wrap plogos-h"><div><h3>شركاء المنصة</h3><small id="plCap">شركات من دليل المصانع</small></div><a href="register.html#partner">كن شريكاً ←</a></div>
+    <div class="wrap plogos-h"><h3>شركاء المنصة</h3><a href="register.html#partner">كن شريكاً ←</a></div>
     <div class="plogos-run"><div class="plogos-track" id="plTrack"></div></div>
   </section>
 </main>
@@ -1039,7 +1039,6 @@ a.ev { display: flex; } a.aw:hover { border-color: var(--gold); }
   /* no member logos yet: companies of the factory directory (data/factories.js) with their own official logo (img/plogos/<slug>.png,
      sources in docs/PHOTO-CREDITS.md «Logos»), each linking to its profile page; the caption says they are directory companies */
   var PLX = ["sohar-aluminium", "oman-cables", "omifco", "jindal-steel-oman", "a-saffa-food-processing-spc", "oman-chlorine-s-a-o-g", "voltamp-transformers-oman-saoc", "dhofar-fisheries-food-industries-s-a-o-c", "national-biscuit-industries-lto-saog", "al-jazeera-steel-products-company-s-a-o-g"];
-  if (PL.length) { var plc = $("#plCap"); if (plc) plc.parentNode.removeChild(plc); }
   else PL = (function () { var out = [], by = {}; (window.MIGFAC || []).forEach(function (f) { if (f && f.slug) by[f.slug] = f; }); PLX.forEach(function (k) { var f = by[k]; if (!f) return; var nm = String((window.MIGLANG === "en" && f.name_en) || f.name_ar).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); out.push(['<img src="img/plogos/' + k + '.png" alt="' + nm + '" loading="lazy">', nm, (window.MIGPROF ? MIGPROF("x", k) : "company.html#x-" + encodeURIComponent(k))]); }); return out; })();
   var pl = PL.map(function (p) { return '<a class="pl" href="' + p[2] + '" title="' + p[1] + '" aria-label="' + p[1] + '">' + p[0] + '<span class="pln">' + p[1] + '</span></a>'; }).join("");
   if (false) pl = PL.concat(PL, PL).map(function (p) { return '<a class="pl" href="' + p[2] + '"' + (p[2].indexOf("http") === 0 ? ' target="_blank" rel="noopener"' : '') + '>' + (p[0] ? '<img src="' + p[0] + '" alt="' + p[1] + '" loading="lazy">' : '<span class="wm">' + p[1] + '</span>') + '</a>'; }).join("");
