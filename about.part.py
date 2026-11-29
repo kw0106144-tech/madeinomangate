@@ -136,7 +136,7 @@ PAGES['about'] = ('عن المنصة – صنع في عمان', 'home', COMMON_C
     </div>
     <figure class="apic"><img src="img/about-poster.jpg" alt="ميناء السلطان قابوس في مطرح – مسقط" loading="lazy"><figcaption>منصة صنع في عمان · Made in Oman Gate<small>بوابة المنتج الصناعي العماني إلى الأسواق منذ 2020</small></figcaption></figure>
   </div>
-  <div class="astats" id="astats"><div><b data-n="6" data-s="+" id="stY">0</b><span>سنوات في الخدمة</span></div><div><b data-n="{{N_DIR}}">0</b><span>مصنع وشركة في الدليل</span></div><div><b data-n="{{N_SEC}}">0</b><span>قطاعاً صناعياً</span></div><div><b data-n="{{N_ZONES}}" id="stZ">0</b><span>منطقة صناعية وحرة</span></div><div><b data-n="8">0</b><span>محافظات</span></div><div><b data-n="5">0</b><span>أسواق مستهدفة</span></div></div>
+  <div class="astats" id="astats"><div><b data-n="6" data-s="+" id="stY">0</b><span>سنوات في الخدمة</span></div><div><b data-n="{{N_DIR}}">0</b><span>مصنع وشركة في الدليل</span></div><div><b data-n="{{N_SEC}}">0</b><span>قطاعاً صناعياً</span></div><div><b data-n="{{N_ZONES}}" id="stZ">0</b><span>منطقة صناعية وحرة</span></div><div><b data-n="{{N_GOV}}">0</b><span>محافظة</span></div><div><b data-n="5">0</b><span>أسواق مستهدفة</span></div></div>
 </div></section>
 
 <section class="asec alt" id="structure"><div class="wrap">
@@ -171,7 +171,7 @@ PAGES['about'] = ('عن المنصة – صنع في عمان', 'home', COMMON_C
 </div></section>
 
 <section class="asec alt" id="map"><div class="wrap">
-  <div class="ahead"><span class="eb">خريطة المناطق الصناعية</span><h2>المناطق الصناعية والحرة والموانئ في سلطنة عُمان</h2><p>خريطة تفاعلية ثلاثية الأبعاد: صفِّ حسب النوع، واضغط على أي موقع لعرض تفاصيله والانتقال إلى صفحة إمارته.</p></div>
+  <div class="ahead"><span class="eb">خريطة المناطق الصناعية</span><h2>المناطق الصناعية والحرة والموانئ في سلطنة عُمان</h2><p>خريطة تفاعلية ثلاثية الأبعاد: صفِّ حسب النوع، واضغط على أي موقع لعرض تفاصيله والانتقال إلى صفحة محافظته.</p></div>
   <div id="aboutMap"></div>
 </div></section>
 
