@@ -80,7 +80,8 @@ UNDATED_HOSTS = ('etendering.tenderboard.gov.om',)
 # private) and contract awards (public and private), for three markets: local (this country), Gulf (the other GCC countries) and
 # international (Africa, Asia, Europe). PLAYBOOK «Procurement». One rule set for every item:
 #   - required fields (below), dates YYYY-MM-DD, the source page https (an official or reputable page opened on the day of the update);
-#   - publish date not in the future; a tender / RFQ still open (closing date today or later) and closing after it was published;
+#   - publish date not in the future; a tender / RFQ still open (its closing date AFTER today: one that closes today is closed, the
+#     one rule of functions/_lib/open.js and site.py MIGOPEN) and closing after it was published;
 #   - no duplicate: the same reference number + entity, the same title + entity, or the same notice / source page (on an official
 #     dashboard of UNDATED_HOSTS, whose one URL lists every notice, the same reference number + title instead: page_key);
 #   - no e-mail, phone number or person's name / contact line in any text;
