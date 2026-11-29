@@ -28,7 +28,7 @@ test("COPIER never matches a search engine or an AI search assistant", () => {
 });
 
 const HEAD = '<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>عن المنصة – صنع في عمان</title>\n<meta name="description" content="وصف">\n'
-  + '<link rel="canonical" href="https://www.madeinomangate.com/about">\n<meta property="og:locale" content="ar_QA">\n<meta property="og:locale:alternate" content="en_US">\n'
+  + '<link rel="canonical" href="https://www.madeinomangate.com/about">\n<meta property="og:locale" content="ar_OM">\n<meta property="og:locale:alternate" content="en_US">\n'
   + '<meta property="og:title" content="عن المنصة – صنع في عمان">\n<meta property="og:description" content="وصف">\n<meta property="og:url" content="https://www.madeinomangate.com/about">\n'
   + '<meta name="twitter:title" content="عن المنصة – صنع في عمان">\n<meta name="twitter:description" content="وصف">\n</head><body><p>عن المنصة</p></body></html>';
 
@@ -38,7 +38,7 @@ test("enHead: the English head of a page, the body left alone", () => {
   assert.match(h, /<link rel="canonical" href="https:\/\/www\.madeinomangate\.com\/about\?lang=en">/);
   assert.match(h, /<meta property="og:url" content="https:\/\/www\.madeinomangate\.com\/about\?lang=en">/);
   assert.match(h, /<meta property="og:locale" content="en_US">/);
-  assert.match(h, /<meta property="og:locale:alternate" content="ar_QA">/);
+  assert.match(h, /<meta property="og:locale:alternate" content="ar_OM">/);
   assert.match(h, /<title>About – Made in Oman<\/title>/);
   assert.match(h, /<meta name="description" content="The &quot;platform&quot; &amp; more">/);
   assert.match(h, /<meta name="twitter:title" content="About – Made in Oman">/);

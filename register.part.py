@@ -127,7 +127,7 @@ PAGES['register'] = ('التسجيل والباقات – صنع في عمان',
         <label class="f2">الرخصة الصناعية · Industrial Licence<input id="r-lic"></label>
         <label class="f2">الرقم الضريبي (إن وجد) · Tax ID<input id="r-vat" inputmode="numeric"></label>
         <label class="f2">الموقع الإلكتروني · Website<input id="r-web" dir="ltr" placeholder="www.company.om"></label>
-        <label class="f2 full">البريد الإلكتروني · E-mail * <small class="muted">(تصله الفاتورة وبيانات الحساب)</small><input id="r-mail" type="email" required dir="ltr" placeholder="info@company.qa"></label>
+        <label class="f2 full">البريد الإلكتروني · E-mail * <small class="muted">(تصله الفاتورة وبيانات الحساب)</small><input id="r-mail" type="email" required dir="ltr" placeholder="info@company.om"></label>
       </div></div>
 
       <div class="stp" data-s="2">
@@ -205,7 +205,7 @@ function go(n) {
   $("#next").textContent = n === 5 ? T("إرسال الطلب وإصدار الفاتورة ←", "Submit and issue the invoice →") : "التالي ←";
   $("#nav3").style.display = n === 6 ? "none" : "flex"; $("#chosen").hidden = n === 6;
   if (n === 4 && !sx) setTimeout(sigInit, 50);
-  if (n === 5) { var f = fee(), v = f * VAT_RATE; $("#sum").innerHTML = '<dt>الباقة</dt><dd>' + P()[1] + '</dd><dt>الشركة</dt><dd>' + esc($("#r-name").value) + '</dd><dt>المحافظة</dt><dd>' + (EMI[$("#r-emi").value] || "—") + '</dd><dt>مدة التسجيل</dt><dd>سنة واحدة</dd><dt>رسوم التسجيل</dt><dd>' + f.toLocaleString("en-US") + ' ريال عماني</dd>' + (v ? '<dt>ضريبة القيمة المضافة</dt><dd>' + v.toLocaleString("en-US") + ' ريال عماني</dd>' : '') + '<dt><b>الإجمالي</b></dt><dd style="font-size:1.15rem;color:var(--green)">' + (f + v).toLocaleString("en-US") + ' ريال عماني</dd>'; }
+  if (n === 5) { var f = fee(), v = f * VAT_RATE; $("#sum").innerHTML = '<dt>الباقة</dt><dd>' + P()[1] + '</dd><dt>الشركة</dt><dd>' + esc($("#r-name").value) + '</dd><dt>المحافظة</dt><dd>' + (EMI[$("#r-emi").value] || "—") + '</dd><dt>مدة التسجيل</dt><dd>سنة واحدة</dd><dt>رسوم التسجيل</dt><dd>' + aed(f) + '</dd>' + (v ? '<dt>ضريبة القيمة المضافة</dt><dd>' + aed(v) + '</dd>' : '') + '<dt><b>الإجمالي</b></dt><dd style="font-size:1.15rem;color:var(--green)">' + aed(f + v) + '</dd>'; }
   $("#form").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function esc(s) { return String(s).replace(/[<>&"]/g, ""); }

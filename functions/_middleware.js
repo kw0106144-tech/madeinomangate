@@ -59,8 +59,8 @@ export function enHead(html, path, m) {
   h = h.replace(/<html lang="ar" dir="rtl">/, '<html lang="en" dir="ltr">')
     .replace(/(<link rel="canonical" href=")[^"]*(")/, "$1" + canon + "$2")
     .replace(/(<meta property="og:url" content=")[^"]*(")/, "$1" + canon + "$2")
-    .replace(/<meta property="og:locale" content="ar_QA">/, '<meta property="og:locale" content="en_US">')
-    .replace(/<meta property="og:locale:alternate" content="en_US">/, '<meta property="og:locale:alternate" content="ar_QA">');
+    .replace(/<meta property="og:locale" content="ar_OM">/, '<meta property="og:locale" content="en_US">')
+    .replace(/<meta property="og:locale:alternate" content="en_US">/, '<meta property="og:locale:alternate" content="ar_OM">');
   if (m && typeof m.t === "string" && m.t) {
     const t = escAttr(m.t);
     h = h.replace(/<title>[^<]*<\/title>/, "<title>" + t + "</title>")
