@@ -82,8 +82,10 @@ function key(s) { return window.MIGOPPKEY ? MIGOPPKEY(s) : String(s || "").toLow
 var D = [], SEEN = {};
 function add(o) {
   var k1 = o.ref ? "r:" + key(o.ref) : "", k2 = "t:" + String(o.ti || "").replace(/\s+/g, " ").trim() + "|" + o.close;
-  if ((k1 && SEEN[k1]) || SEEN[k2]) return;
-  if (k1) SEEN[k1] = 1; SEEN[k2] = 1;
+  /* the same reference number, or the same title and closing date in ANOTHER list (several tenders of one buyer often share a
+     generic title such as «توريد أدوية»: within one list only the reference tells them apart) */
+  if ((k1 && SEEN[k1]) || (SEEN[k2] && SEEN[k2] !== o.k)) return;
+  if (k1) SEEN[k1] = 1; if (!SEEN[k2]) SEEN[k2] = o.k;
   o.txt = [o.ref, o.ti, o.te, o.to, o.sec, o.sece, o.pl, o.ple, o.ent, o.ente, MKN[o.mk]].join(" ").toLowerCase();
   D.push(o);
 }
@@ -91,7 +93,7 @@ function real(t, i, intl) {
   var loc = !intl, mk = loc ? "local" : MKN[t.market] && t.market !== "local" ? t.market : "gulf";
   var pl = loc ? (t.region_code ? rname(t.region_code) : "على مستوى الدولة") + (t.city && t.city !== rname(t.region_code) ? " – " + t.city : "") : (t.city ? t.city + " – " : "") + (t.country_ar || "");
   var ple = loc ? (t.city_en ? t.city_en : "") : (t.city && !AR.test(t.city) ? t.city + " – " : "") + (t.country_en || "");
-  return { k: intl ? "ri" : "rt", x: t, ref: t.ref || "", ti: t.title_ar || t.title_en || "", te: t.title_en || (t.title_original && !AR.test(t.title_original) ? t.title_original : ""), to: t.title_original || "",
+  return { k: intl ? "ri" : "rt", x: t, ref: t.ref || "", ti: t.title_ar || t.title_en || "", te: String(t.title_en || (t.title_original && !AR.test(t.title_original) ? t.title_original : "")).replace(/\s*\(Arabic original:[\s\S]*$/, ""), to: t.title_original || "",
     ent: t.entity_ar || "", ente: t.entity_en || "", sec: t.sector_ar || "", sece: t.sector_en || "", rg: loc ? t.region_code || "" : "", mk: mk, pl: pl, ple: ple,
     pub: ISO.test(t.publish_date || "") ? t.publish_date : "", close: ISO.test(t.closing_date || "") ? t.closing_date : "",
     oid: intl ? "in" + (i + 1) : window.MIGOPPID ? MIGOPPID(i) : "" };
