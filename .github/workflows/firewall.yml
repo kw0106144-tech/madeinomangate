@@ -7,12 +7,16 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check (read only), apply or remove"
+        description: "check (read only), apply, remove or lint (offline)"
         type: choice
-        options: [check, apply, remove]
+        options: [check, apply, remove, lint]
         default: check
   schedule:
     - cron: "17 3 * * 1"  # weekly refresh, on since the domain points at the new site (owner 2026-11-28)
+  # a change of the rules reaches the zone right after it is merged (main only: the token is given to main alone)
+  push:
+    branches: [main]
+    paths: [deploy/firewall.py, .github/workflows/firewall.yml]
 
 permissions:
   contents: read
@@ -31,5 +35,5 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.CLOUDFLARE_API_TOKEN || '' }}
           CLOUDFLARE_ACCOUNT_ID: 88c77c2b7595dd0ce510270175f69143
-          MODE: ${{ github.event_name == 'schedule' && 'apply' || inputs.mode }}
+          MODE: ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'apply' || inputs.mode }}
         run: python3 deploy/firewall.py
