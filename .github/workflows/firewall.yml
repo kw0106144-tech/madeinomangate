@@ -1,8 +1,8 @@
 name: firewall
 
 # Cloudflare firewall of madeinomangate.com (deploy/firewall.py): "check" reads only, "apply" sets the layers, "remove" takes our rules away.
-# Weekly (Monday 03:17 UTC) the block list is refreshed with "apply" (it never empties the list when the feeds fail) — the schedule is
-# OFF until madeinomangate.com points at the new site (docs/OWNER-TODO.md): uncomment the two lines below after the first manual "apply".
+# Weekly (Monday 03:17 UTC) and on every push to main that changes the rules, "apply" runs (on since the domain points at the new
+# site, owner 2026-11-28). Rule 1 uses the account's shared list migate_blocklist, refreshed by madeinuaegate's weekly run.
 on:
   workflow_dispatch:
     inputs:
