@@ -319,10 +319,15 @@
      the data order inside a department, so the order is stable and no two neighbours share a department */
   function RR(l, key) { var g = {}, ks = [], pos = {}, out = [], n = 0, r, i; l.forEach(function (x) { var k = key(x); if (!g[k]) { g[k] = []; pos[k] = ks.length; ks.push(k); } g[k].push(x); }); ks.sort(function (a, b) { return g[b].length - g[a].length || pos[a] - pos[b]; }); ks.forEach(function (k) { if (g[k].length > n) n = g[k].length; }); for (r = 0; r < n; r++) for (i = 0; i < ks.length; i++) if (g[ks[i]][r]) out.push(g[ks[i]][r]); return out; }
   var P = [], IMG = {};
+  /* a public-source product (tools/om_data/build_products.py): its maker is the directory company MIGOLDP[i][6].x (data/factories.js slug),
+     linked to that company's profile and labelled «من مصادر عامة» like the directory's own product rows below */
+  var XBY = {}; (window.MIGFAC || []).forEach(function (f) { if (f && f.slug) XBY[f.slug] = f; });
   (window.MIGOLDP || []).forEach(function (o, i) {
     var u = window.MIGP2F ? MIGP2F[i] : "", fi = u && FURLI[u] != null ? FURLI[u] : null, f = fi != null ? FAC[fi] : null;
+    var xf = !f && o[6] && o[6].x ? XBY[o[6].x] : null;
     var p = { id: 1000 + i, n: o[0], d: o[1] || "", c: CN[o[2]] ? o[2] : "other", sh: o[3], ce: o[4], u: o[5] || "", fi: fi,
-      s: f ? f[0] : "", k: f ? (f[3] === "مصنع" ? "factory" : "supplier") : "", r: f && f[10] ? f[10] : "" };
+      s: f ? f[0] : (xf ? xf.name_ar : ""), k: f ? (f[3] === "مصنع" ? "factory" : "supplier") : (xf ? "factory" : ""), r: f && f[10] ? f[10] : (xf ? xf.region_code || "" : "") };
+    if (xf) { p.xs = xf.slug; p.x = 1; p.sp = SPIC(o[0]) || SPIC(xf.sector_ar); }
     P.push(p); IMG[p.id] = p;
   });
   /* the products of the public-source directory companies (data/factories.js MIGFAC, owner 2026-11-28: «لمنتجاتهم»): each product row of

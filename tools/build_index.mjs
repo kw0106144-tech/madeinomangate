@@ -31,7 +31,8 @@ const idx = { built: today, factories: [], products: [], tenders: [], rfqs: [], 
    request naming the product reaches its maker first (functions/_lib/rfq-followup.js) */
 const OLDURL = new Map(); (box.MIGOLDFAC || []).forEach((f, i) => { if (f && f[7]) OLDURL.set(s(f[7]), i); });
 const P2F = box.MIGP2F || [];
-(box.MIGOLDP || []).forEach((p, i) => { const fi = OLDURL.get(s(P2F[i])); idx.products.push({ id: "p" + i, name: s(p[0]), about: s(p[1]).slice(0, 200), cat: s(p[2]), url: "/market.html", ...(fi !== undefined ? { maker: "/company.html#" + fi } : {}) }); });
+/* a public-source product (tools/om_data/build_products.py): its maker is the directory company p[6].x (data/factories.js slug) */
+(box.MIGOLDP || []).forEach((p, i) => { if (!p) return; const fi = OLDURL.get(s(P2F[i])), xs = fi === undefined && p[6] && p[6].x ? s(p[6].x) : ""; idx.products.push({ id: "p" + i, name: s(p[0]), about: s(p[1]).slice(0, 200), cat: s(p[2]), url: "/market.html#p" + (1000 + i), ...(fi !== undefined ? { maker: "/company.html#" + fi } : xs ? { maker: "/company.html#x-" + encodeURIComponent(xs), kind: "public_source" } : {}) }); });
 
 const seen = new Set();
 const tender = t => { if (!t.title || seen.has(t.key)) return; seen.add(t.key); delete t.key; idx.tenders.push(t); };

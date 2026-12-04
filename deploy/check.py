@@ -4,7 +4,8 @@ import os, re, sys
 
 out = sys.argv[1]
 LIMIT_FILES, LIMIT_BYTES = 20000, 25 * 1024 * 1024
-SECRET = re.compile(rb'(sk-[A-Za-z0-9_-]{24,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|cfut_[A-Za-z0-9]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)')
+# sk- only where a token starts (not inside a word: a product page address such as …/high-risk-and-emergency-latex-… is no key)
+SECRET = re.compile(rb'((?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{24,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|cfut_[A-Za-z0-9]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)')
 errors, n = [], 0
 for d, _, fs in os.walk(out):
     for f in fs:

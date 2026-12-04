@@ -44,6 +44,9 @@ def build_profiles(OUT):
     MIGFAC = [f for f in _pjs('factories.js', 'MIGFAC') if f and f.get('slug')]
     OLD = _pjs('oldfac.js', 'MIGOLDFAC'); OLD_TO = _pjs('oldfac.js', 'MIGOLDFAC_TO') or {}
     OLDP = _pjs('oldprod.js', 'MIGOLDP'); P2F = _pjs('oldprod.js', 'MIGP2F')
+    XPROD = {}
+    for i, p in enumerate(OLDP):
+        if p and len(p) > 6 and isinstance(p[6], dict) and p[6].get('x') and not (i < len(P2F) and P2F[i]): XPROD.setdefault(p[6]['x'], []).append((i, p))
     def em_of(txt):
         for c, (a, e) in _PEM.items():
             if a in (txt or ''): return c
@@ -94,6 +97,8 @@ def build_profiles(OUT):
             code = f.get('region_code') or em_of(f.get('city'))
             desc_ar = f.get('description_ar') or ''; desc_en = f.get('description_en') or _ptr(desc_ar) or ''
             prods = [(p, _ptr(p), None, None) for p in (f.get('main_products_ar') or [])]
+            # its researched products in the market (data/oldprod.js rows whose maker is this company: tools/om_data/build_products.py)
+            prods += [(p[0], (p[6].get('en') if isinstance(p[6], dict) else '') or _ptr(p[0]), None, 'market.html#p%d' % (1000 + i)) for i, p in XPROD.get(f['slug'], [])]
             city_ar = f.get('city') or ''; city_en = _ptr(city_ar) or ''
             sec_ar = f.get('sector_ar') or ''; sec_en = _ptr(sec_ar) or ''
             logo = ''
