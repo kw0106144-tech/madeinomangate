@@ -9,6 +9,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
+import os from "node:os";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { envOf, ORIGIN } from "./pay-helpers.mjs";
 import { handleAuth, activatePlan } from "../_lib/auth.js";
 import { handleOpps, setOppsData, forPlan } from "../_lib/opps.js";
@@ -191,4 +194,52 @@ test("/api/opps?k=web: a member's plan gets the link, the issuing site and the s
     assert.equal(j.d.web.wabc.url, "https://esupply.dubai.gov.ae/t/1"); assert.equal(j.d.web.wabc.entity, "esupply.dubai.gov.ae");
     assert.equal(j.d.web.wken, undefined, "Africa is not in the Basic plan");
   } finally { n.restore(); }
+});
+
+/* ---------- the official contacts of a project's parties (owner 2026-12-05): paying members only ---------- */
+const PCONTACT = [{ role_ar: "مالك المشروع", role_en: "Project owner", name_ar: "المؤسسة العامة للمناطق الصناعية (مدائن)", name_en: "Public Establishment for Industrial Estates (Madayn)",
+  official_tel: "+968 24170700", official_email: "invest@madayn.om", website: "https://madayn.om", source_url: "https://madayn.om/contact/", checked: "2026-12-05" }];
+const PROW = ["r900", "مشروع", "مسقط", "مسقط", "صناعي", 3, 100, "مدائن", "لم يُعلن", "لم يُعلن", "", "", 0, [], [["2026-12-01", "نص"]], "https://madayn.om/x", "img/x.jpg", PCONTACT];
+const PROOT = new URL("../../", import.meta.url).pathname;
+
+test("project contacts: column 17 is locked (the teaser carries []), a free plan gets 403, a paid plan gets them back, an ended plan 403", async () => {
+  assert.ok(LOCK.pr.includes(17));
+  const [pp, pd] = split("pr", [JSON.parse(JSON.stringify(PROW))]);
+  assert.deepEqual(pp[0][17], []); assert.equal(pp[0][16], "img/x.jpg"); assert.equal(pp[0][7], "");
+  assert.deepEqual(pd.r900[17], PCONTACT);
+  assert.doesNotMatch(JSON.stringify(pp), /24170700|invest@madayn|madayn\.om\/contact/);
+  setOppsData({ v: "abc123", built: "2026-12-05", d: { tend: {}, rt: {}, ri: {}, rfq: {}, aw: {}, pr: pd, nw: {} } });
+  const env = envOf({ RESEND_API_KEY: "re_test_dummy" }), n = net();
+  try {
+    let r = await O(env, {});
+    assert.equal(r.status, 401); assert.doesNotMatch(JSON.stringify(r.j), /24170700|invest@/);
+    r = await O(env, { token: await signIn(env, n, "free@f.om", "profile") });
+    assert.equal(r.status, 403); assert.equal(r.j.code, "plan"); assert.doesNotMatch(JSON.stringify(r.j), /24170700|invest@/);
+    const paid = await signIn(env, n, "paid@f.om", "basic");
+    r = await O(env, { token: paid });
+    assert.equal(r.status, 200); assert.deepEqual(r.j.d.pr.r900[17], PCONTACT);
+    await env.DB.prepare("UPDATE members SET plan_until = ? WHERE email = ?").bind("2026-01-01T00:00:00.000Z", "paid@f.om").run();
+    r = await O(env, { token: paid });
+    assert.equal(r.status, 403); assert.equal(r.j.code, "plan_expired");
+  } finally { n.restore(); setOppsData(DATA); }
+});
+
+test("project contacts: deploy/check.py refuses them in the public file, a mobile, a person's mailbox or a foreign source page", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mom-pc-"));
+  const file = (name, rows) => { fs.mkdirSync(path.dirname(path.join(dir, name)), { recursive: true }); fs.writeFileSync(path.join(dir, name), "window.MIG = window.MIG || {};\nMIG.PROJECTS_REAL = " + JSON.stringify(rows) + ";\n"); };
+  const check = src => { try { return execFileSync("python3", [path.join(PROOT, "deploy/check.py"), path.join(dir, "out")], { env: { ...process.env, MIG_CHECK_PROJECTS_SRC: src }, encoding: "utf8" }); } catch (e) { return String(e.stdout); } };
+  try {
+    file("src-ok.js", [PROW]); file("out/data/projects.js", [PROW.slice(0, 17).concat([[]])]);
+    const o = check(path.join(dir, "src-ok.js"));
+    assert.match(o, /check: project contacts: 2 values, paying members only/); assert.doesNotMatch(o, /project contacts: r900/);
+    file("out/data/projects.js", [PROW]);
+    assert.match(check(path.join(dir, "src-ok.js")), /project contacts: r900: the public data\/projects\.js still carries/);
+    file("out/data/projects.js", [PROW.slice(0, 17).concat([[]])]);
+    const bad = c => { file("src-bad.js", [PROW.slice(0, 17).concat([[{ ...PCONTACT[0], ...c }]])]); return check(path.join(dir, "src-bad.js")); };
+    assert.match(bad({ official_tel: "+968 9123 4567" }), /is not an Oman landline/);
+    assert.match(bad({ official_email: "khalid.salim@madayn.om" }), /is not a generic mailbox/);
+    assert.match(bad({ official_email: "info@gmail.com" }), /not on the party's own website domain/);
+    assert.match(bad({ source_url: "https://www.example.com/madayn" }), /source_url must be an https page of the party's own website/);
+    assert.match(bad({ checked: "" }), /needs the day the values were read/);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });

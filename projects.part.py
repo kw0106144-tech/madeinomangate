@@ -125,6 +125,26 @@ PAGES['project'] = ('تفاصيل المشروع – صنع في عمان', 'pro
 <div id="phero"></div>
 <main class="wrap pbody2" id="top"><div class="pdet" id="pdet"></div></main>
 ''', LEAD_MODAL_JS + '''
+/* the official contacts of the project's parties (p[17], owner 2026-12-05): PAYING members only (tools/opps_split.mjs locks column 17
+   like the owner and the value; /api/opps hands it back to a plan of basic or above). The switchboard / toll-free / official short
+   number and the general mailbox, as the party's own official page publishes them, with that page and the day it was read; never a
+   person's name, mobile or mailbox (deploy/check.py check_project_contacts). A visitor sees the 🔒 link to the plans. */
+function partyContacts(p) {
+  var en = window.MIGLANG === "en", L = function (a, e) { return en ? e : a; }, esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var full = !!(window.MIGOPP && MIGOPP.full("projects")), cs = (Array.isArray(p[17]) ? p[17] : []).filter(function (c) { return c && (c.official_tel || c.official_email || c.website); });
+  var h = '<div class="card2" translate="no"><h2>' + L("📞 بيانات التواصل الرسمية", "📞 Official contact details") + '</h2>';
+  if (!full) return h + '<p class="muted" style="font-size:.86rem;margin:0"><a href="' + (window.MIGOPP ? MIGOPP.href("projects") : "register.html#basic") + '">🔒 ' + L("أرقام وبريد الجهات الرسمية للمشروع للأعضاء المشتركين في الباقات المدفوعة", "The official numbers and mailboxes of the project's parties are for members on a paid plan") + '</a></p></div>';
+  if (!cs.length) return "";
+  return h + cs.map(function (c) {
+    var w = String(c.website || "").replace(/^https?:\\/\\//, "").replace(/\\/$/, "");
+    return '<dl class="kv" style="display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.88rem;margin:0 0 10px">' +
+      '<dt class="muted">' + esc(en ? c.role_en : c.role_ar) + '</dt><dd style="margin:0"><b>' + esc(en ? c.name_en : c.name_ar) + '</b></dd>' +
+      (c.official_tel ? '<dt class="muted">' + L("الهاتف", "Phone") + '</dt><dd style="margin:0">' + (c.tel_label_ar ? esc(en ? c.tel_label_en : c.tel_label_ar) + ': ' : '') + '<a dir="ltr" href="tel:' + esc(String(c.official_tel).replace(/[^0-9+]/g, "")) + '">' + esc(c.official_tel) + '</a></dd>' : '') +
+      (c.official_email ? '<dt class="muted">' + L("البريد", "E-mail") + '</dt><dd style="margin:0"><a dir="ltr" href="mailto:' + esc(c.official_email) + '">' + esc(c.official_email) + '</a></dd>' : '') +
+      (w ? '<dt class="muted">' + L("الموقع", "Website") + '</dt><dd style="margin:0"><a dir="ltr" href="https://' + esc(w) + '" target="_blank" rel="noopener">' + esc(w) + '</a></dd>' : '') +
+      (c.source_url ? '<dt class="muted">' + L("المصدر", "Source") + '</dt><dd style="margin:0"><a href="' + esc(c.source_url) + '" target="_blank" rel="noopener">' + L("صفحة التواصل الرسمية ↗", "Official contact page ↗") + '</a>' + (c.checked ? ' <small class="muted">(' + L("تم التحقق ", "checked ") + esc(c.checked) + ')</small>' : '') + '</dd>' : '') + '</dl>';
+  }).join("") + '<span class="note2">' + L("كما تنشرها الجهة على موقعها الرسمي: هاتف المقسم أو الرقم المجاني أو رقم الخدمة الرسمي والبريد العام فقط، لا أرقام أو بريد أشخاص.", "As the party publishes them on its official website: the switchboard, toll-free or official service number and the general mailbox only, never a person's number or mailbox.") + '</span></div>';
+}
 function show() {
   var id = (location.hash || "").slice(1), p = MIG.proj(id);
   if (!p) { location.replace("projects.html"); return; }
@@ -138,6 +158,7 @@ function show() {
     '<div class="card2 cin" style="animation-delay:.24s"><h2>📰 آخر التحديثات</h2><ul class="tl2">' + p[14].map(function (u) { return '<li><small>' + MIG.dAr(u[0]) + '</small><span class="dot"></span><p>' + u[1] + '</p></li>'; }).join("") + '</ul></div></div>' +
     '<aside class="pside"><div class="card2" style="text-align:center"><h2>مرحلة المشروع</h2><svg class="ring" viewBox="0 0 120 120" role="img" aria-label="المرحلة ' + (p[5] + 1) + ' من ' + MIG.STAGES.length + '"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--sunken)" stroke-width="12"/><circle id="rg" cx="60" cy="60" r="52" fill="none" stroke="var(--green)" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)"/><text x="60" y="68" text-anchor="middle" font-size="24" font-weight="800" fill="var(--fg)" font-family="Cairo">' + (p[5] + 1) + '/' + MIG.STAGES.length + '</text></svg><span class="chip chip-gold" style="align-self:center">' + MIG.STAGES[p[5]] + '</span></div>' +
     '<div class="card2"><h2>بيانات المشروع</h2><dl class="kv" style="display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.88rem">' + (p[15] ? '<dt class="muted">المصدر</dt><dd><a href="' + p[15] + '" target="_blank" rel="noopener">الخبر الأصلي ↗</a></dd>' : '') + '<dt class="muted">المالك</dt><dd style="margin:0">' + p[7] + '</dd><dt class="muted">المقاول الرئيسي</dt><dd style="margin:0">' + p[8] + '</dd><dt class="muted">الاستشاري</dt><dd style="margin:0">' + p[9] + '</dd><dt class="muted">القطاع</dt><dd style="margin:0">' + p[4] + '</dd><dt class="muted">البدء</dt><dd style="margin:0">' + (p[10] ? MIG.dAr(p[10]) : "غير معلن") + '</dd><dt class="muted">الانتهاء المتوقع</dt><dd style="margin:0">' + (p[11] ? MIG.dAr(p[11]) : "غير معلن") + '</dd><dt class="muted">القيمة</dt><dd style="margin:0"><b>' + MIG.money(p[6]) + '</b></dd></dl><span class="note2">المرحلة كما أُعلنت، وحزم المواد تقديرية؛ المرجع هو المصدر الرسمي للمشروع.</span></div>' +
+    partyContacts(p) +
     '<div class="card2"><h2>مشاريع مشابهة</h2>' + MIG.PROJECTS.filter(function (x) { return x[0] !== p[0] && (x[4] === p[4] || x[2] === p[2]); }).slice(0, 3).map(function (x) { return '<a href="#' + x[0] + '" style="display:block;padding:10px;border:1px solid var(--line);border-radius:10px;color:var(--fg)"><b style="font-size:.88rem">' + x[1] + '</b><br><small class="muted">' + x[3] + ' · ' + MIG.STAGES[x[5]] + '</small></a>'; }).join("") + '</div></aside>';
   setTimeout(function () { var r = document.getElementById("rg"); if (r) r.style.strokeDashoffset = off; }, 120);
   window.scrollTo(0, 0);
