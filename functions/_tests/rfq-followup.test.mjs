@@ -259,7 +259,7 @@ test("the page gate's tick: a page answered starts ONE small run in the backgrou
     const a = await visit("/");
     assert.equal(a.status, 200); assert.equal(await a.text(), "<html></html>");
     assert.equal((await visit("/market.html")).status, 200);
-    assert.equal(waits.length, 1, "once per few minutes per isolate");
+    assert.equal(waits.length, 2, "once per few minutes per isolate: the follow-up tick, and the members' daily-report tick (functions/_middleware.js dailyTick)");
     const done = await Promise.all(waits);
     assert.equal(done[0].ok, true); assert.equal(done[0].requests, 1); assert.equal(done[0].buyers, 1);
     assert.equal(near(), 1, "the tick did the follow-up that waited for a cron");

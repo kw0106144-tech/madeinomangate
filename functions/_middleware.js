@@ -11,12 +11,30 @@
    - Pages has no cron, and GitHub's schedule (.github/workflows/rfq-followup.yml) fires late or not at all: a page answered here (GET,
      never /api/) starts, in the background and at most once every 4 minutes per isolate, the follow-up of the buyer requests that are
      due (functions/_lib/rfq-followup.js followupTick, itself at most once every 4 minutes in all and never throwing); only with D1
-     and the mail key, and never in the visitor's way (context.waitUntil, after the page was answered). */
+     and the mail key, and never in the visitor's way (context.waitUntil, after the page was answered).
+   - The members' daily report (functions/_lib/member-daily.js, .github/workflows/member-daily.yml) the same way: GitHub's 06:00 UTC run
+     came before 10:00 Oman on 2026-12-02 and 12-03 (skipped: «before_10am_qa») and not at all on 12-01, so no member got his e-mail on
+     those days. From 10:00 Oman a page answered here also starts it (dailyTick: at most once every 10 minutes per isolate, a few members a
+     call; memberDailyRun itself is idempotent: once a day per member, the day row claimed in D1 before the e-mail), until a run answers
+     that nobody is left for the day. */
 import { blocked } from "./_lib/guard.js";
 import { followupTick } from "./_lib/rfq-followup.js";
+import { memberDailyRun, MDAILY } from "./_lib/member-daily.js";
+import { omDay, omHour } from "./_lib/mail-center.js";
 import { COPIER, PROBE, WP_OLD, screen, apiScreen, stopPage } from "./_lib/shield.js";
 export { COPIER };
 let NEXT_TICK = 0;   // this isolate's next follow-up tick (ms)
+let NEXT_DAILY = 0, DAILY_DONE = "";   // this isolate's next daily-report tick (ms) and the Oman day whose reports are all handled
+export const DAILY_TICK = Object.freeze({ everyMs: 600e3, limit: 5 });
+export async function dailyTick(env, origin, nowMs = Date.now()) {
+  try {
+    if (omHour(nowMs) < MDAILY.hourQa || DAILY_DONE === omDay(nowMs)) return null;
+    const r = await memberDailyRun(env, origin, nowMs, { limit: DAILY_TICK.limit }), b = r && r.body;
+    if (b && b.ok && !b.skipped && !b.more) DAILY_DONE = b.day;
+    return b || null;
+  } catch (e) { return null; }
+}
+export function resetDailyTick() { NEXT_DAILY = 0; DAILY_DONE = ""; }
 
 const SEC = {
   "X-Content-Type-Options": "nosniff",
@@ -112,6 +130,7 @@ export async function onRequest(context) {
   const res = await context.next();
   if (api) return apiOut(res);
   if (wait && m === "GET" && env && env.DB && env.RESEND_API_KEY && Date.now() >= NEXT_TICK) { NEXT_TICK = Date.now() + 240e3; wait(followupTick(env, url.origin).catch(() => null)); }
+  if (wait && m === "GET" && env && env.DB && env.RESEND_API_KEY && Date.now() >= NEXT_DAILY) { NEXT_DAILY = Date.now() + DAILY_TICK.everyMs; wait(dailyTick(env, url.origin)); }
   if (res.status === 404 && (m === "GET" || m === "HEAD") && WP_OLD.test(path)) { try { await res.body?.cancel(); } catch (e) { /* ignore */ } return stop(410); }
   const h = new Headers(res.headers);
   for (const k in SEC) if (!h.has(k)) h.set(k, SEC[k]);

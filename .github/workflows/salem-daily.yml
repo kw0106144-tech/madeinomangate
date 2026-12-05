@@ -4,9 +4,11 @@ name: salem-daily
 # Strategic Partner member in force the NEW open tenders, RFQs and projects that match his products, with the PDF, and his members' daily
 # report in the same e-mail (one daily e-mail for a partner member; member-daily.yml leaves him out). The endpoint is public and
 # idempotent (never before 06:00 Oman, never twice a day, only new items, never to a member who pressed «إيقاف»): no secret is needed here.
+# GitHub fires a schedule late or not at all (no run on 2026-12-02): the same call again at 09:15 and 13:15 Oman only reaches the members
+# the earlier run did not (the day row is claimed per member).
 on:
   schedule:
-    - cron: "15 2 * * *"
+    - cron: "15 2,5,9 * * *"
   workflow_dispatch: {}
 
 permissions:

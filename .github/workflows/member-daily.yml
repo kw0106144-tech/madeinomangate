@@ -5,10 +5,12 @@ name: member-daily
 # e-mail). The endpoint is public and idempotent (never before 10:00 Oman, never twice a day to a member, only new items, never to an address
 # that pressed «إيقاف»); it handles up to 25 members a call and answers more:true while some are left, so this job calls it until done.
 # A partner member gets this report inside Salem's 06:15 e-mail instead (salem-daily.yml): one daily e-mail for him.
-# No secret is needed here.
+# No secret is needed here. GitHub fires a schedule late or not at all (2026-12-02 and 12-03 the run came before 10:00 Oman and was
+# skipped; none on 12-01): the call is repeated at 12:00, 15:00 and 18:00 Oman (idempotent), and from 10:00 Oman the site's own pages start
+# it too (functions/_middleware.js dailyTick).
 on:
   schedule:
-    - cron: "0 6 * * *"
+    - cron: "0 6,8,11,14 * * *"
   workflow_dispatch: {}
 
 permissions:

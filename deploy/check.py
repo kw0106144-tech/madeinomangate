@@ -137,6 +137,10 @@ def check_seo(out, errors):
         if not f.endswith('.html'): continue
         h = open(os.path.join(out, f), encoding='utf-8', errors='replace').read()
         built[f[:-5]] = h
+        # the page's <title> inside <head> (2026-12-05: it stood after </head> on every page, so the English pages kept their
+        # Arabic title: functions/_middleware.js enHead rewrites the head only)
+        hd = h.find('</head>'); tt = h.find('<title>')
+        if hd >= 0 and not (0 <= tt < hd): errors.append('seo: %s: the <title> is not inside <head>' % f)
         for blk in ld_rx.findall(h):
             try:
                 j = _json.loads(blk)

@@ -20,10 +20,11 @@ import { registeredMembers, closingDate } from "./rfq-route.js";
 import { SITE, omDay, omHour, isStopped, stopParts } from "./mail-center.js";
 import { firstName, SALEM_PLANS } from "./salem.js";
 
-export const MDAILY = Object.freeze({ hourQa: 10, batch: 25, maxBatch: 60, perSection: { tenders: 5, rfqs: 3, projects: 3, procurement: 3, awards: 3, news: 3 }, maxKeywords: 8 });
+export const MDAILY = Object.freeze({ hourQa: 10, batch: 25, maxBatch: 60, perSection: { tenders: 5, rfqs: 3, projects: 3, procurement: 3, awards: 3, news: 3, events: 3, videos: 2 }, maxKeywords: 8, videoDays: 30 });
 export const SECTIONS = { tenders: ["مناقصات جديدة تطابق نشاطك", "New tenders that match your activity"], rfqs: ["طلبات عروض أسعار", "Requests for quotation"],
   projects: ["مشاريع تحتاج منتجاتك", "Projects that need your products"], procurement: ["أخبار المشتريات", "Procurement news"], awards: ["ترسيات العقود", "Contract awards"],
-  news: ["أخبار القطاع والمشتريات", "Industry and procurement news"] };
+  news: ["أخبار القطاع والمشتريات", "Industry and procurement news"], events: ["معارض ومؤتمرات ومنتديات قادمة", "Upcoming exhibitions, conferences and forums"],
+  videos: ["مرئيات ولقاءات صناعية", "Industry videos and interviews"] };
 /* the plan's markets (data/plan.js) as the search's market codes (functions/_lib/lookup.js MARKETS) */
 const MK = { local: "om", gulf: "gcc", africa: "africa", asia: "asia", europe: "europe" };
 const EM = { MCT: "مسقط", DHO: "ظفار", MUS: "مسندم", BUR: "البريمي", DAK: "الداخلية", BTN: "شمال الباطنة", BTS: "جنوب الباطنة", SHS: "جنوب الشرقية", SHN: "شمال الشرقية", DHA: "الظاهرة", WUS: "الوسطى" };
@@ -48,6 +49,28 @@ export async function awards(env, origin) {
   return list;
 }
 
+/* the exhibitions, conferences and forums (REAL.events of the site's /data/real.js) and the industry videos and interviews (MIGVIDS of
+   /data/videos.js), as the report's rows (owner 2026-12-05: the daily e-mail carries the new items of every section of the daily update):
+   an event only while it has not started (its start date after today's Oman date), a video only when it is at most MDAILY.videoDays old.
+   Each row links the platform's own page (event.html#<id>, videos.html), never the source. Read once every 30 minutes; [] when unreadable. */
+let MEDIA = null, MEDIA_AT = 0;
+export function setMedia(v) { MEDIA = v; MEDIA_AT = v ? Date.now() + 1e12 : 0; }
+const varOf = (t, name) => { const i = t.indexOf("window." + name + "="); if (i < 0) return null; const j = t.indexOf("\n", i), x = (j < 0 ? t.slice(i) : t.slice(i, j)).slice(name.length + 8).trim().replace(/;$/, ""); try { return JSON.parse(x); } catch (e) { return null; } };
+async function siteFile(env, origin, path) {
+  try { const r = env && env.ASSETS ? await env.ASSETS.fetch(new Request(origin + path)) : null; return r && r.ok ? await r.text() : ""; } catch (e) { return ""; }
+}
+export async function media(env, origin) {
+  if (MEDIA && Date.now() - MEDIA_AT < 30 * 60e3) return MEDIA;
+  const real = varOf(await siteFile(env, origin, "/data/real.js"), "REAL") || {}, vids = varOf(await siteFile(env, origin, "/data/videos.js"), "MIGVIDS") || [];
+  const events = (Array.isArray(real.events) ? real.events : []).filter(e => e && e.id && e.name_ar && /^\d{4}-\d\d-\d\d$/.test(String(e.start_date || ""))).map(e => ({
+    id: "ev:" + e.id, title: e.name_ar, title_en: e.name_en || "", place: [e.city, e.venue].filter(Boolean).join(" · "), date: e.start_date, start: e.start_date,
+    sector: e.sector_ar || "", about: [e.about_ar, ...(Array.isArray(e.agenda_ar) ? e.agenda_ar : [])].filter(Boolean).join(" "), open_url: "/event.html#" + encodeURIComponent(e.id) }));
+  const videos = (Array.isArray(vids) ? vids : []).filter(v => v && /^[\w-]{6,20}$/.test(String(v.id || "")) && v.title_ar && /^\d{4}-\d\d-\d\d$/.test(String(v.date || ""))).map(v => ({
+    id: "yt:" + v.id, title: v.title_ar, title_en: v.title_en || "", place: v.governorate || "", date: v.date, sector: v.category_ar || "", channel: v.channel || "", open_url: "/videos.html" }));
+  MEDIA = { events, videos }; MEDIA_AT = Date.now();
+  return MEDIA;
+}
+
 /* the member's new matches, section by section ({section: [{s, it, g, k, d}]}) */
 export async function memberPicks(env, origin, m, nowMs, seen) {
   const lv = PLAN_LV[m.plan] || 0, full = lv >= PLAN_LV[NEED], words = m.words.slice(0, MDAILY.maxKeywords), q = words.join(" "), picked = {};
@@ -69,6 +92,10 @@ export async function memberPicks(env, origin, m, nowMs, seen) {
   const aws = await awards(env, origin), det = full ? ((await oppsData()) || { d: {} }).d.aw || {} : {};
   take("awards", aws.map(a => ({ id: a.key, title: a.title, place: a.place, date: a.date, ...(full && det[a.key] ? { winner: det[a.key].winner_ar || "", entity: det[a.key].awarding_entity_ar || "" } : { members_only: !full }), open_url: "/winners.html" })),
     MDAILY.perSection.awards);
+  /* upcoming exhibitions / conferences / forums and recent industry videos (from the site's own data files) */
+  const today = omDay(nowMs), vFrom = omDay(nowMs - MDAILY.videoDays * 864e5), md = await media(env, origin);
+  take("events", md.events.filter(e => e.start > today), MDAILY.perSection.events);
+  take("videos", md.videos.filter(v => v.date >= vFrom && v.date <= today), MDAILY.perSection.videos);
   return picked;
 }
 
@@ -102,7 +129,7 @@ export function memberDailyLines(m, picked, act, hide) {
       const left = leftText(d, false), leftEn = leftText(d, true);
       const where = it.place ? " · " + it.place : "";
       A.push(`• ${t}${who ? " — " + who : ""}${where}${it.deadline ? " · آخر موعد " + it.deadline : it.date ? " · " + it.date : ""}${left} · ${g.ar}${lock ? " · 🔒 التفاصيل للأعضاء" : ""}\n  ${url}`);
-      E.push(`• ${t}${whoEn ? " — " + whoEn : ""}${where}${it.deadline ? " · deadline " + it.deadline : it.date ? " · " + it.date : ""}${leftEn} · ${g.en}${lock ? " · 🔒 details for members" : ""}\n  ${url}`);
+      E.push(`• ${it.title_en || t}${whoEn ? " — " + whoEn : ""}${where}${it.deadline ? " · deadline " + it.deadline : it.date ? " · " + it.date : ""}${leftEn} · ${g.en}${lock ? " · 🔒 details for members" : ""}\n  ${url}`);
     }
   }
   if (act.fresh || act.pending.length) {
