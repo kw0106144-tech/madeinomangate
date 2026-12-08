@@ -98,12 +98,18 @@ check_counts(out, [(f, open(os.path.join(out, f), encoding='utf-8', errors='repl
 # official_tel (a switchboard / landline / toll-free number, never a mobile) and official_email (a generic company mailbox on the
 # company's own website domain, never a person's address), each with the pages it comes from (sources). Anything else is refused.
 _GEN = set("info sales contact contactus contact-us enquiry enquiries inquiry inquiries office export exports marketing procurement purchasing business bd trade orders order customerservice customer.service customercare cs support hello mail admin reception general oman muscat connect".split())
+def _contact_rows(out):
+    """data/factories.js MIGFAC and data/gccbranches.js MIGGCC («فروع المصانع الخليجية», gccbranches.part.py): the same rules"""
+    rows = []
+    for fn, var in (('factories.js', 'window.MIGFAC='), ('gccbranches.js', 'window.MIGGCC=')):
+        p = os.path.join(out, 'data', fn)
+        if not os.path.exists(p):
+            continue
+        s = open(p, encoding='utf-8').read()
+        rows += _json.loads(s[s.index(var) + len(var):s.rindex(';')])
+    return rows
 def check_contacts(out, errors):
-    p = os.path.join(out, 'data', 'factories.js')
-    if not os.path.exists(p):
-        return
-    s = open(p, encoding='utf-8').read()
-    rows = _json.loads(s[s.index('window.MIGFAC=') + len('window.MIGFAC='):s.rindex(';')])
+    rows = _contact_rows(out)
     n = 0
     for f in rows:
         if not f:

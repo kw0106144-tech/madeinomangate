@@ -34,6 +34,7 @@ exec(open(B + 'legal.part.py', encoding='utf-8').read())
 exec(open(B + 'oldlists.part.py', encoding='utf-8').read())
 exec(open(B + 'company.part.py', encoding='utf-8').read())
 exec(open(B + 'sellers.part.py', encoding='utf-8').read())
+exec(open(B + 'gccbranches.part.py', encoding='utf-8').read())  # gcc-branches.html: «فروع المصانع الخليجية» (data/gccbranches.js) + its band on factories.html
 exec(open(B + 'assistants.part.py', encoding='utf-8').read())  # reem.html, salem.html: the assistants' public information pages
 exec(open(B + 'seo.part.py', encoding='utf-8').read())
 exec(open(B + 'profiles.part.py', encoding='utf-8').read())  # company-<slug>.html: one static page per directory company (build_profiles below)
@@ -147,7 +148,7 @@ NAV = [
  ('market', 'المنتجات', 'market.html', []),
  ('rfq', 'طلبات الأسعار', 'dashboard.html#rfq', [('سوق طلبات الأسعار (RFQs)', 'rfqs.html'), ('المناقصات الحكومية', 'tenders.html'), ('الشركات الفائزة', 'winners.html'), ('الجهات الحكومية', 'agencies.html'), ('كل الفرص المفتوحة', 'opportunity.html'), ('دليل التمويل والشحن والتأمين', 'deal.html#finance'), ('تتبع حالة الطلب', 'track.html')]),
  ('projects', 'المشاريع', 'projects.html', [('مشاريع عُمان', 'projects.html'), ('طلبات المواد من المقاولين', 'contractor-leads.html'), ('طلبات الاستشاريين', 'consultant-leads.html'), ('دليل المقاولين والموردين', 'contractors.html'), ('أخبار المشاريع', 'project-news.html')]),
- ('factories', 'المصانع', 'factories.html', []),
+ ('factories', 'المصانع', 'factories.html', [('دليل المصانع', 'factories.html'), ('فروع المصانع الخليجية', 'gcc-branches.html'), ('الموردون', 'suppliers.html')]),
  ('cities', 'المحافظات والمدن', 'region.html', [('🗺️ المحافظات الإحدى عشرة', 'region.html'), ('📍 خريطة الفرص في المدن', 'map.html')] + [(n, 'region.html#' + c) for c, n in [('MCT', 'مسقط'), ('DHO', 'ظفار'), ('MUS', 'مسندم'), ('BUR', 'البريمي'), ('DAK', 'الداخلية'), ('BTN', 'شمال الباطنة'), ('BTS', 'جنوب الباطنة'), ('SHS', 'جنوب الشرقية'), ('SHN', 'شمال الشرقية'), ('DHA', 'الظاهرة'), ('WUS', 'الوسطى')]] + [('🏭 المناطق الصناعية والحرة', 'cities.html')]),
  ('media', 'المركز الإعلامي', 'media-center.html', [('المركز الإعلامي', 'media-center.html'), ('البوابة الإخبارية', 'news.html'), ('المرئيات واللقاءات الصناعية', 'videos.html'), ('رزنامة المعارض والفعاليات', 'events.html')]),
  ('contact', 'اتصل بنا', 'contact.html', []),
