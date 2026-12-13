@@ -54,7 +54,8 @@ OL_JS = r'''
      REAL.tenders       (data/real.js) this country's notices of the daily update: category "tender" (or none) → tenders, "rfq" → RFQs;
                         place = the المحافظة (region_code), «على مستوى الدولة» when it is empty
      MIGTEND / MIGRFQ   (data/oldtend.js, data/oldrfq.js) the lists imported from the platform's earlier site, when there are any
-     REAL.tenders_intl  (data/real.js) Gulf, Arab and international notices, under the market filter (gulf arab africa asia europe)
+     REAL.tenders_intl  (data/real.js) Gulf, Arab and international notices, under the market filter (gulf arab africa asia europe);
+                        place = «دولية · <country> – <city>» (data/regions.js MIGREG.intl)
    The status ALWAYS comes from the closing date and today's Oman date (never from a stored text): open until the day before its
    closing date (a notice closing today counts as closed, as on the home page), «تنتهي قريباً» in its last 7 days. The default view
    lists the open notices; «المنتهية (الأرشيف)» / «المغلقة (الأرشيف)» lists the closed ones (also #archive).
@@ -95,8 +96,11 @@ function add(o) {
 }
 function real(t, i, intl) {
   var loc = !intl, mk = loc ? "local" : MKN[t.market] && t.market !== "local" ? t.market : "gulf";
-  var pl = loc ? (t.region_code ? rname(t.region_code) : "على مستوى الدولة") + (t.city && t.city !== rname(t.region_code) ? " – " + t.city : "") : (t.city ? t.city + " – " : "") + (t.country_ar || "");
-  var ple = loc ? (t.city_en ? t.city_en : "") : (t.city && !AR.test(t.city) ? t.city + " – " : "") + (t.country_en || "");
+  /* a notice abroad (data/regions.js MIGREG.intl: no Omani governorate, a country that is not Oman) shows «دولية · <country>» where a
+     local notice shows its governorate (owner 2026-12-13 «بدل محلية اكتب دولية»), then its city */
+  var ix = R && R.intl ? R.intl(t) : null;
+  var pl = ix ? "دولية" + (ix.ar || ix.en ? " · " + (ix.ar || ix.en) : "") + (t.city ? " – " + t.city : "") : loc ? (t.region_code ? rname(t.region_code) : "على مستوى الدولة") + (t.city && t.city !== rname(t.region_code) ? " – " + t.city : "") : (t.city ? t.city + " – " : "") + (t.country_ar || "");
+  var ple = ix ? "International" + (ix.en || ix.ar ? " · " + (ix.en || ix.ar) : "") + (t.city && !AR.test(t.city) ? " – " + t.city : "") : loc ? (t.city_en ? t.city_en : "") : (t.city && !AR.test(t.city) ? t.city + " – " : "") + (t.country_en || "");
   return { k: intl ? "ri" : "rt", x: t, ref: t.ref || "", ti: t.title_ar || t.title_en || "", te: String(t.title_en || (t.title_original && !AR.test(t.title_original) ? t.title_original : "")).replace(/\s*\(Arabic original:[\s\S]*$/, ""), to: t.title_original || "",
     ent: t.entity_ar || "", ente: t.entity_en || "", sec: t.sector_ar || "", sece: t.sector_en || "", rg: loc ? t.region_code || "" : "", mk: mk, pl: pl, ple: ple,
     pub: ISO.test(t.publish_date || "") ? t.publish_date : "", close: ISO.test(t.closing_date || "") ? t.closing_date : "",

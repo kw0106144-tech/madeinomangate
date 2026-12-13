@@ -30,8 +30,26 @@
   }
   function opts(sel, all) { return '<option value="">' + (all || "كل المحافظات") + '</option>' + L.map(function (r) { return '<option value="' + r[0] + '"' + (r[0] === sel ? " selected" : "") + '>' + r[1] + '</option>'; }).join(""); }
   var IMG = {"MCT": ["img/rg-MCT.jpg", "https://commons.wikimedia.org/wiki/File:Muttrah_Corniche_2.jpg"], "DHO": ["img/rg-DHO.jpg", "https://commons.wikimedia.org/wiki/File:OM-Salalah-hafen.jpg"], "MUS": ["img/rg-MUS.jpg", ""], "BUR": ["img/rg-BUR.jpg", "https://commons.wikimedia.org/wiki/File:SULTAN_QABOOS_MASJID_AL_BURAIMI.jpg"], "DAK": ["img/rg-DAK.jpg", "https://commons.wikimedia.org/wiki/File:Nizwa_Fort_and_Minaret_of_Friday_Mosque.JPG"], "BTN": ["img/rg-BTN.jpg", "https://commons.wikimedia.org/wiki/File:Sohar_Fort_%2850931966771%29.jpg"], "BTS": ["img/rg-BTS.jpg", "https://commons.wikimedia.org/wiki/File:Al_Rustaq_Fort_05.jpg"], "SHS": ["img/rg-SHS.jpg", "https://commons.wikimedia.org/wiki/File:Oman%2C_Sur%2C_Dhow_shipyard.jpg"], "SHN": ["img/rg-SHN.jpg", "https://commons.wikimedia.org/wiki/File:Wadi_Bani_Khalid_East_RB.jpg"], "DHA": ["img/rg-DHA.jpg", "https://commons.wikimedia.org/wiki/File:Ibri%2C_Oman_%282013%29.jpg"], "WUS": ["img/rg-WUS.jpg", "https://commons.wikimedia.org/wiki/File:Duqm_Fishing_Port.jpg"]};
+  /* International records (owner 2026-12-13 «بدل محلية اكتب دولية»): a record is international only when its own fields say so —
+     no Omani governorate (region_code) and a country (country_ar / country_en) that is not Oman, or, without a country, a market
+     of its own other than the local one (market: gulf, arab, africa, asia, europe; the local market is "local" / "om"). Never guessed
+     from a title. intl(r) gives {ar, en} (the country's names, "" when the record has none) or null; intlLabel(r, lang) the label shown
+     where a local record shows its governorate: «دولية · تركيا» / "International · Turkiye" ("" for a local record; lang defaults to
+     the page's language). */
+  var OM = /^(سلطنة\s*)?عُ?مان$|^(the\s+)?(sultanate\s+of\s+)?oman$|^om$|^omn$/i;
+  function intl(r) {
+    if (!r || typeof r !== "object" || BY[r.region_code]) return null;
+    var ca = String(r.country_ar || "").trim(), ce = String(r.country_en || "").trim(), mk = String(r.market || "").trim().toLowerCase();
+    if (ca || ce) return OM.test(ca) || OM.test(ce) ? null : { ar: ca, en: ce };
+    return mk && mk !== "local" && mk !== "om" ? { ar: "", en: "" } : null;
+  }
+  function intlLabel(r, lang) {
+    var x = intl(r); if (!x) return "";
+    if ((lang || window.MIGLANG) === "en") return "International" + (x.en || x.ar ? " · " + (x.en || x.ar) : "");
+    return "دولية" + (x.ar || x.en ? " · " + (x.ar || x.en) : "");
+  }
   window.MIGREG = {
-    list: L, by: BY, of: of, seller: seller, opts: opts, country: "عُمان",  /* a nation-wide item (no region) */
+    list: L, by: BY, of: of, seller: seller, opts: opts, intl: intl, intlLabel: intlLabel, country: "عُمان",  /* a nation-wide item (no region) */
     img: function (c) { return (IMG[c] || ["img/hero.jpg", ""])[0]; }, credit: function (c) { return (IMG[c] || ["", ""])[1]; },
     name: function (c) { return BY[c] ? BY[c][1] : "غير محددة"; },
     url: function (c) { return "region.html#" + c; },
