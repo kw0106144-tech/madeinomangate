@@ -293,7 +293,8 @@ def _sourced_texts():
     R = _js_value('data/real.js', 'window.REAL=') or {}
     items += [x for x in R.get('news') or [] if isinstance(x, dict) and https(x.get('url'))]
     for k in ('awards', 'tenders', 'tenders_intl'):
-        items += [x for x in R.get(k) or [] if isinstance(x, dict) and https(x.get('source_url'))]
+        # a row whose source is locked (tools/sources/sealing.py) keeps its `source_key` in its place: it is still a sourced item
+        items += [x for x in R.get(k) or [] if isinstance(x, dict) and (https(x.get('source_url')) or 'source_key' in x)]
     items += [x for x in R.get('events') or [] if isinstance(x, dict) and (https(x.get('url')) or https(x.get('source_url')))]
     items += [p for p in _js_value('data/projects.js', 'MIG.PROJECTS_REAL = ') or [] if isinstance(p, list) and len(p) > 15 and https(p[15])]
     items += [v for v in _js_value('data/videos.js', 'window.MIGVIDS=') or [] if isinstance(v, dict) and https(v.get('url'))]
@@ -340,6 +341,21 @@ def check_leaks(roots, errors):
     if hits: errors.append('leak: a Qatar leftover (or the wrong bank account) is in the output:\n    ' + '\n    '.join(hits[:25]) + ('\n    … %d more' % (len(hits) - 25) if len(hits) > 25 else ''))
     print('check: Qatar leftovers: none' if not hits else 'check: Qatar leftovers: REFUSED (%d)' % len(hits))
 check_leaks([out] + [x for x in sys.argv[2:] if os.path.isdir(x)], errors)
+# ---- the source of a tender / award (owner khaled 2026-12-17 «شيل المصادر من الملفات»): never readable in this public repository's data;
+# tools/daily_media/merge.py locks it into data/sources-vault.jsonl (tools/sources/sealing.py). RFQs keep theirs.
+def check_sources(out, errors):
+    sys.path.insert(0, os.path.join(_ROOT, 'tools', 'sources'))
+    import sealing
+    R = _js_value('data/real.js', 'window.REAL=') or {}
+    hits = sealing.readable(R)
+    T = _js_value('data/oldtend.js', 'window.MIGTEND=') or []
+    hits += [('oldtend', r[0] if r else '', 'column 11') for r in T if isinstance(r, list) and len(r) > 11 and r[11]]
+    if os.path.exists(os.path.join(out, 'data', 'sources-vault.jsonl')): errors.append('sources: data/sources-vault.jsonl is in the site (deploy/build.sh removes it)')
+    if hits:
+        errors.append('sources: a tender / award source is readable in the data (%d; lock it: python3 -I tools/sources/sealing.py .): %s'
+                      % (len(hits), ' | '.join('%s %s %s' % h for h in hits[:10])))
+    print('check: tender / award sources readable in the data: %d' % len(hits))
+check_sources(out, errors)
 if n > LIMIT_FILES:
     errors.append('too many files: %d' % n)
 idx = os.path.join(out, 'index.html')
