@@ -1,5 +1,10 @@
 # «التحديث اليومي» — the daily content update of madeinomangate.com
 
+**Page addresses (khaled, 2026-12-22: «مش عايز ولا منصة ولا صفحة فيها index.html»):** never write `.html`, `.htm` or `index.html`
+in an address of THIS site: not in data, pages, scripts, messages or reports (write `/tenders`, `/event#ev12`, `/`).
+`deploy/clean_urls.py` rewrites the build and `deploy/check.py` refuses a page that links one; never switch them off.
+Only the source addresses of other companies' sites keep their own ending.
+
 Every day a scheduled Claude session adds the NEW real items of the last days to the site, then pushes to `main`
 (`deploy-site` publishes it). Seven kinds of content (procurement every day for the local, Gulf and international markets: section «Procurement»), plus the daily market closes (section «Market prices» below):
 
@@ -8,7 +13,7 @@ Every day a scheduled Claude session adds the NEW real items of the last days to
 | Industry news | `data/real.js` → `REAL.news` | `/news/`, home page, Reem / Salem search |
 | Procurement news (contract awards) | `data/real.js` → `REAL.awards` (and news items with category «مشتريات») | `/winners/`, `/news/` |
 | Project news (new projects with their latest news) | `data/projects.js` → `MIG.PROJECTS_REAL` | `/projects/`, `/project-news/` |
-| Exhibitions & events in Oman | `data/real.js` → `REAL.events` | `/events/`, `/event.html#evN` |
+| Exhibitions & events in Oman | `data/real.js` → `REAL.events` | `/events/`, `/event#evN` |
 | Videos | `data/videos.js` → `MIGVIDS` (+ `img/yt/<id>.jpg`) | `/videos/` |
 | Tenders & RFQs open now (this country) | `data/real.js` → `REAL.tenders` | `/tenders/`, `/rfqs/`, home «المرصد الصناعي» (tenders by governorate, open opportunities by sector), Reem / Salem search |
 | International tenders (GCC, Arab, Africa, Asia, Europe) | `data/real.js` → `REAL.tenders_intl` | `/tenders/` (markets), home counters |
