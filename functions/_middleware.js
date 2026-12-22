@@ -68,6 +68,12 @@ export function pageKey(path) {
   if (p === "/index" || p === "/home") p = "/";
   return p;
 }
+/* no page address shows a file extension (khaled 2026-12-22): /tenders.html, /tenders.htm → /tenders, /index.html, /home.html, /home, /index → /
+   in one 301; the browser keeps the #fragment itself (payment, tracking and record links). deploy/clean_urls.py cleans the links. */
+export function cleanPath(path) {
+  let p = path.replace(/\/(?:index|home)(?:\.html?)?\/?$/i, "/").replace(/\.html?$/i, "");
+  return /^\/\//.test(p) ? "/" + p.replace(/^\/+/, "") : p || "/";
+}
 const escAttr = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 export function enHead(html, path, m) {
   const i = html.indexOf("</head>");
@@ -117,7 +123,7 @@ export async function onRequest(context) {
   const api = path === "/api" || path.startsWith("/api/");
   // the bare domain → www in one 301 (path and query kept); only GET / HEAD, so no form or API call is re-sent
   if (url.hostname.toLowerCase() === APEX && (m === "GET" || m === "HEAD"))
-    return new Response(null, { status: 301, headers: { Location: "https://" + HOST + path + url.search, "Cache-Control": "public, max-age=86400" } });
+    return new Response(null, { status: 301, headers: { Location: "https://" + HOST + (api ? path : cleanPath(path)) + url.search, "Cache-Control": "public, max-age=86400" } });
   if (PROBE.test(path) && !path.startsWith("/media/")) { await blocked(env, request, "probe", wait); return plain(403, "Forbidden"); }
   if (api) {
     const s = apiScreen(request, { path });
@@ -126,6 +132,10 @@ export async function onRequest(context) {
     if (m !== "GET" && m !== "HEAD") return plain(405, "Method not allowed", { Allow: "GET, HEAD" });
     const s = screen(request, { path });
     if (s) { if (s.status !== 429 || s.first) await blocked(env, request, s.kind, wait); return stop(s.status, s.retry); }
+  }
+  if (!api) {
+    const to = cleanPath(path);
+    if (to !== path) return new Response(null, { status: 301, headers: { ...SEC, Location: to + url.search, "Cache-Control": "public, max-age=3600" } });
   }
   const res = await context.next();
   if (api) return apiOut(res);

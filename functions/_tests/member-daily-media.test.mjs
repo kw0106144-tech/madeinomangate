@@ -46,8 +46,8 @@ test("the site's events and videos are read from its own data files: upcoming ev
   setMedia(null);
   const md = await media({ ASSETS }, ORIGIN);
   assert.equal(md.events.length, 3); assert.equal(md.videos.length, 2);
-  assert.equal(md.events[0].open_url, "/event.html#alu-expo-2026"); assert.equal(md.events[0].title_en, "Aluminium & Facades Expo 2026");
-  assert.equal(md.videos[0].open_url, "/videos.html");
+  assert.equal(md.events[0].open_url, "/event#alu-expo-2026"); assert.equal(md.events[0].title_en, "Aluminium & Facades Expo 2026");
+  assert.equal(md.videos[0].open_url, "/videos");
   assert.ok(!JSON.stringify(md).includes("youtube.com"), "never the source's link");
   setMedia(null);
   assert.deepEqual(await media({ ASSETS: { fetch: async () => new Response("", { status: 404 }) } }, ORIGIN), { events: [], videos: [] }, "unreadable → empty, never an error");
@@ -62,8 +62,8 @@ test("the daily report lists the matching upcoming events and recent videos, onc
     const r = await memberDailyRun(env, ORIGIN, AT(5, 10, 30));
     assert.equal(r.body.sent, 1);
     const m = n.mail.pop();
-    assert.match(m.text, /معارض ومؤتمرات ومنتديات قادمة:/); assert.match(m.text, /معرض الألمنيوم والواجهات 2026/); assert.match(m.text, /event\.html#alu-expo-2026/);
-    assert.match(m.text, /مرئيات ولقاءات صناعية:/); assert.match(m.text, /جولة في مصنع ألمنيوم في صحار/); assert.match(m.text, /videos\.html/);
+    assert.match(m.text, /معارض ومؤتمرات ومنتديات قادمة:/); assert.match(m.text, /معرض الألمنيوم والواجهات 2026/); assert.match(m.text, /event#alu-expo-2026/);
+    assert.match(m.text, /مرئيات ولقاءات صناعية:/); assert.match(m.text, /جولة في مصنع ألمنيوم في صحار/); assert.match(m.text, /videos/);
     assert.match(m.text, /Upcoming exhibitions, conferences and forums:/); assert.match(m.text, /Aluminium & Facades Expo 2026/); assert.match(m.text, /A tour of an aluminium plant in Sohar/);
     assert.doesNotMatch(m.text, /منتدى الألمنيوم الماضي/, "an event that has started is not announced");
     assert.doesNotMatch(m.text, /تقرير قديم عن الألمنيوم/, "a video older than MDAILY.videoDays is not news");

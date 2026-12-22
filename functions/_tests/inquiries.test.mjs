@@ -30,7 +30,7 @@ test("signup → 201 with ref, invoice and pay link; fee from the server, never 
   assert.match(r.data.ref, /^MOM-\d{4}-000001$/);
   assert.match(r.data.invoice.no, /^INV-\d{4}-000001$/);
   assert.deepEqual([r.data.invoice.net, r.data.invoice.vat, r.data.invoice.total, r.data.invoice.currency], [5000, 0, 5000, "OMR"]);
-  assert.match(r.data.invoice.pay_url, /^\/pay\.html#inv=[A-Za-z0-9_-]{32}$/);
+  assert.match(r.data.invoice.pay_url, /^\/pay#inv=[A-Za-z0-9_-]{32}$/);
   const [inv] = env.DB.rows("SELECT * FROM invoices");
   assert.equal(inv.total_minor, 500000); assert.equal(inv.status, "open"); assert.equal(inv.email, "info@example.qa"); assert.equal(inv.inquiry_ref, r.data.ref);
   const [inq] = env.DB.rows("SELECT * FROM inquiries");

@@ -3,12 +3,12 @@ import assert from "node:assert/strict";
 import { messagesFor, teamMessage, mailInquiry } from "../_lib/inquiry-mail.js";
 
 const v = { kind: "signup", name: "Ali", company: "ACME Steel", email: "ali@example.com", phone: "", governorate: "MCT", subject: "", message: "", lang: "ar" };
-const ans = { ref: "MOM-2026-000001", invoice: { no: "INV-2026-000001", plan: "basic", net: 1000, vat: 0, total: 1000, currency: "OMR", pay_url: "/pay.html#inv=abc" } };
+const ans = { ref: "MOM-2026-000001", invoice: { no: "INV-2026-000001", plan: "basic", net: 1000, vat: 0, total: 1000, currency: "OMR", pay_url: "/pay#inv=abc" } };
 
 test("signup: the payer gets the invoice with the full payment link and the amounts", () => {
   const [m] = messagesFor("https://madeinomangate.pages.dev", v, ans);
   assert.equal(m.to, "ali@example.com");
-  assert.match(m.text, /https:\/\/madeinomangate\.pages\.dev\/pay\.html#inv=abc/);
+  assert.match(m.text, /https:\/\/madeinomangate\.pages\.dev\/pay#inv=abc/);
   assert.match(m.text, /1,000\.00 OMR/); assert.doesNotMatch(m.text, /ضريبة القيمة المضافة|VAT/, "no VAT line (owner decision 2026-11-28)");
   assert.match(m.text, /الباقة الأساسية/);
   assert.match(m.text, /Basic package/);
@@ -21,7 +21,7 @@ test("signup: the payer gets the invoice with the full payment link and the amou
 test("rfq: the sender gets the reference, no invoice", () => {
   const [m] = messagesFor("https://x", { ...v, kind: "rfq" }, { ref: "MOM-2026-000002" });
   assert.match(m.text, /MOM-2026-000002/);
-  assert.doesNotMatch(m.text, /pay\.html/);
+  assert.doesNotMatch(m.text, /\/pay(\.html)?#/);
 });
 
 test("team copy goes to TEAM_EMAIL with reply-to the sender", () => {

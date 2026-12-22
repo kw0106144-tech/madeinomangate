@@ -52,7 +52,7 @@ export async function awards(env, origin) {
 /* the exhibitions, conferences and forums (REAL.events of the site's /data/real.js) and the industry videos and interviews (MIGVIDS of
    /data/videos.js), as the report's rows (owner 2026-12-05: the daily e-mail carries the new items of every section of the daily update):
    an event only while it has not started (its start date after today's Oman date), a video only when it is at most MDAILY.videoDays old.
-   Each row links the platform's own page (event.html#<id>, videos.html), never the source. Read once every 30 minutes; [] when unreadable. */
+   Each row links the platform's own page (event#<id>, videos), never the source. Read once every 30 minutes; [] when unreadable. */
 let MEDIA = null, MEDIA_AT = 0;
 export function setMedia(v) { MEDIA = v; MEDIA_AT = v ? Date.now() + 1e12 : 0; }
 const varOf = (t, name) => { const i = t.indexOf("window." + name + "="); if (i < 0) return null; const j = t.indexOf("\n", i), x = (j < 0 ? t.slice(i) : t.slice(i, j)).slice(name.length + 8).trim().replace(/;$/, ""); try { return JSON.parse(x); } catch (e) { return null; } };
@@ -64,9 +64,9 @@ export async function media(env, origin) {
   const real = varOf(await siteFile(env, origin, "/data/real.js"), "REAL") || {}, vids = varOf(await siteFile(env, origin, "/data/videos.js"), "MIGVIDS") || [];
   const events = (Array.isArray(real.events) ? real.events : []).filter(e => e && e.id && e.name_ar && /^\d{4}-\d\d-\d\d$/.test(String(e.start_date || ""))).map(e => ({
     id: "ev:" + e.id, title: e.name_ar, title_en: e.name_en || "", place: [e.city, e.venue].filter(Boolean).join(" · "), date: e.start_date, start: e.start_date,
-    sector: e.sector_ar || "", about: [e.about_ar, ...(Array.isArray(e.agenda_ar) ? e.agenda_ar : [])].filter(Boolean).join(" "), open_url: "/event.html#" + encodeURIComponent(e.id) }));
+    sector: e.sector_ar || "", about: [e.about_ar, ...(Array.isArray(e.agenda_ar) ? e.agenda_ar : [])].filter(Boolean).join(" "), open_url: "/event#" + encodeURIComponent(e.id) }));
   const videos = (Array.isArray(vids) ? vids : []).filter(v => v && /^[\w-]{6,20}$/.test(String(v.id || "")) && v.title_ar && /^\d{4}-\d\d-\d\d$/.test(String(v.date || ""))).map(v => ({
-    id: "yt:" + v.id, title: v.title_ar, title_en: v.title_en || "", place: v.governorate || "", date: v.date, sector: v.category_ar || "", channel: v.channel || "", open_url: "/videos.html" }));
+    id: "yt:" + v.id, title: v.title_ar, title_en: v.title_en || "", place: v.governorate || "", date: v.date, sector: v.category_ar || "", channel: v.channel || "", open_url: "/videos" }));
   MEDIA = { events, videos }; MEDIA_AT = Date.now();
   return MEDIA;
 }
@@ -90,7 +90,7 @@ export async function memberPicks(env, origin, m, nowMs, seen) {
   take("news", news.filter(n => !n.members_only), MDAILY.perSection.news);
   /* contract awards */
   const aws = await awards(env, origin), det = full ? ((await oppsData()) || { d: {} }).d.aw || {} : {};
-  take("awards", aws.map(a => ({ id: a.key, title: a.title, place: a.place, date: a.date, ...(full && det[a.key] ? { winner: det[a.key].winner_ar || "", entity: det[a.key].awarding_entity_ar || "" } : { members_only: !full }), open_url: "/winners.html" })),
+  take("awards", aws.map(a => ({ id: a.key, title: a.title, place: a.place, date: a.date, ...(full && det[a.key] ? { winner: det[a.key].winner_ar || "", entity: det[a.key].awarding_entity_ar || "" } : { members_only: !full }), open_url: "/winners" })),
     MDAILY.perSection.awards);
   /* upcoming exhibitions / conferences / forums and recent industry videos (from the site's own data files) */
   const today = omDay(nowMs), vFrom = omDay(nowMs - MDAILY.videoDays * 864e5), md = await media(env, origin);
@@ -138,10 +138,10 @@ export function memberDailyLines(m, picked, act, hide) {
     if (act.pending.length) {
       A.push(`• طلبات تنتظر ردّكم: ${act.pending.length}`); E.push(`• Requests waiting for your answer: ${act.pending.length}`);
       for (const p of act.pending) { A.push(`  - ${p.ref}: ${p.title}`); E.push(`  - ${p.ref}: ${p.title}`); }
-      A.push(`  ردّوا من لوحة المصنع: ${SITE}/dashboard.html#myrfq`); E.push(`  Answer from your dashboard: ${SITE}/dashboard.html#myrfq`);
+      A.push(`  ردّوا من لوحة المصنع: ${SITE}/dashboard#myrfq`); E.push(`  Answer from your dashboard: ${SITE}/dashboard#myrfq`);
     }
   }
-  if (!full && n) { A.push("\nتفاصيل الفرص (الجهة الطارحة والمستندات والقيمة) لمشتركي الباقة الأساسية فأعلى: " + SITE + "/register.html#basic"); E.push("\nThe details of the opportunities (issuing entity, documents, value) are for the Basic plan or above: " + SITE + "/register.html#basic"); }
+  if (!full && n) { A.push("\nتفاصيل الفرص (الجهة الطارحة والمستندات والقيمة) لمشتركي الباقة الأساسية فأعلى: " + SITE + "/register#basic"); E.push("\nThe details of the opportunities (issuing entity, documents, value) are for the Basic plan or above: " + SITE + "/register#basic"); }
   return { n, ar: A, en: E, groups };
 }
 
@@ -154,7 +154,7 @@ export function composeMemberDaily(m, picked, act, stop, day) {
   const subject = n ? `تقريركم اليومي: ${n} جديد يطابق نشاطكم · ${day}` : `تقريركم اليومي: نشاطكم على المنصة · ${day}`;
   return { n, subject, ...bilingual({ lang: "ar", ar: A.join("\n"), en: E.join("\n"), stop,
     footAr: "منصة صنع في عمان — التقرير اليومي لأعضاء المنصة المسجّلين.", footEn: "Made in Oman Gate — the daily report of the platform's registered members.",
-    button: { url: SITE + "/dashboard.html", ar: "افتح لوحة المصنع", en: "Open your dashboard" } }) };
+    button: { url: SITE + "/dashboard", ar: "افتح لوحة المصنع", en: "Open your dashboard" } }) };
 }
 
 /* the members the morning report serves (salem-daily.js dailyRun: a partner plan in force, his «إيقاف» of Salem's report not pressed) */
