@@ -32,3 +32,15 @@ The knowledge-base files of commit c1ff2c5 (the creator Q&A «د. محمد حم�
 | Salem | `9bd30483-624b-4684-a376-319b3e6e9164` (tool «Knowledge») | `673b1483-6167-4b9c-a62d-5be4161f6f34` «salem-knowledge-base-v2.md», 17,292 bytes, sha256 `452fca778897eea94fcce87bef06fdc1351fddcf1201d57b54969a5a652bee00` | `17243c64-9f32-4e2b-9f20-211b4c0f18e5` «salem-knowledge-base-v2.md», 19,070 bytes, sha256 `b98133f674c725aa79c8cb48aa797c78f3f76483288bf35aa07e466c4abf9178` | 2026-12-03T14:41:34Z | `docs/salem/knowledge-base.md` → `docs/anam-archive/2026-12-03/salem-knowledge-base-v2.md` |
 
 Rollback: upload the archived file as text into the same folder with the old document's name (check the name after upload: Anam appends «.md» to a title that does not end in .md; rename it back), wait for READY, then delete the new document. Not changed: system prompts, voices, avatars, LLMs, tools, other folders.
+
+## 2026-12-26 — What is new on the platform, and the quote form's name / mobile / e-mail
+
+The quote form cannot be sent without a name, a mobile and an e-mail, but `*_fill_rfq` had no parameters for them: a visitor needed four tries on Dec 25. The tool now takes name, phone, email and company, and `*_fill_contact` takes email. The prompts say to collect them and to resend every value.
+The prompts also carry the features added in December.
+
+| Persona (id) | updatedAt before → after | systemPrompt length before → after |
+|---|---|---|
+| Reem (`1164eba3-6ab8-40e0-8dfb-fb591fd26ef7`) | 2026-12-13T14:38:38.689Z → 2026-12-26T14:29:03.834Z | 38,063 → 39,535 |
+| Salem (`fceafa48-bdb0-452d-8030-483f5a7da068`) | 2026-12-13T14:38:56.515Z → 2026-12-26T14:27:08.982Z | 20,424 → 21,475 |
+
+Checked: the lengths Anam reports equal the files. Rollback: send the previous commit's docs/<persona>/system-prompt.md as systemPrompt. Not changed: voices, avatars, LLMs, greetings.
