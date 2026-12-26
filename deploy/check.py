@@ -296,7 +296,7 @@ def _sourced_texts():
         # a row whose source is locked (tools/sources/sealing.py) keeps its `source_key` in its place: it is still a sourced item
         items += [x for x in R.get(k) or [] if isinstance(x, dict) and (https(x.get('source_url')) or 'source_key' in x)]
     items += [x for x in R.get('events') or [] if isinstance(x, dict) and (https(x.get('url')) or https(x.get('source_url')))]
-    items += [p for p in _js_value('data/projects.js', 'MIG.PROJECTS_REAL = ') or [] if isinstance(p, list) and len(p) > 15 and https(p[15])]
+    items += [p for p in _js_value('data/projects.js', 'MIG.PROJECTS_REAL = ') or [] if isinstance(p, list) and len(p) > 15]   # (its source is locked: tools/sources/sealing.py seal_projects)
     items += [v for v in _js_value('data/videos.js', 'window.MIGVIDS=') or [] if isinstance(v, dict) and https(v.get('url'))]
     texts = set(re.sub(r'\s+', ' ', t).strip() for t in _strings(items, []))
     return set(t for t in texts if t), set(_NUMK.sub('{n}', t) for t in texts if t)
