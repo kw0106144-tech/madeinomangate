@@ -9,6 +9,7 @@ import { dirname, join } from "node:path";
 import vm from "node:vm";
 import { PLANS } from "../_lib/inquiries.js";
 import { NAMES as N } from "../_lib/names.js";
+import { POSTS_A_MONTH } from "../_lib/partners.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const read = f => readFileSync(join(ROOT, f), "utf8");
@@ -22,6 +23,11 @@ test("the server's invoice table (functions/_lib/inquiries.js) has the same fees
     assert.equal(PLANS[p.key].products, lim(p), p.key + " products");
   }
   assert.deepEqual(Object.keys(PLANS).sort(), CFG.plans.map(p => p.key).sort());
+});
+
+test("«شراكات صناعية»: the posts a month of functions/_lib/partners.js are the config's «partners» of every plan", () => {
+  for (const p of CFG.plans) { assert.equal(typeof p.partners, "number", p.key + " partners"); assert.equal(POSTS_A_MONTH[p.key], p.partners, p.key + " partners"); }
+  assert.equal(POSTS_A_MONTH.visitor, 0);
 });
 
 test("the browser's plan rules (data/plan.js) have the same levels, limits, markets and page gates", () => {

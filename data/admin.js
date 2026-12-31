@@ -16,8 +16,8 @@
   var PLAN = { visitor: ["بلا باقة", "No plan"], profile: ["بيانات الشركة فقط", "Company profile only"], basic: ["الأساسية", "Basic"], premium: ["المميزة", "Premium"], partner: ["الشريك الأساسي", "Core Partner"], strategic: ["الشريك الاستراتيجي", "Strategic Partner"] };
   var STATE = { active: ["مفعّل", "Active", "ok"], expired: ["منتهية", "Expired", "w"], no_plan: ["بلا باقة", "No plan", "g"], paused: ["موقوف", "Paused", "x"] };
   var TABS = [["overview", "📊", "نظرة عامة", "Overview"], ["companies", "🏭", "الشركات (العملاء)", "Companies (clients)"], ["content", "✏️", "تعديل الموقع", "Edit the site"], ["requests", "📨", "الطلبات", "Requests"], ["orders", "🧾", "الطلبيات وأوامر الشراء", "Orders & POs"], ["members", "👥", "الأعضاء", "Members"],
-    ["directory", "📇", "عناوين الدليل الرسمية", "Directory addresses"], ["invoices", "💳", "الفواتير", "Invoices"], ["audit", "🗂️", "سجل العمليات", "Audit log"]];
-  var ACTION = { member_add: ["إضافة عضو", "Member added"], member_edit: ["تعديل بيانات عضو", "Member edited"], member_plan: ["تفعيل / تمديد باقة يدوياً", "Plan set by hand"], member_pause: ["إيقاف عضو", "Member paused"], member_resume: ["إعادة تفعيل عضو", "Member resumed"], export: ["تنزيل ملف", "Export"], content_draft: ["مسودة تعديل للموقع", "Site edit drafted"], content_publish: ["نشر تعديل للموقع", "Site edit published"], content_revert: ["تراجع عن تعديل للموقع", "Site edit reverted"] };
+    ["directory", "📇", "عناوين الدليل الرسمية", "Directory addresses"], ["invoices", "💳", "الفواتير", "Invoices"], ["partners", "🤝", "شراكات صناعية", "Industrial partnerships"], ["audit", "🗂️", "سجل العمليات", "Audit log"]];
+  var ACTION = { member_add: ["إضافة عضو", "Member added"], member_edit: ["تعديل بيانات عضو", "Member edited"], member_plan: ["تفعيل / تمديد باقة يدوياً", "Plan set by hand"], member_pause: ["إيقاف عضو", "Member paused"], member_resume: ["إعادة تفعيل عضو", "Member resumed"], export: ["تنزيل ملف", "Export"], content_draft: ["مسودة تعديل للموقع", "Site edit drafted"], content_publish: ["نشر تعديل للموقع", "Site edit published"], content_revert: ["تراجع عن تعديل للموقع", "Site edit reverted"], partners_switch: ["مفتاح «شراكات صناعية»", "«Industrial partnerships» switch"], partners_review: ["مراجعة إعلان شراكة", "Partnership post reviewed"] };
 
   function api(path, body) {
     return W.MIGAPI.request("/me/admin" + path, body ? { method: "POST", body: body } : {});
@@ -112,7 +112,7 @@
       }));
     }
   };
-  var PATH = { overview: "/overview", requests: "/requests", orders: "/orders", members: "/members", directory: "/directory", invoices: "/invoices", audit: "/audit", content: "/content", companies: "" };
+  var PATH = { overview: "/overview", requests: "/requests", orders: "/orders", members: "/members", directory: "/directory", invoices: "/invoices", audit: "/audit", content: "/content", companies: "", partners: "/partners" };
 
   function nav() { return '<nav class="ad-n" aria-label="' + esc(T("أقسام لوحة الإدارة", "Admin sections")) + '">' + TABS.map(function (t) { return '<button type="button" data-tab="' + t[0] + '"' + (S.tab === t[0] ? ' class="on" aria-current="page"' : "") + '><span aria-hidden="true">' + t[1] + "</span> " + esc(T(t[2], t[3])) + "</button>"; }).join("") + "</nav>"; }
   function shell(inner) {
@@ -123,6 +123,7 @@
     var p = PATH[S.tab] || "/overview";
     if (S.tab === "requests") p += "?days=" + encodeURIComponent(S.days || 30) + (S.q ? "&q=" + encodeURIComponent(S.q) : "");
     if (S.tab === "members" && S.mq) p += "?q=" + encodeURIComponent(S.mq);
+    if (S.tab === "partners" && S.pst) p += "?status=" + encodeURIComponent(S.pst);
     shell('<p class="ad-m">' + T("جارٍ التحميل…", "Loading…") + "</p>");
     if (S.tab === "content" && !C.sch) { api("/content/schema").then(function (j) { C.sch = j; load(); }, function (e) { shell('<p class="ad-er" role="alert">' + esc(pick(e)) + "</p>"); }); return; }
     if (S.tab === "companies") { coLoad(); return; }
@@ -420,6 +421,46 @@
         + tile(open, "مناقصات مفتوحة", "Open tenders") + tile(rfqs, "طلبات عروض الأسعار المنشورة", "Published RFQs") + tile(arr(W.REAL && W.REAL.news).filter(Boolean).length, "الأخبار", "News");
     });
   }
+  /* ---------- «شراكات صناعية» (functions/_lib/partners.js): the owner's switch and the review of the members' posts, both audited ---------- */
+  var PST = { pending: ["بانتظار المراجعة", "Waiting for review", "w"], live: ["منشور", "Live", "ok"], rejected: ["مرفوض", "Rejected", "x"], closed: ["مغلق", "Closed", "g"] };
+  V.partners = function (j) {
+    if (!j.available) return '<p class="ad-m">' + T("جداول «شراكات صناعية» لم تُفعّل بعد على قاعدة البيانات (تُطبّق تلقائياً مع النشر التالي).", "The «Industrial partnerships» tables are not on the database yet (the next deploy applies them).") + "</p>";
+    var c = j.counts || {}, K = j.kinds || {};
+    var h = '<div class="ad-form"><h3>' + T("مفتاح الخدمة", "The service switch") + "</h3><p>" + (j.on ? chip("ok", "مفتوحة للأعضاء", "Open to members") : chip("x", "مقفولة — الأعضاء لا يرون شيئاً منها", "Closed — members see none of it")) + "</p>"
+      + '<p class="ad-m">' + T("المنصة لا تعرض اسم الشركة على اللوحة؛ يراجع الفريق كل إعلان قبل نشره، وعندما يقبل صاحب إعلان طلب انضمام تصل الإدارة رسالة بالشركتين لتعرّفهما ببعض.", "The board never shows the company's name; the team reviews every post before it goes live, and when a poster accepts a join request the admins get an e-mail with both companies to introduce them.") + "</p>"
+      + '<div class="ad-bar"><button class="btn ' + (j.on ? "btn-line" : "btn-green") + '" type="button" data-ptsw="' + (j.on ? "0" : "1") + '">' + (j.on ? T("اقفل الخدمة", "Close the service") : T("افتح الخدمة للأعضاء", "Open the service to members")) + "</button></div></div>";
+    h += '<div class="ad-g">' + tile(c.pending || 0, "بانتظار المراجعة", "Waiting for review") + tile(c.live || 0, "منشورة", "Live") + tile(c.rejected || 0, "مرفوضة", "Rejected") + tile(c.closed || 0, "مغلقة", "Closed") + "</div>";
+    h += '<div class="ad-bar"><label class="ad-f">' + T("الحالة", "Status") + '<select data-ptst><option value="">' + T("الكل", "All") + "</option>" + ["pending", "live", "rejected", "closed"].map(function (k) { return '<option value="' + k + '"' + (S.pst === k ? " selected" : "") + ">" + esc(T(PST[k][0], PST[k][1])) + "</option>"; }).join("") + "</select></label></div>";
+    var rows = (j.items || []).map(function (p) {
+      var st = PST[p.status] || [p.status, p.status, "g"], k = K[p.kind] || [p.kind, p.kind], acts = "";
+      if (p.status !== "live" && !p.expired) acts += '<button class="btn btn-green btn-sm" type="button" data-ptgo="live" data-id="' + esc(p.id) + '">' + T("انشر", "Publish") + "</button> ";
+      if (p.status === "pending") acts += '<button class="btn btn-line btn-sm" type="button" data-ptgo="rejected" data-id="' + esc(p.id) + '">' + T("ارفض", "Reject") + "</button> ";
+      if (p.status === "live") acts += '<button class="btn btn-line btn-sm" type="button" data-ptgo="closed" data-id="' + esc(p.id) + '">' + T("أغلق", "Close") + "</button>";
+      return "<tr>" + td('<span dir="ltr">' + esc(p.id) + "</span><br><small>" + esc(day(p.created_at)) + "</small>", true)
+        + td("<b>" + esc(T(k[0], k[1])) + '</b><br><bdi dir="auto">' + esc(p.title) + '</bdi><br><small dir="auto" style="white-space:pre-line">' + esc(String(p.body || "").slice(0, 400)) + "</small>"
+          + (p.needs ? "<br><small><b>" + T("يحتاج: ", "Needs: ") + '</b><bdi dir="auto">' + esc(p.needs) + "</bdi></small>" : "") + (p.offers ? "<br><small><b>" + T("يقدّم: ", "Brings: ") + '</b><bdi dir="auto">' + esc(p.offers) + "</bdi></small>" : "")
+          + (p.tender_ref ? '<br><small><a href="' + esc(p.tender_ref) + '" target="_blank" rel="noopener" dir="ltr">' + esc(p.tender_ref) + "</a></small>" : ""), true)
+        + td('<bdi dir="auto">' + esc(p.member.company) + '</bdi><br><small dir="ltr">' + esc(p.member.email) + "</small><br><small>" + esc(plan(p.member.plan)) + "</small>", true)
+        + td(chip(st[2], st[0], st[1]) + (p.expired ? " " + chip("g", "انتهى موعده", "Expired") : "") + (p.review_note ? '<br><small dir="auto">' + esc(p.review_note) + "</small>" : "") + "<br><small>" + esc(T("حتى ", "Until ") + day(p.expires_at)) + "</small>", true)
+        + td(esc(T(p.requests + " طلب، " + p.accepted + " مقبول", p.requests + " requests, " + p.accepted + " accepted")), true) + td(acts || "—", true) + "</tr>";
+    });
+    return h + table([["الإعلان", "Post"], ["المحتوى", "Content"], ["الشركة (للإدارة فقط)", "Company (admins only)"], ["الحالة", "Status"], ["طلبات الانضمام", "Join requests"], ["", ""]], rows);
+  };
+  BOX.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("button") : null; if (!t || S.tab !== "partners") return;
+    if (t.getAttribute("data-ptsw")) {
+      var on = t.getAttribute("data-ptsw") === "1";
+      if (!W.confirm(on ? T("فتح «شراكات صناعية» للأعضاء؟ تظهر الصفحة ورابطها في لوحة العضو وصندوقها في صفحات المناقصات المفتوحة.", "Open «Industrial partnerships» to members? The page, its link on the member's dashboard and its box on open tender pages appear.") : T("قفل «شراكات صناعية»؟ لا يرى الأعضاء شيئاً منها حتى تفتحها مرة أخرى. لا يُحذف أي إعلان.", "Close «Industrial partnerships»? Members see none of it until you open it again. No post is deleted."))) return;
+      t.disabled = true; api("/partners/switch", { on: on }).then(load, function (x) { t.disabled = false; W.alert(pick(x)); }); return;
+    }
+    if (t.getAttribute("data-ptgo")) {
+      var to = t.getAttribute("data-ptgo"), b = { status: to };
+      if (to === "rejected") { var why = W.prompt(T("سبب الرفض (يراه العضو):", "Why is it rejected (the member sees it):"), ""); if (why == null) return; b.note = String(why).replace(/^\s+|\s+$/g, ""); if (b.note.length < 5) { W.alert(T("اكتب سبباً واضحاً (5 أحرف على الأقل).", "Write a clear reason (at least 5 characters).")); return; } }
+      else if (!W.confirm(to === "live" ? T("نشر هذا الإعلان على اللوحة؟", "Publish this post on the board?") : T("إغلاق هذا الإعلان؟", "Close this post?"))) return;
+      t.disabled = true; api("/partners/" + encodeURIComponent(t.getAttribute("data-id")), b).then(load, function (x) { t.disabled = false; W.alert(pick(x)); });
+    }
+  });
+  BOX.addEventListener("change", function (e) { var s = e.target; if (S.tab === "partners" && s.hasAttribute && s.hasAttribute("data-ptst")) { S.pst = s.value; load(); } });
   W.MIGADMIN = { start: start, view: V };
   start();
 })();

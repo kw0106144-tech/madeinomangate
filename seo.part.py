@@ -76,6 +76,7 @@ SEO = {
  'bourse': ('البورصة الصناعية: أسعار إغلاق أسهم الشركات الصناعية في بورصة مسقط وأسعار السلع الأساسية، من مصادرها اليومية فقط.', 'بورصة مسقط, أسهم صناعية, حديد التسليح, الألمنيوم', 'WebPage', [], 'daily', '0.6'),
  'deal': ('رحلة الصفقة: من طلب السعر إلى العرض والاتفاق، ودليل جهات التمويل والشحن والتأمين للمصانع.', 'تمويل صناعي, شحن, تأمين, صفقة توريد', 'WebPage', [], 'monthly', '0.5'),
  'track': ('تتبع حالة طلب عرض السعر برقم الطلب.', 'تتبع الطلب, طلب عرض سعر', 'WebPage', [], 'monthly', '0.3'),
+ 'partners': ('شراكات صناعية بين المصانع الأعضاء في المنصة: تحالفات لدخول المناقصات، وطاقة إنتاجية متاحة أو مطلوبة، ووكلاء للتصدير، وشركاء توسعة.', 'شراكات صناعية, تحالف مناقصات, طاقة إنتاجية', 'WebPage', [], 'weekly', '0.3'),
  'tender-request': ('اطلب مناقصة معيّنة مش لاقيها على المنصة، وفريق المنصة يدوّر عليها ويبعتلك تفاصيلها وكراستها.', 'طلب مناقصة, مناقصات', 'ContactPage', [], 'monthly', '0.5'),
  'contact': ('اتصل بمنصة صنع في عمان: الهاتف والبريد والعنوان في الحيل الجنوبية بمسقط، وأرسل استفسارك أو طلب عرض سعر.', 'اتصل بنا, تواصل, مسقط', 'ContactPage', [], 'yearly', '0.5'),
  'news': ('أخبار الصناعة العمانية والاستثمار والتصدير بمصادرها الأصلية، محدّثة باستمرار.', 'أخبار الصناعة, أخبار المصانع, الاستثمار الصناعي, صنع في عمان', 'CollectionPage', [('المركز الإعلامي', 'media-center.html')], 'daily', '0.7'),
@@ -102,7 +103,7 @@ def _abs(u):
 # pages that are never indexed (private, staff, pointers), the item templates that show one record only after a #fragment, which a
 # search engine does not see (their records are reached from the lists), and the members-only pages a visitor is sent on from
 # (site.py PAGE_GATES → the plans): noindex, follow — kept out of the sitemap
-NOINDEX = ('admin', 'dashboard', 'advisor', 'pay', 'pay-admin', '404', 'factory', 'master-taxonomy')
+NOINDEX = ('admin', 'dashboard', 'advisor', 'pay', 'pay-admin', '404', 'factory', 'master-taxonomy', 'partners')  # partners: «شراكات صناعية», members only (partners.part.py)
 TEMPLATES = ('project', 'lead', 'entity', 'offer', 'event', 'company')
 def _hidden(key):
     ov = (globals().get('PAGE_SEO') or {}).get(key)
