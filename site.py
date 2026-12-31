@@ -36,6 +36,7 @@ exec(open(B + 'company.part.py', encoding='utf-8').read())
 exec(open(B + 'sellers.part.py', encoding='utf-8').read())
 exec(open(B + 'gccbranches.part.py', encoding='utf-8').read())  # gcc-branches.html: «فروع المصانع الخليجية» (data/gccbranches.js) + its band on factories.html
 exec(open(B + 'assistants.part.py', encoding='utf-8').read())  # reem.html, salem.html: the assistants' public information pages
+exec(open(B + 'partners.part.py', encoding='utf-8').read())  # partners.html: «شراكات صناعية» (functions/_lib/partners.js; the owner's switch, OFF by default)
 exec(open(B + 'master-taxonomy.part.py', encoding='utf-8').read())  # master-taxonomy.html: the unified Made in taxonomy, live since khaled's approval of 2026-12-12 23:39 Cairo
 exec(open(B + 'seo.part.py', encoding='utf-8').read())
 exec(open(B + 'profiles.part.py', encoding='utf-8').read())  # company-<slug>.html: one static page per directory company (build_profiles below)

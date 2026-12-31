@@ -17,6 +17,8 @@
        (auth.js activatePlan, the same entry point the paid invoice uses; pay_audit «تفعيل يدوي من الإدارة»)
      members/<id>/pause {paused: true|false}                                                                → pause (no sign-in, no requests) / resume
      content {coll, key, op, data} → a draft site edit · content/<id>/publish · content/<id>/revert (functions/_lib/content.js)
+     partners/<id> {status: live | rejected | closed, note} → review a partnership post · partners/switch {on} → the owner's switch of
+       «شراكات صناعية» (functions/_lib/partners.js; read: GET partners?status=)
    Nothing here deletes a member, an invoice or a request. Never logs an address or a body. */
 import { ApiError, json, errOut, needDb, readJson, sameOrigin, line, lines, now, iso, rateOk, ipHash } from "./db.js";
 import { authMember, bearer, secretOf, isAdminEmail, activatePlan, effPlan, PLANS, isEmail, renewSession } from "./auth.js";
@@ -29,6 +31,7 @@ import { DIRECTORY_CONTACTS } from "./dir-contacts.js";
 import { dirIndex } from "./lookup.js";
 import { reviewKey, reviewUrl } from "./pay-bank.js";
 import { schema as contentSchema, listEdits, saveDraft, setStatus, compileOverlay } from "./content.js";
+import { adminList as partnersList, adminReview as partnersReview, adminSwitch as partnersSwitch } from "./partners.js";
 
 export const ADM = Object.freeze({ readsPerHour: 900, writesPerHour: 150, rows: 2000 });
 export const REGIONS = EMIRATES;
@@ -85,6 +88,7 @@ export async function handleAdmin(request, env) {
       if (p === "/audit") return json(200, await auditList(env));
       if (p === "/content/schema") return json(200, contentSchema());
       if (p === "/content") return json(200, { ...(await listEdits(env, line(url.searchParams.get("coll"), 20))), live: await compileOverlay(env) });
+      if (p === "/partners") return json(200, await partnersList(env, url));
       throw err(404, "not_found", "غير موجود / not found");
     }
     const b = await readJson(request, 16384);
@@ -93,6 +97,10 @@ export async function handleAdmin(request, env) {
     if (p === "/content") { const e = await saveDraft(env, actor, b); await audit(env, actor, "content_draft", `${e.coll} ${e.key}`, null, e, ih); return json(201, { ok: true, edit: e }); }
     let c = /^\/content\/(\d{1,12})\/(publish|revert)$/.exec(p);
     if (c) { const r = await setStatus(env, actor, +c[1], c[2] === "publish" ? "published" : "reverted"); await audit(env, actor, c[2] === "publish" ? "content_publish" : "content_revert", `${r.after.coll} ${r.after.key}`, r.before, r.after, ih); return json(200, { ok: true, edit: r.after }); }
+    /* «شراكات صناعية» (functions/_lib/partners.js): the owner's switch and the review of a post, both audited */
+    if (p === "/partners/switch") { const r = await partnersSwitch(env, actor, b); await audit(env, actor, "partners_switch", "partners", r.before, r.after, ih); return json(200, { ok: true, on: r.on }); }
+    c = /^\/partners\/(pp-[0-9a-f]{10})$/.exec(p);
+    if (c) { const r = await partnersReview(env, actor, c[1], b); if (!r.unchanged) await audit(env, actor, "partners_review", c[1], r.before, r.after, ih); return json(200, { ok: true, id: r.id, status: r.status, unchanged: !!r.unchanged }); }
     let m = /^\/members\/([A-Za-z0-9_-]{2,40})$/.exec(p);
     if (m) return json(200, await editMember(env, actor, m[1], b, ih));
     m = /^\/members\/([A-Za-z0-9_-]{2,40})\/plan$/.exec(p);
